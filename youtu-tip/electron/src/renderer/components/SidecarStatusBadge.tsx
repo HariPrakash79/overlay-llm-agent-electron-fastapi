@@ -12,7 +12,7 @@ export function SidecarStatusBadge() {
         connected ? 'bg-emerald-500/80 text-white' : 'bg-red-500/80 text-white',
       )}
     >
-      {connected ? 'Sidecar 已连接' : 'Sidecar 未连接'}
+      {connected ? 'Sidecar connected' : 'Sidecar disconnected'}
     </div>
   )
 }

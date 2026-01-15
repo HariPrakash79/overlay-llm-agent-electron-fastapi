@@ -68,7 +68,7 @@ export function SkillsPanel({ interactiveRegionStyle }: SkillsPanelProps) {
     } catch (error) {
       setFeedback({
         type: 'error',
-        message: getErrorMessage(error, '无法加载技能内容'),
+        message: getErrorMessage(error, 'Unable to load skill content.'),
       })
     } finally {
       setDetailLoading(false)
@@ -99,7 +99,7 @@ export function SkillsPanel({ interactiveRegionStyle }: SkillsPanelProps) {
       } catch (error) {
         setFeedback({
           type: 'error',
-          message: getErrorMessage(error, '无法获取技能列表'),
+          message: getErrorMessage(error, 'Unable to load skill list.'),
         })
       } finally {
         setListLoading(false)
@@ -122,7 +122,7 @@ export function SkillsPanel({ interactiveRegionStyle }: SkillsPanelProps) {
 
   const handleSave = useCallback(async () => {
     if (!trimmedTitle) {
-      setFeedback({ type: 'error', message: '技能标题不能为空' })
+      setFeedback({ type: 'error', message: 'Skill title cannot be empty.' })
       return
     }
     setSaving(true)
@@ -130,12 +130,12 @@ export function SkillsPanel({ interactiveRegionStyle }: SkillsPanelProps) {
     try {
       const payload = { title: trimmedTitle, body: form.body }
       const result = selectedId ? await updateSkill(selectedId, payload) : await createSkill(payload)
-      setFeedback({ type: 'success', message: '技能已保存' })
+      setFeedback({ type: 'success', message: 'Skill saved.' })
       await loadSkillList(result.id)
     } catch (error) {
       setFeedback({
         type: 'error',
-        message: getErrorMessage(error, '保存技能失败'),
+        message: getErrorMessage(error, 'Failed to save skill.'),
       })
     } finally {
       setSaving(false)
@@ -144,18 +144,18 @@ export function SkillsPanel({ interactiveRegionStyle }: SkillsPanelProps) {
 
   const handleDelete = useCallback(async () => {
     if (!selectedId) return
-    const confirmed = window.confirm('确认删除该技能？此操作不可撤销。')
+    const confirmed = window.confirm('Delete this skill? This cannot be undone.')
     if (!confirmed) return
     setSaving(true)
     setFeedback(null)
     try {
       await deleteSkill(selectedId)
-      setFeedback({ type: 'success', message: '技能已删除' })
+      setFeedback({ type: 'success', message: 'Skill deleted.' })
       await loadSkillList(null)
     } catch (error) {
       setFeedback({
         type: 'error',
-        message: getErrorMessage(error, '删除技能失败'),
+        message: getErrorMessage(error, 'Failed to delete skill.'),
       })
     } finally {
       setSaving(false)
@@ -165,7 +165,7 @@ export function SkillsPanel({ interactiveRegionStyle }: SkillsPanelProps) {
   return (
     <div className="flex h-full flex-col gap-3 text-sm text-slate-600" style={interactiveRegionStyle}>
       <div className="flex w-full max-w-[520px] flex-col gap-1">
-        <span className="text-xs uppercase tracking-[0.3em] text-slate-400">技能列表</span>
+        <span className="text-xs uppercase tracking-[0.3em] text-slate-400">Skill list</span>
         <select
           className="rounded-full border border-slate-200/80 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:border-purple-300 disabled:opacity-60"
           style={interactiveRegionStyle}
@@ -180,35 +180,35 @@ export function SkillsPanel({ interactiveRegionStyle }: SkillsPanelProps) {
           }}
           disabled={listLoading}
         >
-          <option value="">{listLoading ? '加载中…' : '新建技能'}</option>
+          <option value="">{listLoading ? 'Loading...' : 'New skill'}</option>
           {skills.map((skill) => (
             <option key={skill.id} value={skill.id}>
-              {skill.title || '未命名技能'}
+              {skill.title || 'Untitled skill'}
             </option>
           ))}
         </select>
       </div>
       <div className="flex w-full max-w-[520px] flex-1 flex-col gap-3 self-stretch rounded-[20px] border border-slate-200/70 bg-white/95 py-3">
         <div className="flex flex-col gap-2 text-sm text-slate-600">
-          <span className="text-xs uppercase tracking-[0.3em] text-slate-400">技能标题</span>
+          <span className="text-xs uppercase tracking-[0.3em] text-slate-400">Skill title</span>
           <input
             ref={titleInputRef}
             value={form.title}
             onChange={(event) => handleFieldChange({ title: event.target.value })}
             className={inputClass}
             style={interactiveRegionStyle}
-            placeholder="例如：在 Chrome 中搜索"
+            placeholder="e.g. Search in Chrome"
             disabled={saving || detailLoading}
           />
         </div>
         <label className="flex flex-col gap-2 text-sm text-slate-600 self-stretch">
-          <span className="text-xs uppercase tracking-[0.3em] text-slate-400">技能正文（Markdown）</span>
+          <span className="text-xs uppercase tracking-[0.3em] text-slate-400">Skill body (Markdown)</span>
           <textarea
             value={form.body}
             onChange={(event) => handleFieldChange({ body: event.target.value })}
             className={textareaClass}
             style={{ ...interactiveRegionStyle, minHeight: '165px' }}
-            placeholder={'1. 第一步\n2. 第二步…'}
+            placeholder={'1. Step one\n2. Step two...'}
             disabled={saving || detailLoading}
           />
         </label>
@@ -223,7 +223,7 @@ export function SkillsPanel({ interactiveRegionStyle }: SkillsPanelProps) {
             onClick={handleSave}
             disabled={!canSave}
           >
-            {saving ? '保存中…' : '保存技能'}
+            {saving ? 'Saving...' : 'Save skill'}
           </button>
           <button
             type="button"
@@ -237,9 +237,9 @@ export function SkillsPanel({ interactiveRegionStyle }: SkillsPanelProps) {
             onClick={handleDelete}
             disabled={!selectedId || saving}
           >
-            删除技能
+            Delete skill
           </button>
-          {detailLoading && <span className="text-xs text-slate-400">技能内容加载中…</span>}
+          {detailLoading && <span className="text-xs text-slate-400">Loading skill content...</span>}
         </div>
         {feedback && (
           <p

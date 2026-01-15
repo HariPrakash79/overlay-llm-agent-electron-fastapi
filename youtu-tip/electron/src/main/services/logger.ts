@@ -18,28 +18,41 @@ function appendToFile(logId: string, line: string) {
   fs.appendFile(filePath, line, (error) => {
     if (error) {
       // fallback to stderr if writing fails
-      console.error('[Tip] failed to write log', error)
+      safeConsole('error', '[Tip] failed to write log', { error: String(error) })
     }
   })
+}
+
+function safeConsole(level: LogLevel, message: string, meta?: Record<string, unknown>) {
+  try {
+    const payload = meta ? ` ${JSON.stringify(meta)}` : ''
+    const line = `${message}${payload}\n`
+    const stream = level === 'error' || level === 'warn' ? process.stderr : process.stdout
+    if (stream && stream.writable && !stream.destroyed) {
+      stream.write(line)
+    }
+  } catch {
+    // Ignore stdout/stderr errors (EPIPE) when dev process pipes close.
+  }
 }
 
 function createLogger(logId: string) {
   return {
     debug(message: string, meta?: Record<string, unknown>) {
       appendToFile(logId, formatLine('debug', message, meta))
-      console.debug(message, meta ?? '')
+      safeConsole('debug', message, meta)
     },
     info(message: string, meta?: Record<string, unknown>) {
       appendToFile(logId, formatLine('info', message, meta))
-      console.info(message, meta ?? '')
+      safeConsole('info', message, meta)
     },
     warn(message: string, meta?: Record<string, unknown>) {
       appendToFile(logId, formatLine('warn', message, meta))
-      console.warn(message, meta ?? '')
+      safeConsole('warn', message, meta)
     },
     error(message: string, meta?: Record<string, unknown>) {
       appendToFile(logId, formatLine('error', message, meta))
-      console.error(message, meta ?? '')
+      safeConsole('error', message, meta)
     },
   }
 }

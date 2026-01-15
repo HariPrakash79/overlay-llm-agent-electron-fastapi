@@ -1,10 +1,23 @@
-import { uIOhook, UiohookKey } from 'uiohook-napi'
+import { createRequire } from 'node:module'
 import type { HoldStatusPayload } from '@shared/types'
 import { mainLogger } from '../services/logger'
 
 export type HoldStateChange = (payload: HoldStatusPayload) => void | Promise<void>
 
+const require = createRequire(import.meta.url)
+
 export function registerHoldShortcut(onChange?: HoldStateChange) {
+  let uiohookApi: typeof import('uiohook-napi') | null = null
+  try {
+    uiohookApi = require('uiohook-napi') as typeof import('uiohook-napi')
+  } catch (error) {
+    mainLogger.warn('uiohook unavailable; hold-to-sense disabled', {
+      error: error instanceof Error ? error.message : String(error),
+    })
+    return () => {}
+  }
+
+  const { uIOhook, UiohookKey } = uiohookApi
   let controlHeld = false
   let shiftHeld = false
   let active = false

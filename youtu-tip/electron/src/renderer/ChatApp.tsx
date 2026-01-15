@@ -56,14 +56,14 @@ export function ChatApp() {
 
   const handleOpenSettings = async () => {
     if (!window.tipSettings?.open) {
-      pushToast({ message: '设置窗口不可用，请重启应用后重试', type: 'error' })
+      pushToast({ message: 'Settings window unavailable. Restart the app and try again.', type: 'error' })
       return
     }
     try {
       await window.tipSettings.open()
     } catch (error) {
-      rendererLogger.error('open settings failed', { error: (error as Error)?.message })
-      pushToast({ message: '无法打开设置，请稍后再试', type: 'error' })
+      rendererLogger.error('open settings failed', { error: (error as Error).message })
+      pushToast({ message: 'Unable to open settings. Please try again later.', type: 'error' })
     }
   }
 
@@ -84,8 +84,8 @@ export function ChatApp() {
   const renderEmptyState = () => (
     <p className="text-[12px] text-slate-400">
       {chatVisible
-        ? `你已选择「${chatIntent ?? '等待意图'}」意图，请开始提问。`
-        : '等待新的意图以开始本轮对话…'}
+        ? `You selected "${chatIntent ?? 'waiting for intent'}". Ask your question.`
+        : 'Waiting for a new intent to start this conversation...'}
     </p>
   )
 
@@ -96,11 +96,11 @@ export function ChatApp() {
 
   const handleReportIssue = async () => {
     if (!chatSessionId) {
-      pushToast({ message: '当前会话尚未就绪，无法报告', type: 'error' })
+      pushToast({ message: 'Session not ready. Unable to report.', type: 'error' })
       return
     }
     if (!window.tipReport?.start) {
-      pushToast({ message: '报告窗口不可用，请重启应用后重试', type: 'error' })
+      pushToast({ message: 'Report window unavailable. Restart the app and try again.', type: 'error' })
       return
     }
     setReporting(true)
@@ -117,8 +117,8 @@ export function ChatApp() {
           : null,
       })
     } catch (error) {
-      rendererLogger.error('chat report launch failed', { error: (error as Error)?.message })
-      pushToast({ message: '无法打开报告窗口，请稍后再试', type: 'error' })
+      rendererLogger.error('chat report launch failed', { error: (error as Error).message })
+      pushToast({ message: 'Unable to open report window. Please try again later.', type: 'error' })
     } finally {
       setReporting(false)
     }
@@ -128,8 +128,8 @@ export function ChatApp() {
     try {
       await stopGuiAgent()
     } catch (error) {
-      rendererLogger.error('gui agent stop failed', { error: (error as Error)?.message })
-      pushToast({ message: '取消失败，请稍后再试', type: 'error' })
+      rendererLogger.error('gui agent stop failed', { error: (error as Error).message })
+      pushToast({ message: 'Cancel failed. Please try again later.', type: 'error' })
     }
   }
 
@@ -138,7 +138,7 @@ export function ChatApp() {
     if (!node || !window.tipChat?.resize) return
     const syncBounds = () => {
       const rect = node.getBoundingClientRect()
-      window.tipChat?.resize?.({
+      window.tipChat.resize({
         width: Math.ceil(rect.width + 24),
         height: maxWindowHeightRef.current ?? Math.ceil(rect.height + 24),
       })
@@ -275,7 +275,7 @@ export function ChatApp() {
                 </div>
               ) : (
                 <div className="flex-1 whitespace-pre-wrap text-[12px] leading-snug text-slate-500 italic">
-                  {message.content || (message.pending ? '…' : '')}
+                  {message.content || (message.pending ? '...' : '')}
                 </div>
               )}
             </div>
@@ -303,9 +303,9 @@ export function ChatApp() {
             >
               {guiAgentStatus === 'running'
                 ? guiAgentStopping
-                  ? '正在中断…'
-                  : '中断执行'
-                : '关闭'}
+                  ? 'Stopping...'
+                  : 'Stop'
+                : 'Close'}
             </button>
             {/* <button
               type="button"
@@ -313,21 +313,21 @@ export function ChatApp() {
               onClick={handleReportIssue}
               disabled={!chatSessionId || reporting}
             >
-              {reporting ? '处理中…' : '报告问题'}
+              {reporting " 'Processing...' : 'Report issue'}
             </button> */}
           </div>
         ) : (
           <form className="flex items-end gap-2" onSubmit={handleSend}>
-            {/* {isYoutuAgent ? (
+            {/* {isYoutuAgent " (
               <div className="flex flex-1 flex-col gap-1 text-[11px] text-slate-500">
                 <p>
                   {youtuAgentStatus === 'running'
-                    ? 'Youtu-Agent 正在生成回答…'
-                    : youtuAgentStatus === 'error'
-                      ? 'Youtu-Agent 运行失败，请重试或检查设置。'
-                      : youtuAgentSessionId
-                        ? `会话 ${youtuAgentSessionId.slice(0, 6)}… 可继续提问。`
-                        : 'Youtu-Agent 已就绪，可继续提问。'}
+                      " 'Youtu-Agent is generating a response...'
+                      : youtuAgentStatus === 'error'
+                        " 'Youtu-Agent failed. Please retry or check settings.'
+                        : youtuAgentSessionId
+                          " `Session ${youtuAgentSessionId.slice(0, 6)}... Ready for follow-up.`
+                          : 'Youtu-Agent is ready. You can continue.'}
                 </p>
               </div>
             ) : null} */}
@@ -338,9 +338,9 @@ export function ChatApp() {
                 placeholder={
                   chatVisible
                     ? isYoutuAgent
-                      ? '输入要发送给 Youtu-Agent 的内容…'
-                      : '输入你的问题...'
-                    : '等待新的意图选择'
+                      ? 'Type a message for Youtu-Agent...'
+                      : 'Type your question...'
+                    : 'Waiting for intent selection'
                 }
                 value={pendingMessage}
                 onChange={(event) => setPendingMessage(event.target.value)}
@@ -356,11 +356,11 @@ export function ChatApp() {
             >
               {isYoutuAgent
                 ? youtuAgentStatus === 'running'
-                  ? '等待…'
-                  : '发送'
+                  ? 'Waiting...'
+                  : 'Send'
                 : isSending
-                  ? '等待…'
-                  : '发送'}
+                  ? 'Waiting...'
+                  : 'Send'}
             </button>
             {/* <button
               type="button"
@@ -368,7 +368,7 @@ export function ChatApp() {
               onClick={handleReportIssue}
               disabled={!chatSessionId || reporting}
             >
-              {reporting ? '处理中…' : '报告问题'}
+              {reporting ? 'Processing...' : 'Report issue'}
             </button> */}
             <button
               type="button"

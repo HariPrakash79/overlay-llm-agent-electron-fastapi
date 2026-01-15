@@ -163,8 +163,8 @@ class YoutuAgentService:
     async def _ensure_agent(self, session_id: str) -> tuple[SimpleAgent, asyncio.Lock]:
         if SimpleAgent is None or ConfigLoader is None:
             raise RuntimeError(
-                "Youtu-Agent 依赖未安装。请在当前虚拟环境中安装 `youtu-agent` 或 "
-                "`openai-agents` 相关依赖后再启用该功能。"
+
+
             )
 
         # Load current settings and guard against feature flag disablement.
@@ -173,7 +173,7 @@ class YoutuAgentService:
         features = getattr(settings, "features", None)
         enabled = bool(getattr(features, "youtuAgentEnabled", False)) if features else False
         if not enabled:
-            raise RuntimeError("Youtu-Agent 功能已禁用，请在设置中开启。")
+            raise RuntimeError("Missing Youtu-Agent config; cannot load default agent.")
         # Prefer user-selected agent config, otherwise fall back to default shipped sample.
         config_name = (
             getattr(features, "youtuAgentConfig", None) or self._default_agent_config_name
@@ -331,7 +331,7 @@ class YoutuAgentService:
                 )
                 raise
         if ConfigLoader is None:
-            raise RuntimeError("缺少 Youtu-Agent 配置，无法加载默认 Agent。")
+            raise RuntimeError("Missing Youtu-Agent config; cannot load default agent.")
         try:
             # Fallback to static loader when Hydra path is unavailable.
             return ConfigLoader.load_agent_config(target_name)

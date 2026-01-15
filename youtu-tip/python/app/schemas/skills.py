@@ -13,17 +13,17 @@ from pydantic import BaseModel, Field
 
 
 class SkillSummaryResponse(BaseModel):
-    id: str = Field(..., description="技能唯一 ID（文件名）")
+    id: str = Field(..., description="Unique skill ID (filename)")
     title: str
 
 
 class SkillDetailResponse(SkillSummaryResponse):
-    body: str = Field("", description="技能正文，支持 Markdown")
+    body: str = Field("", description="Skill body, supports Markdown")
 
 
 class SkillUpsertRequest(BaseModel):
-    title: str = Field(..., min_length=1, description="技能标题")
-    body: str = Field("", description="技能正文内容")
+    title: str = Field(..., min_length=1, description="Skill title")
+    title: str = Field(..., min_length=1, description="Skill title")
 
 
 class SkillRefreshResponse(BaseModel):

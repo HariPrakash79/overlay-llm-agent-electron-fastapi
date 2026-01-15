@@ -22,7 +22,7 @@ export function useChatBootstrap() {
         return
       }
       if (lastSessionRef.current === payload.sessionId) {
-        // 已经在当前会话中，无需重复打开
+        // Already in the current session; no need to reopen.
         return
       }
       lastSessionRef.current = payload.sessionId

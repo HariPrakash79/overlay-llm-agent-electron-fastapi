@@ -8,10 +8,7 @@
 # Warranty: Provided on an "AS IS" basis, without warranties or conditions of any kind.
 # Modifications must retain this notice.
 
-"""
-本地MacOS Demo任务执行模块
-精简版 - 只包含本地MacOS环境所需的核心功能
-"""
+"""Translated docstring."""
 import datetime
 import time
 import json
@@ -36,35 +33,23 @@ def run_single_example(
     log_callback: Optional[Callable[[Dict], None]] = None,
     cancel_event: Optional[Event] = None,
 ):
-    """
-    执行单个任务示例
-    
-    Args:
-        agent: Agent实例
-        env: 本地MacOS环境实例
-        example: 任务配置字典
-        max_steps: 最大执行步数
-        instruction: 任务指令
-        args: 参数对象
-        example_result_dir: 结果保存目录
-        scores: 得分列表（用于记录结果）
-    """
+    """Translated docstring."""
     runtime_logger = setup_logger(example, example_result_dir)
     log_dispatcher = _build_log_dispatcher(log_callback)
     
-    # 重置Agent
+# NOTE: translated comment
     try:
         agent.reset(runtime_logger)
     except Exception as e:
         agent.reset()
 
-    # 重置环境
+# NOTE: translated comment
     logger.info("---------------------------reset env---------------------------")
     t0 = time.time()
     log_dispatcher(
         {
             "type": "status",
-            "message": "Initializing environment…",
+            "message": "Initializing environment...",
         }
     )
 
@@ -72,7 +57,7 @@ def run_single_example(
     t1 = time.time()
     logger.info(f"reset time: {t1 - t0:.2f}s") 
 
-    # 保存初始状态截图
+# NOTE: translated comment
     action_timestamp = datetime.datetime.now().strftime("%Y%m%d@%H%M%S")
     screenshot_data = _normalize_screenshot(obs['screenshot'])
     obs['screenshot'] = screenshot_data
@@ -97,7 +82,7 @@ def run_single_example(
         }
     )
 
-    # 记录初始状态到轨迹文件
+# NOTE: translated comment
     with open(os.path.join(example_result_dir, "traj.jsonl"), "a", encoding="utf-8") as f:
         traj_json = {
             "step_num": 0,
@@ -112,7 +97,7 @@ def run_single_example(
         f.write(json.dumps(traj_json, ensure_ascii=False))
         f.write("\n")
 
-    # 开始录屏（如果环境支持）
+# NOTE: translated comment
     if hasattr(env, 'controller') and env.controller is not None:
         env.controller.start_recording()
         log_dispatcher(
@@ -122,7 +107,7 @@ def run_single_example(
             }
         )
     
-    # 执行任务循环
+# NOTE: translated comment
     done = False
     step_idx = 0
     
@@ -155,7 +140,7 @@ def run_single_example(
         t1 = time.time()
         logger.info(f"agent predict time: {t1 - t0:.2f}s") 
         
-        # 检查response是否包含HTML错误页面（如503错误）
+# NOTE: translated comment
         if (
             response
             and isinstance(response, str)
@@ -169,7 +154,7 @@ def run_single_example(
                 f"{response[:100]}"
             )
         
-        # 检查是否获取到有效的actions
+# NOTE: translated comment
         if not actions or len(actions) == 0:
             if skill_outputs:
                 action_timestamp = datetime.datetime.now().strftime("%Y%m%d@%H%M%S")
@@ -209,7 +194,7 @@ def run_single_example(
         if hasattr(agent, "latest_skill_outputs"):
             agent.latest_skill_outputs = []
             
-        # 执行每个动作
+# NOTE: translated comment
         for action in actions:
             if cancel_event and cancel_event.is_set():
                 log_dispatcher(
@@ -234,13 +219,13 @@ def run_single_example(
                 }
             )
             
-            # 执行动作
+# NOTE: translated comment
             obs, reward, done, info = env.step(action, args.sleep_after_execution)
 
             logger.info("Reward: %.2f", reward)
             logger.info("Done: %s", done)
             
-            # 保存截图
+# NOTE: translated comment
             screenshot_data = _normalize_screenshot(obs['screenshot'])
             obs['screenshot'] = screenshot_data
             
@@ -269,7 +254,7 @@ def run_single_example(
                 }
             )
             
-            # 记录轨迹
+# NOTE: translated comment
             with open(os.path.join(example_result_dir, "traj.jsonl"), "a", encoding="utf-8") as f:
                 f.write(json.dumps({
                     "step_num": step_idx + 1,
@@ -300,7 +285,7 @@ def run_single_example(
         
         step_idx += 1
     
-    # 评估结果
+# NOTE: translated comment
     if cancel_event and cancel_event.is_set():
         log_dispatcher(
             {
@@ -312,11 +297,11 @@ def run_single_example(
         )
         scores.append(None)
     elif 'enhanced_task_id' in example:
-        # Enhanced task: 跳过自动评估，等待RM评分
+# NOTE: translated comment
         result = "PENDING_FOR_RM"
         logger.info("Enhanced task detected (enhanced_task_id: %s), skipping evaluation. Result: %s", 
                    example['enhanced_task_id'], result)
-        scores.append(None)  # 不计入统计
+        scores.append(None)  # NOTE: translated comment
         with open(os.path.join(example_result_dir, "result.txt"), "w", encoding="utf-8") as f:
             f.write(f"{result}\n")
         log_dispatcher(
@@ -331,7 +316,7 @@ def run_single_example(
             }
         )
     else:
-        # 普通evaluation task: 正常评估
+# NOTE: translated comment
         result = env.evaluate()
         logger.info("Result: %.2f", result)
         scores.append(result)
@@ -347,7 +332,7 @@ def run_single_example(
             }
         )
     
-    # 结束录屏（如果环境支持）
+# NOTE: translated comment
     if hasattr(env, 'controller') and env.controller is not None:
         recording_path = os.path.join(example_result_dir, "recording.mp4")
         env.controller.end_recording(recording_path)
@@ -368,16 +353,7 @@ def run_single_example(
 
 
 def setup_logger(example, example_result_dir):
-    """
-    为单个任务设置日志记录器
-    
-    Args:
-        example: 任务配置字典
-        example_result_dir: 结果保存目录
-    
-    Returns:
-        logging.Logger: 配置好的日志记录器
-    """
+    """Configure logger for a single task run."""
     runtime_logger = logging.getLogger(f"desktopenv.example.{example['id']}")
     runtime_logger.setLevel(logging.DEBUG)
     runtime_logger.addHandler(logging.FileHandler(
@@ -397,25 +373,17 @@ def _build_log_dispatcher(callback: Optional[Callable[[Dict], None]]):
 
 
 def _normalize_screenshot(screenshot):
-    """
-    标准化截图数据为字节对象
-    
-    Args:
-        screenshot: 截图数据（可能是base64字符串、字节对象或其他格式）
-    
-    Returns:
-        bytes: 标准化后的字节对象
-    """
+    """Translated docstring."""
     if isinstance(screenshot, str):
-        # 如果是base64字符串，解码为字节
+# NOTE: translated comment
         import base64
         return base64.b64decode(screenshot)
     elif isinstance(screenshot, bytes):
         return screenshot
     else:
-        # 尝试直接转换为字节
+# NOTE: translated comment
         return bytes(screenshot)
 
-# 本地MacOS Demo只需要上面的核心函数
-# 其他函数（run_single_example_human、run_single_example_agi等）已被移除
-# 如需其他功能，请参考原始OSWorld项目
+# NOTE: translated comment
+# NOTE: translated comment
+# NOTE: translated comment

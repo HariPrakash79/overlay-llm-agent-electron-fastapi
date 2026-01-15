@@ -91,7 +91,7 @@ export function useSelectionCropper() {
           ({ x: 0, y: 0, width: window.innerWidth, height: window.innerHeight } as const)
         const display = findDisplay(freshSnapshot.displays, selectionRect, viewport)
         if (!display) {
-          throw new Error('未找到匹配的显示器数据')
+          throw new Error('No matching display data found')
         }
         const dataUrl = await cropDisplay(display, selectionRect, viewport)
         if (!aborted) {
@@ -117,7 +117,7 @@ export function useSelectionCropper() {
             await window.tipSession?.start?.(sessionPayload)
           } catch (sessionError) {
             rendererLogger.error('session launch failed', { error: (sessionError as Error)?.message })
-            pushToast({ message: '无法打开会话窗口，请重试', type: 'error' })
+            pushToast({ message: 'Unable to open session window. Please retry.', type: 'error' })
           } finally {
             resetOverlay()
           }

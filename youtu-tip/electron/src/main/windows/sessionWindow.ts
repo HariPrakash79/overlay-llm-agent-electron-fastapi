@@ -1,4 +1,4 @@
-import { BrowserWindow, shell, screen } from 'electron'
+import { BrowserWindow, shell, screen } from '@main/electronShim'
 import { DEV_SERVER_URL, HTML_ENTRY, PRELOAD_DIST } from '../runtimePaths'
 import { IPC_CHANNELS } from '@shared/constants'
 import type { SessionLaunchPayload } from '@shared/types'
@@ -29,7 +29,7 @@ function createSessionWindow() {
   }
 
   sessionWindow = new BrowserWindow({
-    title: 'Tip 意图',
+    title: 'Tip Intent',
     width: sessionWindowSize.width,
     height: sessionWindowSize.height,
     minWidth: MIN_WINDOW_WIDTH,

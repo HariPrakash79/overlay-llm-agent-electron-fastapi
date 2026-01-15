@@ -7,9 +7,9 @@ export function HoldPrompt() {
   const mode = useOverlayStore((state) => state.mode)
   const message = useMemo(() => {
     if (mode === 'intent' || mode === 'chat') return ''
-    if (mode === 'selecting') return '拖动鼠标框选区域'
-    if (mode === 'primed') return '框选任意区域'
-    return `按住 ${HOLD_SHORTCUT_LABEL} 激活视觉模式`
+    if (mode === 'selecting') return 'Drag to select an area'
+    if (mode === 'primed') return 'Select any area'
+    return `Hold ${HOLD_SHORTCUT_LABEL} to activate vision mode`
   }, [mode])
 
   if (!message) return null

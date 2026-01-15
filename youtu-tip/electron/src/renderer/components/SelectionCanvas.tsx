@@ -20,7 +20,7 @@ export function SelectionCanvas() {
     >
       {waitingForSnapshot && (
         <div className="pointer-events-none absolute right-8 top-8 rounded-full bg-black/40 px-4 py-2 text-xs text-white backdrop-blur">
-          正在获取干净截图…
+          Capturing clean screenshot...
         </div>
       )}
       {selectionRect && (
@@ -49,7 +49,7 @@ export function SelectionCanvas() {
             aria-hidden
           />
           <div className="absolute left-3 top-2 text-xs font-medium text-white drop-shadow">
-            {Math.max(1, Math.round(selectionRect.width))} × {Math.max(1, Math.round(selectionRect.height))}
+            {Math.max(1, Math.round(selectionRect.width))} x {Math.max(1, Math.round(selectionRect.height))}
           </div>
         </div>
       )}

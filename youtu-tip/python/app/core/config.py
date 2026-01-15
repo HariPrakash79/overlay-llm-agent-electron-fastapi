@@ -39,10 +39,33 @@ def _resolve_path(key: str, fallback: Path) -> Path:
         return Path(value).expanduser().resolve()
     return fallback
 
-USER_SETTINGS_FILE = _resolve_path(
-    'TIP_SETTINGS_FILE',
-    Path.home() / 'Library' / 'Application Support' / 'Tip' / 'settings.json',
-)
-LOG_DIR = _resolve_path('TIP_LOG_DIR', Path.home() / '.tip' / 'logs')
-CACHE_DIR = _resolve_path('TIP_CACHE_DIR', Path.home() / 'Library' / 'Caches' / 'Tip')
+def _default_paths() -> tuple[Path, Path, Path]:
+    if sys.platform == 'darwin':
+        return (
+            Path.home() / 'Library' / 'Application Support' / 'Tip' / 'settings.json',
+            Path.home() / 'Library' / 'Caches' / 'Tip',
+            Path.home() / '.tip' / 'logs',
+        )
+    if sys.platform == 'win32':
+        roaming = Path(os.getenv('APPDATA', Path.home() / 'AppData' / 'Roaming'))
+        local = Path(os.getenv('LOCALAPPDATA', Path.home() / 'AppData' / 'Local'))
+        return (
+            roaming / 'Tip' / 'settings.json',
+            local / 'Tip' / 'Cache',
+            local / 'Tip' / 'Logs',
+        )
+    config_root = Path(os.getenv('XDG_CONFIG_HOME', Path.home() / '.config'))
+    cache_root = Path(os.getenv('XDG_CACHE_HOME', Path.home() / '.cache'))
+    state_root = Path(os.getenv('XDG_STATE_HOME', Path.home() / '.local' / 'state'))
+    return (
+        config_root / 'tip' / 'settings.json',
+        cache_root / 'tip',
+        state_root / 'tip' / 'logs',
+    )
+
+
+_DEFAULT_SETTINGS_FILE, _DEFAULT_CACHE_DIR, _DEFAULT_LOG_DIR = _default_paths()
+USER_SETTINGS_FILE = _resolve_path('TIP_SETTINGS_FILE', _DEFAULT_SETTINGS_FILE)
+LOG_DIR = _resolve_path('TIP_LOG_DIR', _DEFAULT_LOG_DIR)
+CACHE_DIR = _resolve_path('TIP_CACHE_DIR', _DEFAULT_CACHE_DIR)
 DEBUG_REPORT_DIR = _resolve_path('TIP_DEBUG_DIR', CACHE_DIR / 'debug-reports')

@@ -1,4 +1,5 @@
-import { BrowserWindow, shell, screen } from 'electron'
+import { BrowserWindow, shell, screen } from '@main/electronShim'
+import { mainLogger } from '../services/logger'
 import { DEV_SERVER_URL, HTML_ENTRY, PRELOAD_DIST } from '../runtimePaths'
 
 let settingsWindow: BrowserWindow | null = null
@@ -39,7 +40,7 @@ function createSettingsWindow() {
   const startY = Math.round(workArea.y + Math.max(0, (workArea.height - safeHeight) / 2))
 
   settingsWindow = new BrowserWindow({
-    title: 'Tip 设置',
+    title: 'Tip Settings',
     width: safeWidth,
     height: safeHeight,
     x: startX,
@@ -71,7 +72,7 @@ function createSettingsWindow() {
 
   settingsWindow.once('ready-to-show', () => {
     const currentUrl = settingsWindow?.webContents.getURL()
-    console.info('[Tip] settings window ready', currentUrl)
+    mainLogger.info('settings window ready', { url: currentUrl })
     settingsWindow?.show()
   })
 

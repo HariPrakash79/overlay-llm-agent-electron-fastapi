@@ -36,7 +36,7 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
     } catch {
       message = ''
     }
-    throw new Error(message || `请求 ${path} 失败：${response.status}`)
+    throw new Error(message || `Request ${path} failed: ${response.status}`)
   }
 
   if (response.status === 204) {

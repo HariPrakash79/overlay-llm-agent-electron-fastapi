@@ -21,11 +21,11 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       if (result) {
         set({ data: result, loading: false, error: null })
       } else {
-        set({ loading: false, error: '无法获取设置' })
+        set({ loading: false, error: 'Unable to fetch settings' })
       }
     } catch (error) {
       rendererLogger.error('fetch settings failed', { error: (error as Error)?.message })
-      set({ loading: false, error: '设置加载失败' })
+      set({ loading: false, error: 'Failed to load settings' })
     }
   },
   async updateSettings(payload) {
@@ -38,10 +38,10 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       }
     } catch (error) {
       rendererLogger.error('update settings failed', { error: (error as Error)?.message })
-      set({ loading: false, error: '设置保存失败' })
+      set({ loading: false, error: 'Failed to save settings' })
       return false
     }
-    set({ loading: false, error: '设置保存失败' })
+    set({ loading: false, error: 'Failed to save settings' })
     return false
   },
 }))

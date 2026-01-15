@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, screen } from 'electron'
+import { app, BrowserWindow, ipcMain, screen } from '@main/electronShim'
 import type { Display } from 'electron'
 import os from 'node:os'
 import {
@@ -57,7 +57,7 @@ function clearLongPressTimer() {
 function buildTextSelectionPayload(text: string): TextSelectionPayload {
   const normalized = text.trim()
   const limit = 160
-  const truncated = normalized.length > limit ? `${normalized.slice(0, limit)}…` : normalized
+  const truncated = normalized.length > limit ? `${normalized.slice(0, limit)}...` : normalized
   return { text: normalized, truncated }
 }
 

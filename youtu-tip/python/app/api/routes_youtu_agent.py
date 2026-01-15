@@ -65,7 +65,7 @@ async def run_youtu_agent(
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except Exception as exc:  # pragma: no cover - unexpected runtime failure
         logger.warning('youtu_agent.run_failed', error=str(exc), exc_info=True)
-        raise HTTPException(status_code=500, detail='Youtu Agent 执行失败') from exc
+        raise HTTPException(status_code=500, detail='Youtu Agent execution failed') from exc
     logger.info('youtu_agent.run.success', session=session_id, output_len=len(output))
     return YoutuAgentRunResponse(output=output, provider=service.current_provider(), session_id=session_id)
 
@@ -199,7 +199,7 @@ async def reload_youtu_agent(
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except Exception as exc:  # pragma: no cover - unexpected runtime failure
         logger.warning('youtu_agent.reload_failed', error=str(exc), exc_info=True)
-        raise HTTPException(status_code=500, detail='Youtu Agent 重建失败') from exc
+        raise HTTPException(status_code=500, detail='Youtu Agent reload failed') from exc
     # Return the loaded config name so the UI can display which agent is active.
     return YoutuAgentReloadResponse(config=config_name, provider=service.current_provider())
 

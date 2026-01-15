@@ -34,7 +34,7 @@ class IntentService:
                 language=request.language,
             )
             for idx, suggestion in enumerate(result.suggestions, 1):
-                title = (suggestion or '').strip() or f'建议 {idx}'
+                title = (suggestion or '').strip() or f'Suggestion {idx}'
                 candidates.append(
                     IntentCandidate(
                         id=f'intent-{idx}',

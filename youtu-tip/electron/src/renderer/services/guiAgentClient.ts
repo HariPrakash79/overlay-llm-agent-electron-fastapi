@@ -31,7 +31,7 @@ export async function startGuiAgentRun(payload: { sessionId: string; instruction
     }),
   })
   if (!response.ok) {
-    throw new Error('无法启动自动执行')
+    throw new Error('Unable to start automation')
   }
   const data = await response.json()
   return {
@@ -50,7 +50,7 @@ export async function cancelGuiAgentRun(runId: string): Promise<void> {
     body: JSON.stringify({ run_id: runId }),
   })
   if (!response.ok) {
-    throw new Error('无法中断当前执行')
+    throw new Error('Unable to stop current run')
   }
 }
 

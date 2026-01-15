@@ -92,7 +92,7 @@ def run_demo() -> None:
     agent = MockQwenAgent(scripted_responses=scripted_responses, skills_repo=skills_repo)
     agent.reset()
 
-    instruction = "在 VSCode 里打开一个新的终端"
+    instruction = "Open a new terminal in VSCode"
 
     obs1 = _make_obs(1280, 800, (240, 240, 240))
     resp1, actions1 = agent.predict(instruction, obs1)

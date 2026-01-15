@@ -1,4 +1,4 @@
-import { ipcMain } from 'electron'
+import { ipcMain } from '@main/electronShim'
 import { IPC_CHANNELS } from '@shared/constants'
 import type { SessionLaunchPayload } from '@shared/types'
 import {

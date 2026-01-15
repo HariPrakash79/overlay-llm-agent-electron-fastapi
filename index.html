@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Youtu-Tip 端侧AI助手</title>
+    <title>Youtu-Tip AI Assistant</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -16,32 +16,32 @@
         .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid rgba(15,23,42,0.06); box-shadow: 0 4px 30px rgba(15, 23, 42, 0.08); }
         .btn-gradient { background: linear-gradient(135deg, #8b5cf6, #3b82f6); color: #fff; box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25); }
         
-        /* 图片叠加样式 */
+        /*  */
         .img-stack {
             position: absolute;
             top: 0; left: 0;
             width: 100%; height: 100%;
             object-fit: cover;
-            opacity: 0; /* 默认隐藏 */
+            opacity: 0; /*  */
             transition: transform 0.5s ease;
         }
-        /* 第一张默认显示 */
+        /*  */
         #img-1 { opacity: 1; }
 
-        /* 表格样式 */
+        /*  */
         .data-table th { text-align: left; padding: 12px; color: #475569; font-weight: 600; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; background: #f8fafc; }
         .data-table td { padding: 12px; border-bottom: 1px solid #e2e8f0; font-variant-numeric: tabular-nums; font-size: 0.95rem; color: #0f172a; }
         .data-table tr:hover { background: #f1f5f9; }
         .highlight-win { color: #2563eb; font-weight: 700; }
         .highlight-second { text-decoration: underline; text-decoration-color: #2563eb; }
         
-        /* 隐藏类 */
+        /*  */
         .hidden-panel { display: none; }
     </style>
 </head>
 <body class="antialiased">
 
-    <!-- 导航栏 -->
+    <!--  -->
     <nav class="fixed top-0 w-full z-50 glass-nav py-4">
         <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
             <div class="flex items-center gap-3">
@@ -49,35 +49,30 @@
                 <span class="font-bold text-xl tracking-tight text-slate-900">Youtu-Tip</span>
             </div>
             <div class="flex gap-6 text-sm font-medium text-slate-600 items-center">
-                <a href="#features" class="hover:text-slate-900 transition" data-i18n="nav_features">特性</a>
-                <a href="#llm" class="hover:text-slate-900 transition" data-i18n="nav_llm">模型</a>
-                <a href="#framework" class="hover:text-slate-900 transition" data-i18n="nav_framework">框架</a>
+                <a href="#features" class="hover:text-slate-900 transition" data-i18n="nav_features">Features</a>
+                <a href="#llm" class="hover:text-slate-900 transition" data-i18n="nav_llm">Model</a>
+                <a href="#framework" class="hover:text-slate-900 transition" data-i18n="nav_framework">Framework</a>
                 <a href="https://github.com/TencentCloudADP/youtu-tip" target="_blank" class="hover:text-slate-900 transition">GitHub</a>
                 <button id="lang-btn" onclick="toggleLanguage()" class="border border-slate-300 rounded-full px-3 py-1 text-xs hover:bg-slate-100 text-slate-700 transition">English</button>
             </div>
         </div>
     </nav>
 
-    <!-- Hero 区域 -->
+    <!-- Hero  -->
     <header class="relative min-h-screen flex flex-col justify-center items-center text-center px-4 pt-20">
         <div class="space-y-6 z-10 max-w-4xl">
             <div class="flex flex-col md:flex-row items-center justify-center gap-6 opacity-0 hero-anim mb-8">
-                <!-- 【需替换】大 Logo -->
-                <h1 class="text-5xl md:text-7xl font-bold tracking-tight gradient-text" data-i18n="hero_title">
-                    <img src="youtu-tip/docs/assets/model.png" class="inline-block h-[1em] md:h-[1.2em] align-middle drop-shadow-xl"> 
-                    Youtu-Tip 端侧AI助手
-                </h1>
+                <!--  Logo -->
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight gradient-text" data-i18n="hero_title">Youtu-Tip AI Assistant</h1>
             </div>
-            <p class="text-xl md:text-2xl text-slate-600 max-w-2xl mx-auto opacity-0 hero-anim" data-i18n="hero_subtitle">
-                Tip 是一个主动式端侧 AI 助手，一键调用，智能理解当前工作内容。离线可用，保护隐私。
-            </p>
+            <p class="text-xl md:text-2xl text-slate-600 max-w-2xl mx-auto opacity-0 hero-anim" data-i18n="hero_subtitle">Tip is a proactive on-device AI assistant: one hotkey, understands what's on your screen. Offline-ready and privacy-first.</p>
 
             <div class="pt-6 opacity-0 hero-anim flex flex-col items-center gap-3">
                 <a href="https://github.com/TencentCloudADP/youtu-tip/releases" class="btn-gradient px-8 py-3 rounded-full font-semibold text-lg hover:opacity-90 transition transform hover:scale-105 flex items-center gap-2">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"></path></svg>
-                    <span data-i18n="btn_download">下载 macOS 版（M 系列）</span>
+                    <span data-i18n="btn_download">Download for macOS (Apple Silicon)</span>
                 </a>
-                <p class="text-sm text-slate-500" data-i18n="hero_note">目前仅支持 Apple Silicon (M 系列芯片)</p>
+                <p class="text-sm text-slate-500" data-i18n="hero_note">Currently Apple Silicon (M-Series) only</p>
             </div>
         </div>
 
@@ -90,45 +85,45 @@
                    muted 
                    preload="metadata"
                    style="display: block; aspect-ratio: 3024/1964;">
-                您的浏览器不支持 video 标签。
+                 video 
             </video>
         </div> -->
     </header>
 
-    <!-- 滚动视差区域 (修复了高度问题和多图切换) -->
-    <!-- 注意：这里的 h-screen 是关键，不再写 300vh -->
+    <!--  () -->
+    <!--  h-screen  300vh -->
     <section id="features" class="relative h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 overflow-hidden flex flex-col justify-center border-t border-slate-100"> 
         <div class="max-w-7xl mx-auto w-full px-6 flex flex-col md:flex-row items-center h-full">
             
-            <!-- 左侧：文字 -->
+            <!--  -->
             <div class="w-full md:w-1/2 relative z-10 h-[300px] flex items-center">
                 
-                <!-- 特性 1 -->
+                <!--  1 -->
                 <div class="feature-text absolute w-full opacity-100 transform translate-y-0" id="txt-1">
-                    <h3 class="text-4xl font-bold text-slate-900 mb-4" data-i18n="feat1_title">一个按键<br><span class="text-slate-500">AI 超级入口</span></h3>
-                    <p class="text-xl text-slate-600" data-i18n="feat1_desc">按下热键或选中文本，Tip 随时待命。打造更智能的 Spotlight，带来极致便捷体验。</p>
+                    <h3 class="text-4xl font-bold text-slate-900 mb-4" data-i18n="feat1_title">One Keystroke<br><span class="text-slate-500">Super AI Entry</span></span></h3>
+                    <p class="text-xl text-slate-600" data-i18n="feat1_desc">Press a hotkey or select text, Tip is ready. A smarter Spotlight for the ultimate convenient experience.</p>
                 </div>
                 
-                <!-- 特性 2 -->
+                <!--  2 -->
                 <div class="feature-text absolute w-full opacity-0 transform translate-y-10" id="txt-2">
-                    <h3 class="text-4xl font-bold text-slate-900 mb-4" data-i18n="feat2_title">端侧模型<br><span class="text-slate-500">百分百隐私</span></h3>
-                    <p class="text-xl text-slate-600" data-i18n="feat2_desc">内置 Youtu-llm 模型，完全离线运行。所有数据仅在本地处理，安全无忧。</p>
+                    <h3 class="text-4xl font-bold text-slate-900 mb-4" data-i18n="feat2_title">On-Device Model<br><span class="text-slate-500">100% Privacy</span></span></h3>
+                    <p class="text-xl text-slate-600" data-i18n="feat2_desc">Built-in Youtu-llm models running completely offline. All data is processed locally.</p>
                 </div>
 
-                <!-- 特性 3 -->
+                <!--  3 -->
                 <div class="feature-text absolute w-full opacity-0 transform translate-y-10" id="txt-3">
-                    <h3 class="text-4xl font-bold text-slate-900 mb-4" data-i18n="feat3_title">读文件、看网页<br><span class="text-slate-500">全能助手</span></h3>
-                    <p class="text-xl text-slate-600" data-i18n="feat3_desc">模拟键鼠操作、接入 MCP 服务器。在本地运行一个真正的多功能智能体。</p>
+                    <h3 class="text-4xl font-bold text-slate-900 mb-4" data-i18n="feat3_title">Reads Files & Web<br><span class="text-slate-500">All-Round Agent</span></span></h3>
+                    <p class="text-xl text-slate-600" data-i18n="feat3_desc">Simulates mouse/keyboard actions, connects to MCP servers. Run a versatile agent locally.</p>
                 </div>
 
-                <!-- 特性 4 -->
+                <!--  4 -->
                 <div class="feature-text absolute w-full opacity-0 transform translate-y-10" id="txt-4">
-                    <h3 class="text-4xl font-bold text-slate-900 mb-4" data-i18n="feat4_title">桌面新技能<br><span class="text-slate-500">一学就掌握</span></h3>
-                    <p class="text-xl text-slate-600" data-i18n="feat4_desc">「技能」机制允许 Tip 学习你教它的方法。定制化属于你的桌面自动化技能。</p>
+                    <h3 class="text-4xl font-bold text-slate-900 mb-4" data-i18n="feat4_title">New Desktop Skills<br><span class="text-slate-500">Learn and Master</span></span></h3>
+                    <p class="text-xl text-slate-600" data-i18n="feat4_desc">"Skill" mechanism allows Tip to learn from methods you teach it. Customize your own desktop automation skills.</p>
                 </div>
             </div>
 
-            <!-- 右侧：图片堆叠区 -->
+            <!--  -->
             <div class="w-full md:w-1/2 flex items-center justify-center pl-0 md:pl-10 mt-10 md:mt-0">
                 <div class="relative w-full max-w-[540px] aspect-square bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xl">
                     <img id="img-1" src="https://github.com/user-attachments/assets/8650e4cf-e6ba-487f-bf62-b1abc4dbbbb7" class="img-stack" alt="Interaction">
@@ -140,44 +135,41 @@
         </div>
     </section>
 
-    <!-- 章节：Youtu-LLM 介绍 -->
+    <!-- Youtu-LLM  -->
     <section id="llm" class="py-32 bg-white border-t border-slate-200">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16 space-y-4">
                 <span class="text-blue-500 font-semibold tracking-wide text-sm uppercase">The Engine Inside</span>
                 <h2 class="text-4xl md:text-6xl font-bold text-slate-900">
                     Youtu-LLM <br>
-                    <span class="text-slate-500 text-3xl md:text-5xl" data-i18n="llm_subtitle">小巧身躯，强悍性能</span>
+                    <span class="text-slate-500 text-3xl md:text-5xl" data-i18n="llm_subtitle">Small Size, Massive Power</span>
                 </h2>
-                <p class="text-slate-600 max-w-3xl mx-auto text-lg pt-4" data-i18n="llm_intro">
-                    1.96B 参数，128K 上下文。专为 STEM、代码与智能体任务设计。<br>
-                    在轻量级模型中重新定义 SOTA。
-                </p>
+                <p class="text-slate-600 max-w-3xl mx-auto text-lg pt-4" data-i18n="llm_intro">1.96B Params, 128K Context. Designed for STEM, Coding & Agent tasks.<br>Redefining SOTA for lightweight models.</p>
             </div>
 
-            <!-- 核心亮点 Grid -->
+            <!--  Grid -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
                 <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:border-blue-200 hover:shadow-md transition duration-300">
-                    <div class="text-4xl mb-4">🔬</div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2" data-i18n="highlight1_title">STEM 优先设计</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed" data-i18n="highlight1_desc">从词表构建到课程学习，一切以提升 STEM 能力和智能体能力为出发点。</p>
+                    <div class="text-4xl mb-4"></div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2" data-i18n="highlight1_title">STEM-First Design</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed" data-i18n="highlight1_desc">From vocabulary construction to curriculum learning, everything starts with improving STEM and Agent capabilities.</p>
                 </div>
                 <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:border-blue-200 hover:shadow-md transition duration-300">
-                    <div class="text-4xl mb-4">🤖</div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2" data-i18n="highlight2_title">原生智能体能力</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed" data-i18n="highlight2_desc">128K 长上下文训练 + Agentic Mid-training，轻松应对多轮复杂端侧任务。</p>
+                    <div class="text-4xl mb-4"></div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2" data-i18n="highlight2_title">Native Agent Capabilities</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed" data-i18n="highlight2_desc">128K long context training + Agentic Mid-training. Easily handles multi-turn complex on-device tasks.</p>
                 </div>
                 <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:border-blue-200 hover:shadow-md transition duration-300">
-                    <div class="text-4xl mb-4">🚀</div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2" data-i18n="highlight3_title">SOTA 性能 (MLA)</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed" data-i18n="highlight3_desc">基于 dense MLA 架构，超越传统 GQA/MHA 范式，轻松集成现有生态。</p>
+                    <div class="text-4xl mb-4"></div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2" data-i18n="highlight3_title">SOTA Performance (MLA)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed" data-i18n="highlight3_desc">Based on dense MLA architecture, surpassing traditional GQA/MHA paradigms. Easy to integrate.</p>
                 </div>
             </div>
 
-            <!-- 性能对比面板 -->
+            <!--  -->
             <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-lg">
                 <div class="p-6 border-b border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <h3 class="text-xl font-bold text-slate-900" data-i18n="bench_title">性能基准测试</h3>
+                    <h3 class="text-xl font-bold text-slate-900" data-i18n="bench_title">Benchmarks</h3>
                     <div class="flex bg-slate-100 rounded-lg p-1">
                         <button onclick="switchTab('base')" id="tab-base" class="px-4 py-1.5 rounded-md text-sm font-medium text-white bg-gradient-to-r from-purple-500 to-blue-500 shadow transition">Base Model</button>
                         <button onclick="switchTab('instruct')" id="tab-instruct" class="px-4 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 transition">Instruct Model</button>
@@ -208,7 +200,7 @@
                                 <tr><td>SWE-Bench-Verified (Agent)</td><td>0.6%</td><td>7.2%</td><td>5.7%</td><td>-</td><td>-</td><td class="highlight-win">17.7%</td></tr>
                             </tbody>
                         </table>
-                        <p class="text-xs text-slate-500 mt-4 text-center">* 部分数据摘录，查看 <a href="https://github.com/TencentCloudADP/youtu-tip/tree/master/youtu-llm" class="text-blue-600 hover:underline">README</a> 获取完整复现代码。</p>
+                        <p class="text-xs text-slate-500 mt-4 text-center">*  <a href="https://github.com/TencentCloudADP/youtu-tip/tree/master/youtu-llm" class="text-blue-600 hover:underline">README</a> </p>
                     </div>
 
                     <!-- Instruct Model Table -->
@@ -228,17 +220,17 @@
                                 <tr><td>xbench (Agent)</td><td>11.7%</td><td>13.9%</td><td>18.4%</td><td class="highlight-win">19.5%</td></tr>
                                 <tr><td>SWE-Bench-Verified</td><td>0.6%</td><td>7.2%</td><td>5.7%</td><td class="highlight-win">17.7%</td></tr>
                                 <tr><td>EnConda-Bench</td><td>10.8%</td><td>3.5%</td><td>16.1%</td><td class="highlight-win">21.5%</td></tr>
-                                <tr><td>τ²-Bench (Tool)</td><td>2.6%</td><td>9.7%</td><td>10.9%</td><td class="highlight-win">15.0%</td></tr>
+                                <tr><td>-Bench (Tool)</td><td>2.6%</td><td>9.7%</td><td>10.9%</td><td class="highlight-win">15.0%</td></tr>
                             </tbody>
                         </table>
-                         <p class="text-xs text-slate-500 mt-4 text-center">* 对比同级别指令模型表现。</p>
+                         <p class="text-xs text-slate-500 mt-4 text-center">* </p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 章节：Youtu-Agent 框架 -->
+    <!-- Youtu-Agent  -->
     <section id="framework" class="py-32 bg-[#F5F5F7] border-t border-slate-200 relative overflow-hidden">
         <div class="absolute -top-[20%] -right-[10%] w-[800px] h-[800px] bg-blue-100/50 blur-[100px] rounded-full pointer-events-none mix-blend-multiply"></div>
         <div class="absolute top-[20%] -left-[10%] w-[600px] h-[600px] bg-purple-100/50 blur-[100px] rounded-full pointer-events-none mix-blend-multiply"></div>
@@ -246,7 +238,7 @@
         <div class="max-w-7xl mx-auto px-6 relative z-10">
             <div class="flex flex-col md:flex-row gap-16 items-center">
                 
-                <!-- 左侧：文案与特性 -->
+                <!--  -->
                 <div class="w-full md:w-1/2 space-y-10">
                     <div class="space-y-4">
                         <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-600 font-semibold tracking-wide text-xs uppercase mb-2">Open Source Framework</span>
@@ -254,41 +246,39 @@
                             Build with <br>
                             <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-violet-600">Youtu-Agent</span>
                         </h2>
-                        <p class="text-slate-600 text-lg leading-relaxed" data-i18n="agent_intro">
-                            Youtu-Tip 的强大动力源泉。一个灵活、高性能的智能体构建框架。支持自动化生成、混合策略优化，助你轻松构建 SOTA 级应用。
-                        </p>
+                        <p class="text-slate-600 text-lg leading-relaxed" data-i18n="agent_intro">The engine behind Youtu-Tip. A flexible, high-performance framework for autonomous agents. Featuring automated generation and hybrid policy optimization.</p>
                     </div>
 
-                    <!-- 特性列表 -->
+                    <!--  -->
                     <div class="space-y-6">
                         <!-- Feature 1 -->
                         <div class="flex gap-5 items-start">
                             <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-200 flex items-center justify-center text-2xl text-blue-500">
-                                ⚡️
+                                
                             </div>
                             <div>
-                                <h4 class="text-slate-900 font-bold text-lg" data-i18n="agent_feat1_title">自动化智能体生成</h4>
-                                <p class="text-slate-500 text-sm mt-1 leading-relaxed" data-i18n="agent_feat1_desc">描述需求，Meta-Agent 自动编写工具代码与配置。</p>
+                                <h4 class="text-slate-900 font-bold text-lg" data-i18n="agent_feat1_title">Automated Agent Generation</h4>
+                                <p class="text-slate-500 text-sm mt-1 leading-relaxed" data-i18n="agent_feat1_desc">Describe tasks, and Meta-Agent auto-generates tool code & agent configs.</p>
                             </div>
                         </div>
                         <!-- Feature 2 -->
                         <div class="flex gap-5 items-start">
                              <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-200 flex items-center justify-center text-2xl text-purple-500">
-                                🧠
+                                
                             </div>
                             <div>
-                                <h4 class="text-slate-900 font-bold text-lg" data-i18n="agent_feat2_title">无需训练的持续进化</h4>
-                                <p class="text-slate-500 text-sm mt-1 leading-relaxed" data-i18n="agent_feat2_desc">独创 Training-Free GRPO，低成本积累经验，越用越强。</p>
+                                <h4 class="text-slate-900 font-bold text-lg" data-i18n="agent_feat2_title">Continuous Evolution</h4>
+                                <p class="text-slate-500 text-sm mt-1 leading-relaxed" data-i18n="agent_feat2_desc">Training-Free GRPO enables experience learning without parameter updates.</p>
                             </div>
                         </div>
                         <!-- Feature 3 -->
                         <div class="flex gap-5 items-start">
                              <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-200 flex items-center justify-center text-2xl text-amber-500">
-                                🏆
+                                
                             </div>
                             <div>
-                                <h4 class="text-slate-900 font-bold text-lg" data-i18n="agent_feat3_title">SOTA 性能验证</h4>
-                                <p class="text-slate-500 text-sm mt-1 leading-relaxed" data-i18n="agent_feat3_desc">WebWalkerQA (71.47%) 与 GAIA (72.8%) 领跑者。</p>
+                                <h4 class="text-slate-900 font-bold text-lg" data-i18n="agent_feat3_title">Verified SOTA Performance</h4>
+                                <p class="text-slate-500 text-sm mt-1 leading-relaxed" data-i18n="agent_feat3_desc">Leading scores on WebWalkerQA (71.47%) and GAIA (72.8%).</p>
                             </div>
                         </div>
                     </div>
@@ -297,15 +287,15 @@
                         <a href="https://github.com/TencentCloudADP/youtu-agent" target="_blank" class="inline-flex items-center gap-2 text-slate-900 bg-white border border-slate-300 px-6 py-3 rounded-full hover:bg-slate-50 hover:shadow-md transition-all group font-medium">
                             <svg class="w-5 h-5 text-slate-900" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                             <span data-i18n="btn_view_repo">View on GitHub</span>
-                            <span class="group-hover:translate-x-1 transition-transform text-slate-400">→</span>
+                            <span class="group-hover:translate-x-1 transition-transform text-slate-400"></span>
                         </a>
                     </div>
                 </div>
 
-                <!-- 右侧：代码终端演示 -->
+                <!--  -->
                 <div class="w-full md:w-1/2">
                     <div class="rounded-2xl bg-[#0F1117] border border-slate-900/10 shadow-2xl overflow-hidden font-mono text-sm leading-relaxed relative group transform transition hover:-translate-y-1 duration-500">
-                        <!-- Mac 窗口控制点 -->
+                        <!-- Mac  -->
                         <div class="bg-[#1e1e1e] px-4 py-3 border-b border-white/5 flex gap-2 items-center">
                              <div class="flex gap-2">
                                 <div class="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
@@ -315,7 +305,7 @@
                             <div class="ml-auto text-xs text-slate-400 font-medium opacity-60">research_agent.yaml</div>
                         </div>
                         
-                        <!-- 代码内容 -->
+                        <!--  -->
                         <div class="p-6 text-gray-300 overflow-x-auto">
                             <div class="space-y-1 font-mono text-sm">
                                 <div><span class="text-purple-400">agent</span>:</div>
@@ -335,7 +325,7 @@
                             </div>
                         </div>
                         
-                        <!-- 悬浮提示 -->
+                        <!--  -->
                         <div class="absolute bottom-4 right-4 bg-blue-600/20 text-blue-300 px-3 py-1 rounded text-xs border border-blue-500/30 opacity-0 group-hover:opacity-100 transition">
                             Sample Configuration
                         </div>
@@ -346,57 +336,57 @@
         </div>
     </section>
 
-    <!-- 下载区域 -->
+    <!--  -->
     <footer class="py-12 text-center text-slate-500 text-sm bg-white border-t border-slate-200">
         <p>&copy; 2025 Youtu-Tip. Open Source Project.</p>
     </footer>
 
-    <!-- 脚本逻辑 -->
+    <!--  -->
     <script>
         gsap.registerPlugin(ScrollTrigger);
 
-        // --- 1. Hero 动画 ---
+        // --- 1. Hero  ---
         const tl = gsap.timeline();
         tl.to(".hero-anim", { y: 0, opacity: 1, duration: 1, stagger: 0.2, ease: "power3.out" })
           .to(".hero-video-anim", { opacity: 1, y: 0, duration: 1, ease: "power2.out" }, "-=0.5");
 
-        // --- 2. 核心修复：滚动视差 (文字+图片切换) ---
-        // 我们不设置 CSS 高度，而是让 ScrollTrigger 钉住(pin) 3000px 的滚动距离
-        // 这样滚动完 3000px 后，页面会自动解冻，不会留下空白
+        // --- 2.  (+) ---
+        //  CSS  ScrollTrigger (pin) 3000px 
+        //  3000px 
         const scrollTl = gsap.timeline({
             scrollTrigger: {
                 trigger: "#features",
                 start: "top top",
-                end: "+=4000", // 滚动距离：决定动画播放时长
-                pin: true,     // 钉住
-                scrub: true,   // 绑定滚动条
+                end: "+=4000", // 
+                pin: true,     // 
+                scrub: true,   // 
                 anticipatePin: 1
             }
         });
 
         scrollTl
-            // 阶段 1 -> 2
-            .to("#txt-1", { opacity: 0, y: -20, duration: 1 }) // 文字1 上浮消失
-            .to("#img-1", { opacity: 0, duration: 1 }, "<")    // 图片1 淡出
-            .to("#txt-2", { opacity: 1, y: 0, duration: 1 })   // 文字2 上浮出现
-            .to("#img-2", { opacity: 1, duration: 1 }, "<")    // 图片2 淡入
-            .to({}, { duration: 1 }) // 停顿一会儿，让用户看完内容
+            //  1 -> 2
+            .to("#txt-1", { opacity: 0, y: -20, duration: 1 }) // 1 
+            .to("#img-1", { opacity: 0, duration: 1 }, "<")    // 1 
+            .to("#txt-2", { opacity: 1, y: 0, duration: 1 })   // 2 
+            .to("#img-2", { opacity: 1, duration: 1 }, "<")    // 2 
+            .to({}, { duration: 1 }) // 
 
-            // 阶段 2 -> 3
+            //  2 -> 3
             .to("#txt-2", { opacity: 0, y: -20, duration: 1 })
             .to("#img-2", { opacity: 0, duration: 1 }, "<")
             .to("#txt-3", { opacity: 1, y: 0, duration: 1 })
             .to("#img-3", { opacity: 1, duration: 1 }, "<")
-            .to({}, { duration: 1 }) // 停顿
+            .to({}, { duration: 1 }) // 
 
-            // 阶段 3 -> 4
+            //  3 -> 4
             .to("#txt-3", { opacity: 0, y: -20, duration: 1 })
             .to("#img-3", { opacity: 0, duration: 1 }, "<")
             .to("#txt-4", { opacity: 1, y: 0, duration: 1 })
             .to("#img-4", { opacity: 1, duration: 1 }, "<")
-            .to({}, { duration: 1 }); // 停顿
+            .to({}, { duration: 1 }); // 
 
-        // 3. LLM Tab 切换逻辑
+        // 3. LLM Tab 
         function switchTab(type) {
             const baseBtn = document.getElementById('tab-base');
             const instructBtn = document.getElementById('tab-instruct');
@@ -416,47 +406,44 @@
             }
         }
 
-        // 4. 语言切换 (包含新章节)
-        const translations = {
+        // 4.  ()
+                const translations = {
             zh: {
-                nav_features: "特性",
-                nav_llm: "模型",
-                nav_framework: "框架",
-                nav_download: "下载",
-                hero_title: "Youtu-Tip 端侧AI助手",
-                hero_subtitle: "Tip 是一个主动式端侧 AI 助手，一键调用，智能理解当前工作内容。离线可用，保护隐私。",
-                btn_download: "下载 macOS 版（M 系列）",
-                hero_note: "目前仅支持 Apple Silicon (M 系列芯片)",
-                feat1_title: '一个按键<br><span class="text-slate-500">AI 超级入口</span>',
-                feat1_desc: "按下热键或选中文本，Tip 随时待命。打造更智能的 Spotlight，带来极致便捷体验。",
-                feat2_title: '端侧模型<br><span class="text-slate-500">百分百隐私</span>',
-                feat2_desc: "内置 Youtu-llm 模型，完全离线运行。所有数据仅在本地处理，安全无忧。",
-                feat3_title: '读文件、看网页<br><span class="text-slate-500">全能助手</span>',
-                feat3_desc: "模拟键鼠操作、接入 MCP 服务器。在本地运行一个真正的多功能智能体。",
-                feat4_title: '桌面新技能<br><span class="text-slate-500">一学就掌握</span>',
-                feat4_desc: "「技能」机制允许 Tip 学习你教它的方法。定制化属于你的桌面自动化技能。",
-                // LLM Section
-                llm_subtitle: "小巧身躯，强悍性能",
-                llm_intro: "1.96B 参数，128K 上下文。专为 STEM、代码与智能体任务设计。<br>在轻量级模型中重新定义 SOTA。",
-                highlight1_title: "STEM 优先设计",
-                highlight1_desc: "从词表构建到课程学习，一切以提升 STEM 能力和智能体能力为出发点。",
-                highlight2_title: "原生智能体能力",
-                highlight2_desc: "128K 长上下文训练 + Agentic Mid-training，轻松应对多轮复杂端侧任务。",
-                highlight3_title: "SOTA 性能 (MLA)",
-                highlight3_desc: "基于 dense MLA 架构，超越传统 GQA/MHA 范式，轻松集成现有生态。",
-                bench_title: "性能基准测试",
-                // Youtu-Agent Section
-                agent_intro: "Youtu-Tip 的强大动力源泉。一个灵活、高性能的智能体构建框架。支持自动化生成、混合策略优化，助你轻松构建 SOTA 级应用。",
-                agent_feat1_title: "自动化智能体生成",
-                agent_feat1_desc: "描述需求，Meta-Agent 自动编写工具代码与智能体配置。",
-                agent_feat2_title: "无需训练的持续进化",
-                agent_feat2_desc: "独创 Training-Free GRPO，低成本积累经验，越用越强。",
-                agent_feat3_title: "SOTA 性能验证",
-                agent_feat3_desc: "WebWalkerQA (71.47%) 与 GAIA (72.8%) 领跑者。",
-                btn_view_repo: "在 GitHub 上查看",
-                // End
-                ready_title: "准备好体验未来了吗？",
-                btn_github: "前往 GitHub Release 下载"
+                nav_features: "Features",
+                nav_llm: "Model",
+                nav_framework: "Framework",
+                nav_download: "Download",
+                hero_title: "Youtu-Tip AI Assistant",
+                hero_subtitle: "Tip is a proactive on-device AI assistant: one hotkey, understands what's on your screen. Offline-ready and privacy-first.",
+                btn_download: "Download for macOS (Apple Silicon)",
+                hero_note: "Currently Apple Silicon (M-Series) only",
+                feat1_title: "One Keystroke<br><span class="text-slate-500">Super AI Entry</span>",
+                feat1_desc: "Press a hotkey or select text, Tip is ready. A smarter Spotlight for the ultimate convenient experience.",
+                feat2_title: "On-Device Model<br><span class="text-slate-500">100% Privacy</span>",
+                feat2_desc: "Built-in Youtu-llm models running completely offline. All data is processed locally.",
+                feat3_title: "Reads Files & Web<br><span class="text-slate-500">All-Round Agent</span>",
+                feat3_desc: "Simulates mouse/keyboard actions, connects to MCP servers. Run a versatile agent locally.",
+                feat4_title: "New Desktop Skills<br><span class="text-slate-500">Learn and Master</span>",
+                feat4_desc: ""Skill" mechanism allows Tip to learn from methods you teach it. Customize your own desktop automation skills.",
+                llm_subtitle: "Small Size, Massive Power",
+                llm_intro: "1.96B Params, 128K Context. Designed for STEM, Coding & Agent tasks.<br>Redefining SOTA for lightweight models.",
+                highlight1_title: "STEM-First Design",
+                highlight1_desc: "From vocabulary construction to curriculum learning, everything starts with improving STEM and Agent capabilities.",
+                highlight2_title: "Native Agent Capabilities",
+                highlight2_desc: "128K long context training + Agentic Mid-training. Easily handles multi-turn complex on-device tasks.",
+                highlight3_title: "SOTA Performance (MLA)",
+                highlight3_desc: "Based on dense MLA architecture, surpassing traditional GQA/MHA paradigms. Easy to integrate.",
+                bench_title: "Benchmarks",
+                agent_intro: "The engine behind Youtu-Tip. A flexible, high-performance framework for autonomous agents. Featuring automated generation and hybrid policy optimization.",
+                agent_feat1_title: "Automated Agent Generation",
+                agent_feat1_desc: "Describe tasks, and Meta-Agent auto-generates tool code & agent configs.",
+                agent_feat2_title: "Continuous Evolution",
+                agent_feat2_desc: "Training-Free GRPO enables experience learning without parameter updates.",
+                agent_feat3_title: "Verified SOTA Performance",
+                agent_feat3_desc: "Leading scores on WebWalkerQA (71.47%) and GAIA (72.8%).",
+                btn_view_repo: "View on GitHub",
+                ready_title: "Ready to experience the future?",
+                btn_github: "Download from GitHub Release",
             },
             en: {
                 nav_features: "Features",
@@ -467,15 +454,14 @@
                 hero_subtitle: "Tip is a proactive on-device AI assistant: one hotkey, understands what's on your screen. Offline-ready and privacy-first.",
                 btn_download: "Download for macOS (Apple Silicon)",
                 hero_note: "Currently Apple Silicon (M-Series) only",
-                feat1_title: 'One Keystroke<br><span class="text-slate-500">Super AI Entry</span>',
+                feat1_title: "One Keystroke<br><span class="text-slate-500">Super AI Entry</span>",
                 feat1_desc: "Press a hotkey or select text, Tip is ready. A smarter Spotlight for the ultimate convenient experience.",
-                feat2_title: 'On-Device Model<br><span class="text-slate-500">100% Privacy</span>',
+                feat2_title: "On-Device Model<br><span class="text-slate-500">100% Privacy</span>",
                 feat2_desc: "Built-in Youtu-llm models running completely offline. All data is processed locally.",
-                feat3_title: 'Reads Files & Web<br><span class="text-slate-500">All-Round Agent</span>',
+                feat3_title: "Reads Files & Web<br><span class="text-slate-500">All-Round Agent</span>",
                 feat3_desc: "Simulates mouse/keyboard actions, connects to MCP servers. Run a versatile agent locally.",
-                feat4_title: 'New Desktop Skills<br><span class="text-slate-500">Learn and Master</span>',
-                feat4_desc: "\"Skill\" mechanism allows Tip to learn from methods you teach it. Customize your own desktop automation skills.",
-                // LLM Section
+                feat4_title: "New Desktop Skills<br><span class="text-slate-500">Learn and Master</span>",
+                feat4_desc: ""Skill" mechanism allows Tip to learn from methods you teach it. Customize your own desktop automation skills.",
                 llm_subtitle: "Small Size, Massive Power",
                 llm_intro: "1.96B Params, 128K Context. Designed for STEM, Coding & Agent tasks.<br>Redefining SOTA for lightweight models.",
                 highlight1_title: "STEM-First Design",
@@ -485,7 +471,6 @@
                 highlight3_title: "SOTA Performance (MLA)",
                 highlight3_desc: "Based on dense MLA architecture, surpassing traditional GQA/MHA paradigms. Easy to integrate.",
                 bench_title: "Benchmarks",
-                // Youtu-Agent Section
                 agent_intro: "The engine behind Youtu-Tip. A flexible, high-performance framework for autonomous agents. Featuring automated generation and hybrid policy optimization.",
                 agent_feat1_title: "Automated Agent Generation",
                 agent_feat1_desc: "Describe tasks, and Meta-Agent auto-generates tool code & agent configs.",
@@ -494,9 +479,8 @@
                 agent_feat3_title: "Verified SOTA Performance",
                 agent_feat3_desc: "Leading scores on WebWalkerQA (71.47%) and GAIA (72.8%).",
                 btn_view_repo: "View on GitHub",
-                // End
                 ready_title: "Ready to experience the future?",
-                btn_github: "Download from GitHub Release"
+                btn_github: "Download from GitHub Release",
             }
         };
 
@@ -506,10 +490,10 @@
             currentLang = currentLang === 'zh' ? 'en' : 'zh';
             const btn = document.getElementById('lang-btn');
             
-            // 更新按钮文字
-            btn.textContent = currentLang === 'zh' ? 'English' : '中文';
+            // 
+            btn.textContent = currentLang === 'zh' ? 'English' : '';
 
-            // 更新所有带有 data-i18n 的元素
+            //  data-i18n 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (translations[currentLang][key]) {

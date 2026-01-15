@@ -52,7 +52,7 @@ agent:
     ### Batch Renaming (Example)  
     Plan individual renames, then chain:
     ```bash
-    mv "采购合同-最新版.pdf" "采购合同-2024Q1.pdf" && mv "发票-临时.pdf" "发票-20240315.pdf" && mv "报告-草案.docx" "季度报告-2024Q1.docx"
+    mv "-.pdf" "-2024Q1.pdf" && mv "-.pdf" "-20240315.pdf" && mv "-.docx" "-2024Q1.docx"
     ```
 
     ### File Content Operations

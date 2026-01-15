@@ -80,16 +80,16 @@ index ee8c262..7377545 100644
 -            p.console.print(log)
 -
 -            sidx = n_samples - n_more_samples
-+    # 需要全局锁的对象
-+    # model_lock = threading.Lock()  # 用于模型调用
-+    jsonl_lock = threading.Lock()  # 用于JSONL文件写入
-+    print_lock = threading.Lock()  # 用于控制台打印
++    # 
++    # model_lock = threading.Lock()  # 
++    jsonl_lock = threading.Lock()  # JSONL
++    print_lock = threading.Lock()  # 
 +
 +    def process_task(task_id, task, model, greedy, n_samples, sidx_start, target_path, raw_target_path, progress_desc):
 +        """
-+        处理单个任务的函数，用于线程池执行
++        
 +        """
-+        # 任务专属变量
++        # 
 +        p_name = task_id.replace("/", "_")
 +        sidx = sidx_start
 +        generated_count = 0
@@ -100,13 +100,13 @@ index ee8c262..7377545 100644
              while sidx < n_samples:
                  prompt = task["prompt"].strip() + "\n"
 +                
-+                # 模型调用需要加锁（如果是非线程安全的模型）  这个会强制模型串行执行推理
++                #   
 +                # with model_lock:
                  outputs = model.codegen(
                      prompt,
                      do_sample=not greedy,
 -                    num_samples=n_samples - sidx,
-+                    num_samples=n_samples - sidx, # 当前轮次需要生成的samples数量
++                    num_samples=n_samples - sidx, # samples
                  )
 -                assert outputs, "No outputs from model!"
 -                for impl in outputs:
@@ -127,9 +127,9 @@ index ee8c262..7377545 100644
 -                            f.write(
 -                                json.dumps(
 -                                    {"task_id": task_id, "solution": sanitized_solution}
-+                        # JSONL文件写入需要加锁   保证数据写入的顺序完整
++                        # JSONL   
 +                        with jsonl_lock:
-+                            # 写入sanitized版本
++                            # sanitized
 +                            with open(target_path, "a") as f:
 +                                f.write(
 +                                    json.dumps(
@@ -137,7 +137,7 @@ index ee8c262..7377545 100644
 +                                    )
 +                                    + "\n"
 +                                )
-+                            # 写入原始版本
++                            # 
 +                            with open(raw_target_path, "a") as f:
 +                                f.write(
 +                                    json.dumps({"task_id": task_id, "solution": solution, "reasoning": reasoning_content})
@@ -159,7 +159,7 @@ index ee8c262..7377545 100644
 -                            "w",
 -                            encoding="utf-8",
 -                        ) as f:
-+                        # 目录格式直接写入（无需加锁，因为每个任务有独立目录）
++                        # 
 +                        sanitized_file = os.path.join(target_path, p_name, f"{sidx}.py")
 +                        raw_file = os.path.join(raw_target_path, p_name, f"{sidx}.py")
 +                        
@@ -185,8 +185,8 @@ index ee8c262..7377545 100644
 +        
 +        return generated_count
 +
-+    # 主并行处理逻辑
-+    # 准备任务列表（先应用id_range过滤）
++    # 
++    # id_range
 +    tasks_to_process = []
 +    for task_id, task in dataset.items():
 +        if id_range is not None:
@@ -195,7 +195,7 @@ index ee8c262..7377545 100644
 +            if id_num < low or id_num >= high:
 +                continue
 +        
-+        # 计算需要生成的样本数量
++        # 
 +        n_more_samples = n_samples
 +        if not target_path.endswith(".jsonl"):
 +            p_name = task_id.replace("/", "_")
@@ -210,29 +210,29 @@ index ee8c262..7377545 100644
 +        if resume and task2nexist.get(task_id, 0) > 0:
 +            n_more_samples -= task2nexist[task_id]
 +
-+        # 如果不需要生成新样本则跳过
++        # 
 +        if n_more_samples <= 0:
 +            continue
 +        
-+        # 记录起始索引
++        # 
 +        sidx_start = n_samples - n_more_samples
 +        if sidx_start != n_samples:
 +            print(f"task{task_id} still have {n_samples-sidx_start} samples to generate")
 +        tasks_to_process.append((task_id, task, n_more_samples, sidx_start))
 +    
-+    #For debug,只处理五条数据
++    #For debug,
 +    # tasks_to_process=tasks_to_process[:5]
 +
-+    # 计算进度条总数（需要生成的总样本量）
++    # 
 +    total_samples = sum(n_more for _, _, n_more, _ in tasks_to_process)
 +    # num_workers = batch_size
 +    print(f"eval batch size: {num_workers}")
 +    print(f"total samples num that need to gen: {total_samples}")
 +    print(f"total questions num that need to gen: {len(tasks_to_process)}")
 +    with tqdm(total=total_samples, desc=f"Codegen: {model}") as pbar:
-+        with ThreadPoolExecutor(max_workers=num_workers) as executor:  # num_workers需自行定义
++        with ThreadPoolExecutor(max_workers=num_workers) as executor:  # num_workers
 +            futures = {}
-+            # 提交所有任务
++            # 
 +            for task_id, task, n_more_samples, sidx_start in tasks_to_process:
 +                future = executor.submit(
 +                    process_task,
@@ -240,7 +240,7 @@ index ee8c262..7377545 100644
 +                    task,
 +                    model,
 +                    greedy,
-+                    sidx_start + n_more_samples,  # 总共的n_samples参数
++                    sidx_start + n_more_samples,  # n_samples
 +                    sidx_start,
 +                    target_path,
 +                    raw_target_path,
@@ -248,7 +248,7 @@ index ee8c262..7377545 100644
 +                )
 +                futures[future] = task_id
 +            
-+            # 处理完成的任务
++            # 
 +            for future in as_completed(futures):
 +                task_id = futures[future]
 +                try:
@@ -260,7 +260,7 @@ index ee8c262..7377545 100644
 +                    tqdm.write(f"Task {task_id} failed: {str(e)}")
 +
 +    # if model.total_res_num == 0:
-+    #     print(f"this time, 题目总数: {model.total_res_num}, 出错数: {model.abnormal_num}, which might be the reviews already done in the previous experiment, deleting the reviews result could be work.")
++    #     print(f"this time, : {model.total_res_num}, : {model.abnormal_num}, which might be the reviews already done in the previous experiment, deleting the reviews result could be work.")
 +    # elif model.total_res_num != 0:
 +    #     pass
  
@@ -317,7 +317,7 @@ index ee8c262..7377545 100644
          model=model,
          backend=backend,
 -        batch_size=bs,
-+        batch_size=bs,  # 这个batch_size没啥用，不能控制每次处理的题目的数量
++        batch_size=bs,  # batch_size
          temperature=temperature,
          force_base_prompt=force_base_prompt,
          dataset=dataset,
@@ -498,7 +498,7 @@ index 87ef37a..a4be6e1 100644
 +
 +            if self.thinking_mode == 'think':
 +                try:
-+                    # 查找思考标记位置
++                    # 
 +                    thinking_end_index = full_response.find("</think>")
 +                    if thinking_end_index != -1:
 +                        thinking_content = full_response[:thinking_end_index].strip()
@@ -580,7 +580,7 @@ index 62274ff..8eda927 100644
  
 -def syntax_check(code, verbose=False):
 +def _safe_parse(code):
-+    """内部语法检查函数，不处理超时"""
++    """"""
 +    # ast.parse(code)
 +    # return True
      try:
@@ -592,22 +592,22 @@ index 62274ff..8eda927 100644
 +        raise False
 +
 +def syntax_check(code, verbose=False, timeout=0.01):
-+    """使用 func_timeout 实现的语法检查（支持超时机制）"""
++    """ func_timeout """
 +    try:
-+        # 使用 func_timeout 包装执行，设置超时时间
++        #  func_timeout 
 +        return func_timeout(timeout, _safe_parse, args=(code,))
 +    except FunctionTimedOut:
 +        if verbose:
-+            tqdm.write(f"⚠️ 解析超时（{timeout}秒），LLM response可能存在问题")
++            tqdm.write(f" {timeout}LLM response")
 +        return False
 +    except (SyntaxError, MemoryError) as e:
          if verbose:
              traceback.print_exc()
          return False
 +    except Exception as e:
-+        # 处理其他未知异常[6](@ref)
++        # [6](@ref)
 +        if verbose:
-+            tqdm.write(f"❌ 未知错误: {type(e).__name__}: {str(e)}")
++            tqdm.write(f" : {type(e).__name__}: {str(e)}")
 +        return False
  
  
@@ -618,7 +618,7 @@ index 0000000..fb1b119
 --- /dev/null
 +++ b/evalplus_run_test_nothink_official.sh
 @@ -0,0 +1,22 @@
-+export XDG_CACHE_HOME="./data_cache"  #local 数据存放路径
++export XDG_CACHE_HOME="./data_cache"  #local 
 +
 +task=${1}
 +model_name=${2}
@@ -646,7 +646,7 @@ index 0000000..b18a730
 --- /dev/null
 +++ b/evalplus_run_test_official.sh
 @@ -0,0 +1,22 @@
-+export XDG_CACHE_HOME="./data_cache"  #local 数据存放路径
++export XDG_CACHE_HOME="./data_cache"  #local 
 +
 +task=${1}
 +model_name=${2}

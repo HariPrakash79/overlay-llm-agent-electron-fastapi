@@ -113,7 +113,7 @@ class ChatSessionManager:
     async def stream_response(self, session_id: str, user_message: str) -> AsyncGenerator[str, None]:
         # Stream assistant output chunk-by-chunk while tracking prompts and active messages.
         session = self.ensure_session(session_id)
-        intent = session.intent or '未指定意图'
+        intent = session.intent or 'Unspecified intent'
         self.append_message(session_id, ChatMessage(role='user', content=user_message))
         chunks: List[str] = []
         prompt_record: Optional[ChatPromptRecord] = None

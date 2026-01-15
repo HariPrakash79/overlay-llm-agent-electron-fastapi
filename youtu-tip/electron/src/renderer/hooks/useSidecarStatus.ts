@@ -17,7 +17,7 @@ export function useSidecarStatus() {
   useEffect(() => {
     const current = sidecarStatus?.status
     if (current && prevStatus.current && prevStatus.current !== current && current === 'disconnected') {
-      pushToast({ message: 'Sidecar 已断开，请检查服务状态', type: 'error' })
+      pushToast({ message: 'Sidecar disconnected. Check service status.', type: 'error' })
     }
     prevStatus.current = current ?? null
   }, [pushToast, sidecarStatus?.status])

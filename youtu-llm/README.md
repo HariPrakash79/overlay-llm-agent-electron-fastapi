@@ -2,11 +2,11 @@
 
 # <img src="assets/logo.svg" alt="Tencent Youtu Lab Logo" height="26px"> Youtu-LLM: <br>Unlocking the Native Agentic Potential for Lightweight Large Language Models
 
-[🔖 中文版](README_CN.md) • [🤗 Models](https://huggingface.co/collections/tencent/youtu) • [📑 Technical Report](https://arxiv.org/abs/2512.24618) • [⭐ Contributions](#contributions) • [📊 Benchmarks](#benchmarks) • [🚀 Getting Started](#quickstart)
+[ ](README_CN.md)  [ Models](https://huggingface.co/collections/tencent/youtu)  [ Technical Report](https://arxiv.org/abs/2512.24618)  [ Contributions](#contributions)  [ Benchmarks](#benchmarks)  [ Getting Started](#quickstart)
 
 </div>
 
-## 🎯 Brief Introduction
+##  Brief Introduction
 
 **Youtu-LLM** is a new, small, yet powerful LLM, contains only 1.96B parameters, supports 128k long context, and has native agentic talents. On general evaluations, Youtu-LLM significantly outperforms SOTA LLMs of similar size in terms of Commonsense, STEM, Coding and Long Context capabilities; in agent-related testing, Youtu-LLM surpasses larger-sized leaders and is truly capable of completing multiple end2end agent tasks. 
 
@@ -23,27 +23,27 @@
 
 <a id="contributions"></a>
 
-## 🚀 Contributions and Novelty
+##  Contributions and Novelty
 
 The key contributions of Youtu-LLM are as follows:
-- 🎯 **STEM-Centric Design**: Youtu-LLM was STEM- and Agentic-centrically designed, encompassing its vocabulary fromation, data mixup and multi-stage curriculum learning.
-- 💡 **Native Agentic Talents**: Youtu-LLM was natively trained with 128K long contexts + agentic mid-training, enabling more turns of interaction in on-device scenarios.
-- ⚡ **SOTA Performance**: Youtu-LLM achieves SOTA performance on a small LLM based on the dense MLA architecture, surpassing conventional dense GQA/MHA paradigms. The MLA architecture also means that Youtu-LLM can be easily integrated into existing DSV3-oriented ecosystems.
+-  **STEM-Centric Design**: Youtu-LLM was STEM- and Agentic-centrically designed, encompassing its vocabulary fromation, data mixup and multi-stage curriculum learning.
+-  **Native Agentic Talents**: Youtu-LLM was natively trained with 128K long contexts + agentic mid-training, enabling more turns of interaction in on-device scenarios.
+-  **SOTA Performance**: Youtu-LLM achieves SOTA performance on a small LLM based on the dense MLA architecture, surpassing conventional dense GQA/MHA paradigms. The MLA architecture also means that Youtu-LLM can be easily integrated into existing DSV3-oriented ecosystems.
 
-## 🤗 Model Download
+##  Model Download
 | Model Name  | Description | Download |
 | ----------- | ----------- |-----------
-| Youtu-LLM-2B-Base  | Base model of Youtu-LLM-2B |🤗 [Model](https://huggingface.co/tencent/Youtu-LLM-2B-Base)|
-| Youtu-LLM-2B | Instruct model of Youtu-LLM-2B | 🤗 [Model](https://huggingface.co/tencent/Youtu-LLM-2B)|
-| Youtu-LLM-2B-GGUF | Instruct model of Youtu-LLM-2B, in GGUF format | 🤗 [Model](https://huggingface.co/tencent/Youtu-LLM-2B-GGUF)|
+| Youtu-LLM-2B-Base  | Base model of Youtu-LLM-2B | [Model](https://huggingface.co/tencent/Youtu-LLM-2B-Base)|
+| Youtu-LLM-2B | Instruct model of Youtu-LLM-2B |  [Model](https://huggingface.co/tencent/Youtu-LLM-2B)|
+| Youtu-LLM-2B-GGUF | Instruct model of Youtu-LLM-2B, in GGUF format |  [Model](https://huggingface.co/tencent/Youtu-LLM-2B-GGUF)|
 
-## 📰 News
+##  News
 - [2026.01.07] You can now fine-tuning Youtu-LLM with [ModelScope](https://mp.weixin.qq.com/s/JJtQWSYEjnE7GnPkaJ7UNA).
 - [2026.01.04] You can now fine-tuning Youtu-LLM with [LlamaFactory](https://github.com/hiyouga/LlamaFactory/pull/9707).
 
 <a id="benchmarks"></a>
 
-## 📊 Performance Comparisons
+##  Performance Comparisons
 
 ### Base Model
 #### General Benchmarks
@@ -113,9 +113,9 @@ We takes [APTBench](https://github.com/TencentYoutuResearch/APTBench/) for evalu
 | EnConda-Bench | 10.8% | 3.5% | <u>16.1%</u> | **21.5%** |
 | **Tool** | | | | |
 | BFCL V3 | 55.5% | 31.5% | **61.7%** | <u>58.0%</u> |
-| τ²-Bench | 2.6% | 9.7% | <u>10.9%</u> | **15.0%** |
+| -Bench | 2.6% | 9.7% | <u>10.9%</u> | **15.0%** |
 
-## 📁 Reproduce Evaluations
+##  Reproduce Evaluations
 
 We provide our evaluation codes for reproducing the above scores. 
 - For [Youtu-LLM-2B-Base](https://huggingface.co/tencent/Youtu-LLM-2B-Base), all short general benchmarks can be evaluated with [base_eval](base_eval/), and agentic metrics can be obtained with [APTBench](https://github.com/TencentYoutuResearch/APTBench/).
@@ -123,7 +123,7 @@ We provide our evaluation codes for reproducing the above scores.
 
 <a id="quickstart"></a>
 
-## 🚀 Quick Start
+##  Quick Start
 This guide will help you quickly deploy and invoke the **Youtu-LLM-2B** model. This model supports "Reasoning Mode", enabling it to generate higher-quality responses through Chain of Thought (CoT).
 
 ### 1. Environment Preparation
@@ -267,7 +267,7 @@ brew install llama.cpp
 llama-server -hf tencent/Youtu-LLM-2B-GGUF:Q8_0 --host 0.0.0.0 --port 8081  --log-disable
 ```
 
-## 📚 Citation
+##  Citation
 
 If you find this work useful, please consider citing:
 

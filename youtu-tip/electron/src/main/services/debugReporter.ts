@@ -63,7 +63,7 @@ async function buildMainLogAttachment() {
 
 export async function submitDebugReport(payload: ReportSubmitPayload): Promise<DebugReportResult> {
   if (!payload.sessionId) {
-    throw new Error('缺少 sessionId，无法生成报告')
+    throw new Error('Missing sessionId; cannot create report')
   }
   const normalizedLabel = normalizeLabel(payload.label)
   const autoKey = getAutoReportKey(payload.sessionId, normalizedLabel)
@@ -144,7 +144,7 @@ export async function submitDebugReport(payload: ReportSubmitPayload): Promise<D
         status: response.status,
         message,
       })
-      throw new Error(message || '无法生成问题报告，请稍后再试')
+      throw new Error('Unable to generate a debug report. Please try again later.')
     }
     const data = await response.json()
     return {

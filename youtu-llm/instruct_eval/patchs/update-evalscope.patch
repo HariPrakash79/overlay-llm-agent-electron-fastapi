@@ -34,54 +34,54 @@ index 00000000..0b7953c4
 +
 +def check_service_health(api_url, max_attempts=3600, interval=30):
 +    """
-+    检测服务启动状态，通过健康检查接口验证服务是否可用
 +    
-+    参数:
-+        port (int): 服务端口号
-+        max_attempts (int): 最大尝试时间（秒），默认3600秒
-+        interval (int): 检查间隔时间（秒），默认30秒
 +    
-+    返回:
-+        bool: 如果服务在超时时间内启动成功返回True，否则返回False
++    :
++        port (int): 
++        max_attempts (int): 3600
++        interval (int): 30
++    
++    :
++        bool: TrueFalse
 +    """
-+    print("检测服务启动状态...")
++    print("...")
 +    
 +    attempts = 0
 +    health_url = f"{api_url}/health"
 +    
 +    while attempts < max_attempts:
 +        try:
-+            # 发送HTTP GET请求到健康检查接口
++            # HTTP GET
 +            response = requests.get(health_url, timeout=10)
 +            
-+            # 如果返回200状态码，说明服务正常
++            # 200
 +            if response.status_code == 200:
-+                print(f"服务在端口上已成功启动")
++                print(f"")
 +                return True
 +                
 +        except requests.exceptions.RequestException as e:
-+            # 捕获所有请求异常（连接拒绝、超时等）
++            # 
 +            pass
 +        
-+        # 等待指定间隔后重试
++        # 
 +        time.sleep(interval)
 +        attempts += interval
-+        print(f"第 {attempts//interval} 次检查，已等待 {attempts} 秒...")
++        print(f" {attempts//interval}  {attempts} ...")
 +    
-+    # 如果超过最大尝试时间，服务仍未启动
-+    print(f"vLLM服务启动超时（超过 {max_attempts} 秒）")
++    # 
++    print(f"vLLM {max_attempts} ")
 +    
 +    return False
 +
-+# 使用示例
++# 
 +if __name__ == "__main__":
-+    # 检查8080端口的服务状态，最大等待1800秒（30分钟），每30秒检查一次
++    # 808018003030
 +    is_healthy = check_service_health(8080, max_attempts=1800, interval=30)
 +    
 +    if is_healthy:
-+        print("服务健康检查通过，可以继续执行后续操作")
++        print("")
 +    else:
-+        print("服务启动失败，需要排查问题")
++        print("")
 +        exit(1)
 \ No newline at end of file
 diff --git a/evalscope/api/benchmark/benchmark.py b/evalscope/api/benchmark/benchmark.py
@@ -116,7 +116,7 @@ index fc5a85b8..1c8f5cd4 100644
      """
 -    # Match <think> tag with optional attributes anywhere in the string
 -    pattern = (r'<think(?:\s+signature="([^"]*)")?(?:\s+redacted="(true)")?\s*>(.*?)</think>')
-+    pattern = (r'<think(?:\s+signature="([^"]*)")?(?:\s+redacted="(true)")?\s*>(.*?)</think>')  #捕获到第一个匹配的</think>截止
++    pattern = (r'<think(?:\s+signature="([^"]*)")?(?:\s+redacted="(true)")?\s*>(.*?)</think>')  #</think>
      match = re.search(pattern, content, re.DOTALL)
  
      if match:
@@ -194,9 +194,9 @@ index edaf0a0a..514525e1 100644
 @@ -161,9 +161,13 @@ class CEVALAdapter(MultiChoiceAdapter):
          import re
  
-         # Use regex to find the answer in the format "答案：LETTER"
--        match = re.search(r'答案：([A-D])', prediction)
-+        match=re.findall(r'答案是?\s{0,4}\*{0,2}\s{0,4}[：:]\s{0,4}\*{0,2}\s{0,4}\${0,2}([A-D])', prediction)
+         # Use regex to find the answer in the format "LETTER"
+-        match = re.search(r'([A-D])', prediction)
++        match=re.findall(r'?\s{0,4}\*{0,2}\s{0,4}[:]\s{0,4}\*{0,2}\s{0,4}\${0,2}([A-D])', prediction)
 +        if not match:
 +            match=re.findall(r'\\boxed{\s?\$?\s?(?:text{)?\s?\$?\s?([A-D])\s?\$?\s?}?\s?\$?\s?}', prediction)
          if match:
@@ -382,7 +382,7 @@ index 00000000..e7ef8288
 +    'aime25',
 +    # 'bfcl_v3',
 +    ],
-+    dataset_args={ # EvalScope内置支持，无需指定数据集ID
++    dataset_args={ # EvalScopeID
 +        'mmlu_pro':{'few_shot_num': 5, 'local_path': os.path.join(local_data_dir,'mmlu_pro')},
 +        'mmlu_redux':{'few_shot_num': 0, 'local_path': os.path.join(local_data_dir,'mmlu_redux_2.0')},
 +        'bbh':{'few_shot_num': 3, 'local_path': os.path.join(local_data_dir,'bbh')},
@@ -409,8 +409,8 @@ index 00000000..e7ef8288
 +        # 'extra_body':{'chat_template_kwargs': {'enable_thinking': False}},
 +        'presence_penalty': 1.5,
 +        # 'parallel_tool_calls': True,
-+        'timeout':60000,  # 超时时间
-+        'stream':True,  # 是否使用流式输出
++        'timeout':60000,  # 
++        'stream':True,  # 
 +    },
 +    repeats=1,
 +)
@@ -451,7 +451,7 @@ index 00000000..89a81f92
 +    datasets=[
 +    'bfcl_v3',
 +    ],
-+    dataset_args={ # EvalScope内置支持，无需指定数据集ID
++    dataset_args={ # EvalScopeID
 +        'bfcl_v3': {'extra_params':{'underscore_to_dot': True,'is_fc_model': True,}, 'local_path': os.path.join(local_data_dir,'bfcl_v3')},
 +    },
 +    eval_batch_size=80,
@@ -463,8 +463,8 @@ index 00000000..89a81f92
 +        # 'extra_body':{'chat_template_kwargs': {'enable_thinking': False}},
 +        'presence_penalty': 1.5,
 +        'parallel_tool_calls': True,
-+        'timeout':60000,  # 超时时间
-+        'stream':True,  # 是否使用流式输出
++        'timeout':60000,  # 
++        'stream':True,  # 
 +    },
 +    repeats=1,
 +)

@@ -34,24 +34,45 @@ const DEFAULT_OPENAI_MODEL = DEFAULT_PROFILE.openaiModel || ''
 const DEFAULT_OPENAI_BASE_URL = DEFAULT_PROFILE.openaiBaseUrl || ''
 const DEFAULT_OPENAI_API_KEY = DEFAULT_PROFILE.apiKey || ''
 const DEFAULT_YOUTU_AGENT_CONFIG = 'agents/simple/base'
+const LAST_PROFILE_STORAGE_KEY = 'tip.lastProfileByProvider'
 const YOUTU_AGENT_CONFIG_OPTIONS = [
   {
     value: DEFAULT_YOUTU_AGENT_CONFIG,
-    label: '基础助手（纯文本，无工具）',
+    label: 'Basic assistant (text-only, no tools)',
   },
   {
     value: 'agents/examples/file_manager',
-    label: 'File Manager（支持bash命令）',
+    label: 'File Manager (bash tools)',
   },
   {
     value: 'agents/examples/bash_fileparsing',
-    label: 'File Manager plus（支持bash命令及文档解析）',
+    label: 'File Manager plus (bash tools + file parsing)',
   },
 ]
 
 const sanitizeValue = (value: string | null | undefined, fallback: string) => {
   const trimmed = (value ?? '').trim()
   return trimmed || fallback
+}
+
+const readLastProfileByProvider = () => {
+  if (typeof window === 'undefined') return {}
+  try {
+    const raw = window.localStorage.getItem(LAST_PROFILE_STORAGE_KEY)
+    if (!raw) return {}
+    const parsed = JSON.parse(raw)
+    if (!parsed || typeof parsed !== 'object') return {}
+    return parsed as Record<string, string>
+  } catch {
+    return {}
+  }
+}
+
+const writeLastProfileByProvider = (provider: string, profileId: string) => {
+  if (typeof window === 'undefined') return
+  const current = readLastProfileByProvider()
+  current[provider] = profileId
+  window.localStorage.setItem(LAST_PROFILE_STORAGE_KEY, JSON.stringify(current))
 }
 
 const VISION_KEYWORDS = ['vision', 'vl', 'gpt-4o', 'omni', 'gemini', 'flash', 'image', 'visual', 'sonnet', 'haiku', 'pixtral', 'qwen2.5']
@@ -92,9 +113,9 @@ function buildInitialForm(settings: AppSettings | null | undefined): SettingsFor
 }
 
 function getFeatureHint(hasVlm: boolean, supportsImage: boolean | undefined, heuristicsTextOnly: boolean) {
-  if (!hasVlm) return '未设置 VLM 或当前模型不支持图像输入，视觉与 GUI Agent 功能关闭。'
-  if (supportsImage === false) return '当前 VLM 不支持图像输入，请更换模型。'
-  if (heuristicsTextOnly && supportsImage === undefined) return '提示：模型名看起来像纯文本，建议确认是否支持图像输入。'
+  if (!hasVlm) return 'No VLM set or current model does not support images. Vision and GUI Agent are disabled.'
+  if (supportsImage === false) return 'Current VLM does not support image input. Please choose another model.'
+  if (heuristicsTextOnly && supportsImage === undefined) return 'Note: model name looks text-only. Confirm whether it supports image input.'
   return null
 }
 
@@ -108,20 +129,20 @@ type SettingsForm = {
 type TabKey = 'general' | 'llm' | 'visual' | 'gui' | 'youtu'
 
 const NAV_TABS: ReadonlyArray<{ id: TabKey; label: string; description: string }> = [
-  { id: 'general', label: '通用', description: '语言与系统控制' },
-  { id: 'llm', label: '模型', description: '模型与接入' },
-  { id: 'gui', label: 'GUI Agent', description: 'GUI Agent 控制' },
-  { id: 'youtu', label: 'Youtu Agent', description: '文本 Agent 控制' },
+  { id: 'general', label: 'General', description: 'Language and system controls' },
+  { id: 'llm', label: 'Model', description: 'Models and access' },
+  { id: 'gui', label: 'GUI Agent', description: 'GUI Agent controls' },
+  { id: 'youtu', label: 'Youtu Agent', description: 'Text Agent controls' },
 ] as const
 
 const TAB_META: Record<TabKey, { title: string; subtitle: string }> = {
-  general: { title: '通用', subtitle: '系统语言与基础控制' },
-  llm: { title: '模型', subtitle: '配置模型接入参数' },
-  gui: { title: 'GUI Agent', subtitle: '管理 GUI Agent 可复用的技能脚本' },
-  youtu: { title: 'Youtu Agent', subtitle: '管理 Youtu Agent 的可用性与配置。后续将支持按配置校验兼容性。' },
+  general: { title: 'General', subtitle: 'System language and basic controls' },
+  llm: { title: 'Model', subtitle: 'Configure model access' },
+  gui: { title: 'GUI Agent', subtitle: 'Manage reusable GUI Agent skills' },
+  youtu: { title: 'Youtu Agent', subtitle: 'Manage Youtu Agent availability and config. Compatibility checks will be added.' },
   visual: {
     title: 'Youtu Agent',
-    subtitle: '管理 Youtu Agent 的可用性与配置。后续将支持按配置校验兼容性。',
+    subtitle: 'Manage Youtu Agent availability and config. Compatibility checks will be added.',
   },
 }
 
@@ -157,6 +178,9 @@ type LlmTabProps = {
   confirmButtonLabel: string
   llmDirty: boolean
   llmActionError: string | null
+  quickToggleDisabled: boolean
+  onQuickToggle: () => void
+  providerStatusMessage: string | null
   onSelectProfile: (id: string) => void
   onAddProfile: (provider: LLMProvider) => void
   onDeleteProfile: (profile: LLMProfile) => void
@@ -200,15 +224,15 @@ function GeneralTab({
     <div className="flex flex-col gap-4 text-sm text-slate-600">
       <div className="flex flex-col gap-2 rounded-[22px] border border-slate-200/80 bg-white/75 py-2">
         <label className="flex flex-col gap-2">
-          <span className="text-xs uppercase tracking-[0.3em] text-slate-400">偏好语言</span>
+          <span className="text-xs uppercase tracking-[0.3em] text-slate-400">Preferred language</span>
           <select
             value={form.language}
             onChange={(event) => onLanguageChange(event.target.value)}
             className={clsx(inputClass, 'appearance-none')}
             style={interactiveRegionStyle}
           >
-            <option value="system">跟随系统</option>
-            <option value="zh-CN">中文</option>
+            <option value="system">Follow system</option>
+            <option value="zh-CN">Chinese</option>
             <option value="en-US">English</option>
           </select>
         </label>
@@ -217,7 +241,7 @@ function GeneralTab({
       <div className="flex flex-col gap-2 rounded-[22px] border border-slate-200/80 bg-white/75 py-1" style={interactiveRegionStyle}>
         <div className="grid grid-cols-1 gap-1.5">
           <label className="flex flex-col gap-1">
-            <span className="text-[11px] uppercase tracking-[0.2em] text-slate-400">默认 LLM</span>
+            <span className="text-[11px] uppercase tracking-[0.2em] text-slate-400">Default LLM</span>
             <select
               value={activeProfileId}
               onChange={(event) => onSelectLlm(event.target.value)}
@@ -226,23 +250,23 @@ function GeneralTab({
             >
               {sortedProfiles.map((profile) => (
                 <option key={profile.id} value={profile.id}>
-                  {profile.name} · {profile.provider === 'tip_cloud' ? 'Tip Cloud' : profile.provider === 'ollama' ? 'Ollama' : 'OpenAI'}
+                  {profile.name} ? {profile.provider === 'tip_cloud' ? 'Tip Cloud' : profile.provider === 'ollama' ? 'Ollama' : 'OpenAI'}
                 </option>
               ))}
             </select>
           </label>
           <label className="flex flex-col gap-1">
-            <span className="text-[11px] uppercase tracking-[0.2em] text-slate-400">视觉模型（VLM）</span>
+            <span className="text-[11px] uppercase tracking-[0.2em] text-slate-400">Vision model (VLM)</span>
             <select
               value={activeVlmId}
               onChange={(event) => onSelectVlm(event.target.value)}
               className={clsx(inputClass, 'appearance-none pr-8')}
               style={interactiveRegionStyle}
             >
-              <option value="">不设置（禁用截图/GUI Agent）</option>
+              <option value="">Not set (disable screenshots/GUI Agent)</option>
               {sortedProfiles.map((profile) => (
                 <option key={profile.id} value={profile.id}>
-                  {profile.name} · {profile.provider === 'tip_cloud' ? 'Tip Cloud' : profile.provider === 'ollama' ? 'Ollama' : 'OpenAI'}
+                  {profile.name} ? {profile.provider === 'tip_cloud' ? 'Tip Cloud' : profile.provider === 'ollama' ? 'Ollama' : 'OpenAI'}
                 </option>
               ))}
             </select>
@@ -265,7 +289,7 @@ function GeneralTab({
           </button>
           {vlmActionError && <span className="text-xs text-red-600">{vlmActionError}</span>}
         </div>
-        {tipCloudNotice && !vlmActionError && <p className="text-xs text-purple-600">您正在使用Tip Cloud免费体验</p>}
+        {tipCloudNotice && !vlmActionError && <p className="text-xs text-purple-600">You are using Tip Cloud free trial</p>}
       </div>
     </div>
   )
@@ -281,6 +305,9 @@ function LlmTab({
   confirmButtonLabel,
   llmDirty,
   llmActionError,
+  quickToggleDisabled,
+  onQuickToggle,
+  providerStatusMessage,
   onSelectProfile,
   onAddProfile,
   onDeleteProfile,
@@ -288,13 +315,16 @@ function LlmTab({
   onProfileChange,
   onSave,
 }: LlmTabProps) {
+  const quickToggleLabel =
+    activeProfile.provider === 'ollama' ? 'Switch to OpenAI' : activeProfile.provider === 'tip_cloud' ? 'Switch to OpenAI' : 'Switch to Ollama'
+  const runtimeLabel = activeProfile.provider === 'ollama' ? 'Running locally (on-device)' : 'Running in cloud'
   return (
     <div className="flex flex-col gap-5 text-sm text-slate-600">
       <div className="flex flex-col gap-2 rounded-2xl border border-slate-200/80 bg-white/80 py-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-3">
           <div className="flex items-center gap-3">
             <div className="flex flex-col gap-1">
-              <span className="text-xs uppercase tracking-[0.3em] text-slate-400">模型列表</span>
+              <span className="text-xs uppercase tracking-[0.3em] text-slate-400">Model list</span>
               <div className="relative w-64">
                 <select
                   value={activeProfile.id}
@@ -304,7 +334,7 @@ function LlmTab({
                 >
                   {sortedProfiles.map((profile) => (
                     <option key={profile.id} value={profile.id}>
-                      {profile.name} · {profile.provider === 'tip_cloud' ? 'Tip Cloud' : profile.provider === 'ollama' ? 'Ollama' : 'OpenAI'}
+                      {profile.name} ? {profile.provider === 'tip_cloud' ? 'Tip Cloud' : profile.provider === 'ollama' ? 'Ollama' : 'OpenAI'}
                     </option>
                   ))}
                 </select>
@@ -324,11 +354,20 @@ function LlmTab({
           <div className="flex gap-2 pr-0">
             <button
               type="button"
+              className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white/80 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 disabled:cursor-not-allowed disabled:opacity-60"
+              style={interactiveRegionStyle}
+              onClick={onQuickToggle}
+              disabled={quickToggleDisabled}
+            >
+              {quickToggleLabel}
+            </button>
+            <button
+              type="button"
               className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white/80 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300"
               style={interactiveRegionStyle}
               onClick={() => void onAddProfile('static_openai')}
             >
-              新建
+              New
             </button>
             {!activeProfile.isLocked && (
               <button
@@ -337,27 +376,33 @@ function LlmTab({
                 style={interactiveRegionStyle}
                 onClick={() => onDeleteProfile(activeProfile)}
               >
-                删除
+                Delete
               </button>
             )}
           </div>
+        </div>
+        <div className="flex items-center gap-2 px-0 text-xs text-slate-500">
+          <span className="inline-flex items-center rounded-full border border-slate-200 bg-white/80 px-2 py-0.5 font-medium text-slate-600">
+            {runtimeLabel}
+          </span>
+          {providerStatusMessage && <span className="text-amber-600">{providerStatusMessage}</span>}
         </div>
         <div className="h-px w-full bg-slate-200/80" style={interactiveRegionStyle} />
 
         <div className="flex flex-col gap-3 sm:flex-row sm:gap-4 px-0">
           <label className="flex flex-1 flex-col gap-1">
-            <span className="text-[11px] uppercase tracking-[0.2em] text-slate-400">名称</span>
+            <span className="text-[11px] uppercase tracking-[0.2em] text-slate-400">Name</span>
             <input
               value={activeProfile.name}
               onChange={(event) => onProfileChange(activeProfile.id, { name: event.target.value })}
               className={inputClass}
               disabled={activeProfile.isLocked}
-              placeholder="自定义名称"
+              placeholder="Custom name"
             />
           </label>
           {!activeProfile.isLocked && (
             <label className="flex w-full flex-col gap-1 sm:max-w-[220px]">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-slate-400">通道</span>
+              <span className="text-[11px] uppercase tracking-[0.2em] text-slate-400">Provider</span>
               <select
                 value={activeProfile.provider}
                 onChange={(event) => void onProviderChange(activeProfile, event.target.value as LLMProvider)}
@@ -372,7 +417,7 @@ function LlmTab({
 
         <div className="flex flex-col gap-3">
           {activeProfile.provider === 'tip_cloud' ? (
-            <p className="text-xs text-slate-500">内置云端模型，无需配置。</p>
+            <p className="text-xs text-slate-500">Built-in cloud model, no configuration required.</p>
           ) : (
             <>
               {activeProfile.provider === 'static_openai' && (
@@ -426,7 +471,7 @@ function LlmTab({
                 </label>
               )}
               <label className="flex flex-col gap-1">
-                <span className="text-[11px] uppercase tracking-[0.2em] text-slate-400">模型</span>
+                <span className="text-[11px] uppercase tracking-[0.2em] text-slate-400">Model</span>
                 <input
                   value={
                     activeProfile.provider === 'ollama'
@@ -459,7 +504,7 @@ function LlmTab({
           >
             {confirmButtonLabel}
           </button>
-          {llmDirty && llmActionState === 'idle' && <p className="text-xs text-slate-500">有未保存的更改，点击上方按钮保存。</p>}
+          {llmDirty && llmActionState === 'idle' && <p className="text-xs text-slate-500">Unsaved changes. Click the button above to save.</p>}
           {llmActionError && <p className="text-xs text-red-600">{llmActionError}</p>}
         </div>
       </div>
@@ -504,13 +549,13 @@ function YoutuTab({
             disabled={!hasData || youtuActionState === 'saving' || (!youtuDirty && youtuActionState !== 'success')}
             onClick={onSave}
           >
-            {youtuActionState === 'saving' ? '保存中…' : youtuActionState === 'success' && !youtuDirty ? '已保存' : '保存'}
+            {youtuActionState === 'saving' ? 'Saving...' : youtuActionState === 'success' && !youtuDirty ? 'Saved' : 'Save'}
           </button>
           {youtuActionMessage && (
             <p className={clsx('text-xs', youtuActionState === 'error' ? 'text-red-600' : 'text-emerald-600')}>{youtuActionMessage}</p>
           )}
         </div>
-        {youtuDirty && <p className="text-xs text-amber-600">配置已修改，保存后才会生效。</p>}
+        {youtuDirty && <p className="text-xs text-amber-600">Config changed. Save to apply.</p>}
       </div>
     </div>
   )
@@ -526,7 +571,9 @@ export function SettingsApp() {
   const sidecarReady = sidecarStatus?.status === 'connected'
 
   const [form, setForm] = useState<SettingsForm>(() => buildInitialForm(data))
-  const [profiles, setProfiles] = useState<LLMProfile[]>(() => data?.llmProfiles?.length ? data.llmProfiles : [DEFAULT_PROFILE])
+  const [profiles, setProfiles] = useState<LLMProfile[]>(() =>
+    data?.llmProfiles?.length ? data.llmProfiles : [DEFAULT_PROFILE],
+  )
   const [activeProfileId, setActiveProfileId] = useState<string>(() => data?.llmActiveId || DEFAULT_PROFILE.id)
   const [activeVlmId, setActiveVlmId] = useState<string>(() => data?.vlmActiveId ?? '')
   const [activeTab, setActiveTab] = useState<TabKey>('general')
@@ -535,6 +582,7 @@ export function SettingsApp() {
   const [llmDirty, setLlmDirty] = useState(false)
   const [llmActionState, setLlmActionState] = useState<'idle' | 'saving'>('idle')
   const [llmActionError, setLlmActionError] = useState<string | null>(null)
+  const [providerStatusMessage, setProviderStatusMessage] = useState<string | null>(null)
   const [probeResult, setProbeResult] = useState<LLMProbeResult | null>(null)
   const [vlmActionState, setVlmActionState] = useState<'idle' | 'saving' | 'probing'>('idle')
   const [vlmActionError, setVlmActionError] = useState<string | null>(null)
@@ -588,6 +636,17 @@ export function SettingsApp() {
     return found ?? sortedProfiles[0] ?? DEFAULT_PROFILE
   }, [activeProfileId, sortedProfiles])
 
+  useEffect(() => {
+    if (!activeProfile.id) return
+    writeLastProfileByProvider(activeProfile.provider, activeProfile.id)
+  }, [activeProfile.id, activeProfile.provider])
+
+  useEffect(() => {
+    if (activeProfile.provider !== 'ollama') {
+      setProviderStatusMessage(null)
+    }
+  }, [activeProfile.provider])
+
   const activeVlmProfile = useMemo(
     () => profiles.find((profile) => profile.id === activeVlmId) ?? null,
     [activeVlmId, profiles],
@@ -620,12 +679,12 @@ export function SettingsApp() {
     ) => {
       const normalizeProfile = (profile: LLMProfile): LLMProfile => {
         const headers = { ...(profile.headers || {}) }
-        // 确保 Authorization 走 Bearer 头
+        // // Ensure Authorization uses the Bearer header
         if (profile.apiKey && profile.apiKey.trim()) {
           const raw = profile.apiKey.trim()
           headers.Authorization = raw.toLowerCase().startsWith('bearer ') ? raw : `Bearer ${raw}`
         }
-        // 针对 openrouter 需要附带 Referer/X-Title
+        // // OpenRouter requires Referer/X-Title headers
         const base = (profile.openaiBaseUrl || profile.baseUrl || '').toLowerCase()
         if (profile.provider === 'static_openai' && base.includes('openrouter.ai')) {
           if (!headers['HTTP-Referer']) {
@@ -716,12 +775,26 @@ export function SettingsApp() {
     }
     try {
       await window.tipSettings.checkOllama()
+      setProviderStatusMessage(null)
       return true
     } catch (error) {
       rendererLogger.error('ollama availability check failed', { error: (error as Error)?.message })
+      setProviderStatusMessage('Ollama is not running locally. Start it to use local mode.')
       return false
     }
   }, [])
+
+  const resolveLastProfileForProvider = useCallback(
+    (provider: LLMProvider) => {
+      const stored = readLastProfileByProvider()
+      const storedId = stored[provider]
+      const storedProfile = storedId
+        ? profiles.find((profile) => profile.id === storedId && profile.provider === provider)
+        : null
+      return storedProfile ?? profiles.find((profile) => profile.provider === provider) ?? null
+    },
+    [profiles],
+  )
 
   const upsertProfile = useCallback(
     (profileId: string, patch: Partial<LLMProfile>) => {
@@ -741,11 +814,12 @@ export function SettingsApp() {
         const ok = await verifyOllamaAvailability()
         setProviderCheckPending(false)
         if (!ok) {
-          window.alert('未检测到本地 Ollama 服务，请先启动后再切换到端侧模型。')
+          window.alert('Local Ollama service not detected. Start it before switching to local models.')
           return
         }
       }
       if (provider === 'ollama') {
+        setProviderStatusMessage(null)
         upsertProfile(profile.id, {
           provider,
           ollamaBaseUrl: profile.ollamaBaseUrl || 'http://127.0.0.1:11434',
@@ -754,6 +828,7 @@ export function SettingsApp() {
           apiModel: profile.ollamaModel || profile.model || DEFAULT_OLLAMA_MODEL,
         })
       } else {
+        setProviderStatusMessage(null)
         upsertProfile(profile.id, {
           provider,
           openaiBaseUrl: profile.openaiBaseUrl || DEFAULT_OPENAI_BASE_URL,
@@ -775,12 +850,15 @@ export function SettingsApp() {
         const ok = await verifyOllamaAvailability()
         setProviderCheckPending(false)
         if (!ok) {
-          window.alert('未检测到本地 Ollama 服务，请先启动后再添加端侧模型。')
+          window.alert('Local Ollama service not detected. Start it before adding local models.')
           return
         }
       }
+      if (provider !== 'ollama') {
+        setProviderStatusMessage(null)
+      }
       const id = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `profile-${Date.now()}`
-      const name = provider === 'ollama' ? 'Ollama 模型' : 'OpenAI SDK'
+      const name = provider === 'ollama' ? 'Ollama model' : 'OpenAI SDK'
       const baseProfile: LLMProfile = {
         id,
         name,
@@ -808,6 +886,27 @@ export function SettingsApp() {
     },
     [verifyOllamaAvailability],
   )
+
+  const handleQuickProviderToggle = useCallback(async () => {
+    const targetProvider = activeProfile.provider === 'ollama' ? 'static_openai' : activeProfile.provider === 'tip_cloud' ? 'static_openai' : 'ollama'
+    if (targetProvider === 'ollama') {
+      const ok = await verifyOllamaAvailability()
+      if (!ok) {
+        return
+      }
+    } else {
+      setProviderStatusMessage(null)
+    }
+    const existing = resolveLastProfileForProvider(targetProvider)
+    if (existing) {
+      setActiveProfileId(existing.id)
+      setProbeResult(null)
+      setLlmDirty(true)
+      setLlmActionError(null)
+      return
+    }
+    await handleAddProfile(targetProvider)
+  }, [activeProfile.provider, handleAddProfile, resolveLastProfileForProvider, verifyOllamaAvailability])
 
   const handleDeleteProfile = useCallback(
     (profile: LLMProfile) => {
@@ -866,7 +965,7 @@ export function SettingsApp() {
     const success = await applyUpdate(form, profiles, activeProfile.id, activeVlmId)
     if (!success) {
       setLlmActionState('idle')
-      setLlmActionError('设置保存失败，请稍后重试。')
+      setLlmActionError('Save failed. Please try again later.')
       return
     }
     setLlmDirty(false)
@@ -888,7 +987,7 @@ export function SettingsApp() {
     const saved = await applyUpdate(nextForm, profiles, activeProfileId, hasVlmSelected ? activeVlmId : '')
     if (!saved) {
       setVlmActionState('idle')
-      setVlmActionError('设置保存失败，请稍后重试。')
+      setVlmActionError('Save failed. Please try again later.')
       return
     }
     setTipCloudNotice(tipCloudSelected)
@@ -900,11 +999,11 @@ export function SettingsApp() {
     try {
       const result = await window.tipSettings?.probeVision?.(activeVlmId)
       if (!result) {
-        throw new Error('未能获取探针结果')
+        throw new Error('Failed to get probe result')
       }
       setProbeResult(result)
       if (!result.supportsImage) {
-        setVlmActionError('模型不支持图像输入，请选择其他 VLM。')
+        setVlmActionError('Model does not support image input. Choose another VLM.')
         setVlmActionMessage(null)
         const fallbackForm = { ...nextForm, visionEnabled: false, guiAgentEnabled: false }
         setActiveVlmId('')
@@ -913,10 +1012,10 @@ export function SettingsApp() {
       } else {
         const enabledForm = { ...nextForm, visionEnabled: true, guiAgentEnabled: true }
         setForm(enabledForm)
-        setVlmActionMessage('已保存并开启视觉与 GUI Agent。')
+        setVlmActionMessage('Saved and enabled Vision and GUI Agent.')
       }
     } catch (error) {
-      const message = (error as Error)?.message || '检测失败，请稍后重试。'
+      const message = (error as Error)?.message || 'Probe failed. Please try again later.'
       setVlmActionError(message)
       const fallbackForm = { ...form, visionEnabled: false, guiAgentEnabled: false }
       setForm(fallbackForm)
@@ -937,18 +1036,18 @@ export function SettingsApp() {
     const success = await applyUpdate(form, profiles, activeProfile.id, activeVlmId)
     if (!success) {
       setYoutuActionState('error')
-      setYoutuActionMessage('设置保存失败，请稍后重试。')
+      setYoutuActionMessage('Save failed. Please try again later.')
       return
     }
     setYoutuDirty(false)
     try {
       await window.tipSettings?.reloadYoutuAgent?.()
       setYoutuActionState('success')
-      setYoutuActionMessage('已保存并重新加载 Youtu Agent。')
+      setYoutuActionMessage('Saved and reloaded Youtu Agent.')
     } catch (error) {
       rendererLogger.error('reload youtu agent failed', { error: (error as Error)?.message })
       setYoutuActionState('error')
-      setYoutuActionMessage('已保存，但重建失败，请稍后重试。')
+      setYoutuActionMessage('Saved, but rebuild failed. Please try again later.')
     }
   }, [applyUpdate, form, hasData, youtuActionState, profiles, activeProfile.id])
 
@@ -957,13 +1056,13 @@ export function SettingsApp() {
 
   const tabMeta = TAB_META[activeTab]
 
-  const confirmButtonLabel = llmActionState === 'saving' ? '保存中…' : '保存'
+  const confirmButtonLabel = llmActionState === 'saving' ? 'Saving...' : 'Save'
   const generalSaveLabel =
     vlmActionState === 'saving'
-      ? '保存中…'
+      ? 'Saving...'
       : vlmActionState === 'probing'
-        ? '检测中…'
-        : '保存'
+        ? 'Checking...'
+        : 'Save'
 
   const dragRegionStyle: DragRegionStyle = { WebkitAppRegion: 'drag' }
   const interactiveRegionStyle: DragRegionStyle = { WebkitAppRegion: 'no-drag' }
@@ -978,7 +1077,7 @@ export function SettingsApp() {
           <div className="flex flex-1 flex-col">
             <div className="mb-8">
               <p className="text-xs uppercase tracking-[0.35em] text-slate-400">Tip</p>
-              <p className="mt-2 text-xl font-semibold text-slate-900">设置</p>
+              <p className="mt-2 text-xl font-semibold text-slate-900">Settings</p>
             </div>
             <nav className="flex flex-col gap-3">
               {NAV_TABS.map((tab) => (
@@ -1003,7 +1102,7 @@ export function SettingsApp() {
                 style={interactiveRegionStyle}
                 onClick={() => window.tipApp?.quit?.()}
               >
-                退出 Tip
+                Quit Tip
               </button>
             </div>
           </div>
@@ -1020,15 +1119,15 @@ export function SettingsApp() {
           {!hasData && (
             <div className="flex flex-1 items-center justify-center rounded-[22px] border border-dashed border-slate-200/80 bg-white/60 text-sm text-slate-500">
               {!sidecarReady
-                ? 'Sidecar 正在启动，请稍等片刻，再次打开设置页面'
+                ? 'Sidecar is starting. Please wait, then open Settings again.'
                 : loading
-                  ? '设置加载中…'
-                  : error ?? '无法加载设置，请稍后重试'}
+                  ? 'Loading settings...'
+                  : error ?? 'Unable to load settings. Please try again later'}
             </div>
           )}
 
           {hasData && (
-            <div className="flex-1 overflow-y-auto pr-3 min-h-0" style={interactiveRegionStyle}>
+            <>
               {activeTab === 'general' && (
                 <GeneralTab
                   form={form}
@@ -1052,7 +1151,6 @@ export function SettingsApp() {
                   }}
                 />
               )}
-
               {activeTab === 'llm' && (
                 <LlmTab
                   inputClass={inputClass}
@@ -1064,6 +1162,9 @@ export function SettingsApp() {
                   confirmButtonLabel={confirmButtonLabel}
                   llmDirty={llmDirty}
                   llmActionError={llmActionError}
+                  quickToggleDisabled={!hasData || llmActionState !== 'idle' || providerCheckPending}
+                  onQuickToggle={handleQuickProviderToggle}
+                  providerStatusMessage={providerStatusMessage}
                   onSelectProfile={handleSelectProfile}
                   onAddProfile={handleAddProfile}
                   onDeleteProfile={handleDeleteProfile}
@@ -1090,7 +1191,7 @@ export function SettingsApp() {
                 />
               )}
               {activeTab === 'gui' && <SkillsPanel interactiveRegionStyle={interactiveRegionStyle} />}
-            </div>
+            </>
           )}
 
           {error && hasData && !loading && (

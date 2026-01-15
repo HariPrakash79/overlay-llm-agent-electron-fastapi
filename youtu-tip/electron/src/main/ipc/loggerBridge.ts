@@ -1,4 +1,4 @@
-import { ipcMain } from 'electron'
+import { ipcMain } from '@main/electronShim'
 import { IPC_CHANNELS } from '@shared/constants'
 import { rendererLogger } from '../services/logger'
 import type { LogLevel } from '../services/logger'

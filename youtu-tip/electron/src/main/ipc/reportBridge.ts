@@ -1,4 +1,4 @@
-import { ipcMain } from 'electron'
+import { ipcMain } from '@main/electronShim'
 import { IPC_CHANNELS } from '@shared/constants'
 import type { ReportLaunchPayload, ReportAutoSubmitPayload } from '@shared/types'
 import { openReportWindow, getReportWindow } from '../windows/reportWindow'
@@ -31,7 +31,7 @@ export function registerReportBridge() {
     }
     const issue = payload?.issue?.trim()
     if (!issue) {
-      throw new Error('问题描述不能为空')
+      throw new Error('Issue description cannot be empty')
     }
     const result = await submitDebugReport({ ...pendingReportPayload, issue, label: 'manual' })
     pendingReportPayload = null

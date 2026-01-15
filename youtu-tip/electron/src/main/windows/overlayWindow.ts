@@ -1,4 +1,4 @@
-import { BrowserWindow, shell, screen } from 'electron'
+import { BrowserWindow, shell, screen } from '@main/electronShim'
 import type { Display } from 'electron'
 import { DEV_SERVER_URL, HTML_ENTRY, PRELOAD_DIST } from '../runtimePaths'
 import { IPC_CHANNELS } from '@shared/constants'

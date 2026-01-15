@@ -1,4 +1,4 @@
-import { BrowserWindow, screen, shell } from 'electron'
+import { BrowserWindow, screen, shell } from '@main/electronShim'
 import { DEV_SERVER_URL, HTML_ENTRY, PRELOAD_DIST } from '../runtimePaths'
 
 let guideWindow: BrowserWindow | null = null
@@ -24,7 +24,7 @@ function createGuideWindow() {
   const startY = Math.round(workArea.y + Math.max(0, (workArea.height - height) / 2))
 
   guideWindow = new BrowserWindow({
-    title: 'Tip 使用指引',
+    title: 'Tip Guide',
     width,
     height,
     x: startX,

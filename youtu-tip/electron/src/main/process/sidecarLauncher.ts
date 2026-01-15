@@ -1,7 +1,7 @@
 import { ChildProcess, spawn } from 'node:child_process'
 import net from 'node:net'
 import path from 'node:path'
-import { app } from 'electron'
+import { app } from '@main/electronShim'
 import { APP_ROOT } from '../runtimePaths'
 import {
   checkSidecarHealth,
@@ -22,7 +22,8 @@ function resolvePythonBinary() {
 
   if (app.isPackaged) {
     const resourcesPath = process.resourcesPath
-    return path.join(resourcesPath, 'sidecar', 'tip-sidecar')
+    const binary = process.platform === 'win32' ? 'tip-sidecar.exe' : 'tip-sidecar'
+    return path.join(resourcesPath, 'sidecar', binary)
   }
 
   const poetryEnv = process.env.PYTHON_POETRY_VENV

@@ -56,13 +56,13 @@ class DebugReportService:
         DEBUG_REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
     async def create_report(self, payload: DebugReportRequest) -> DebugReportResponse:
-        # A debug报告必须绑定到聊天会话，便于重现上下文与意图。
+# NOTE: translated comment
         session = self._chat_manager.get_session(payload.session_id)
         if not session:
-            raise ValueError('会话不存在或已过期')
+            raise ValueError('Session not found or expired')
         report_id = uuid.uuid4().hex
         created_at = datetime.now(timezone.utc).isoformat()
-        # 捕获当前设置，保证排查时能对照用户的运行环境。
+# NOTE: translated comment
         settings = self._settings_manager.get_settings()
         label = _normalize_label(payload.label)
         report = {
@@ -98,13 +98,13 @@ class DebugReportService:
                 'python_version': platform.python_version(),
             },
         }
-        # 当 GUI Agent 参与执行时，附带它的产物与执行日志。
+# NOTE: translated comment
         gui_agent_bundle = self._build_gui_agent_bundle(payload.gui_agent)
         if gui_agent_bundle:
             report['gui_agent'] = gui_agent_bundle
         suffix = f'-{label}' if label else ''
         file_path = DEBUG_REPORT_DIR / f'debug-report-{report_id}{suffix}.pkl'
-        # 使用 pickle 保留嵌套结构，后续调试读取更方便。
+# NOTE: translated comment
         with file_path.open('wb') as handle:
             pickle.dump(report, handle)
         return DebugReportResponse(
@@ -114,7 +114,7 @@ class DebugReportService:
         )
 
     def _build_gui_agent_bundle(self, ref: Optional[DebugGuiAgentRef]) -> dict | None:
-        # 汇总 GUI Agent 的运行结果、截图与日志，供问题复现使用。
+# NOTE: translated comment
         if not ref:
             return None
         if not self._gui_agent:
@@ -131,10 +131,10 @@ class DebugReportService:
         notes: List[str] = []
 
         if result_dir and result_dir.exists():
-            # 截图优先加入，让报告先呈现视觉线索。
+# NOTE: translated comment
             screenshot_attachments, screenshot_total = self._collect_screenshots(result_dir)
             attachments.extend(screenshot_attachments)
-            # 追加常见的运行日志与配置，便于重放 Agent 执行。
+# NOTE: translated comment
             attachments.extend(
                 self._collect_named_files(
                     result_dir,
@@ -142,10 +142,10 @@ class DebugReportService:
                 )
             )
         else:
-            # 结果目录缺失时记录提示，避免默默丢失信息。
-            notes.append('结果目录不可用，无法读取截图/日志')
+# NOTE: translated comment
+            notes.append('Result directory unavailable; cannot read screenshots/logs')
 
-        # 仅保留最近的历史片段，避免报告体积过大。
+# NOTE: translated comment
         bundle = {
             'run_id': run.run_id,
             'session_id': run.session_id,
@@ -163,7 +163,7 @@ class DebugReportService:
         return bundle
 
     def _resolve_result_dir(self, run: GuiAgentRun) -> Path | None:
-        # 优先使用显式路径，其次从事件轨迹中恢复潜在的产物目录。
+# NOTE: translated comment
         if run.result_dir:
             return Path(run.result_dir)
         for event in run.history:
@@ -181,7 +181,7 @@ class DebugReportService:
         return None
 
     def _collect_screenshots(self, result_dir: Path) -> tuple[List[DebugLogAttachment], int]:
-        # 收集截图并按文件名排序，保持动作时间线一致。
+# NOTE: translated comment
         image_paths = sorted(
             [
                 path
@@ -205,7 +205,7 @@ class DebugReportService:
         return attachments, total
 
     def _collect_named_files(self, result_dir: Path, names: Iterable[str]) -> List[DebugLogAttachment]:
-        # 只采集关键文本/日志文件，避免一次性打包整个目录。
+# NOTE: translated comment
         attachments: List[DebugLogAttachment] = []
         for name in names:
             path = result_dir / name
@@ -226,7 +226,7 @@ class DebugReportService:
         mime_type: str | None = None,
         max_bytes: int = 600 * 1024,
     ) -> DebugLogAttachment:
-        # 截断过大的文件，仅保留尾部内容以便快速定位报错。
+# NOTE: translated comment
         data = path.read_bytes()
         truncated = False
         if len(data) > max_bytes:

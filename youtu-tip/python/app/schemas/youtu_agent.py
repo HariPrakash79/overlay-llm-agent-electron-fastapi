@@ -15,9 +15,9 @@ from pydantic import BaseModel, Field
 
 
 class YoutuAgentRunRequest(BaseModel):
-    prompt: str = Field(..., description='用户输入的意图或指令')
-    save_history: bool = Field(default=True, description='是否保留内部对话历史')
-    session_id: Optional[str] = Field(default=None, description='可选，会话标识用于多轮对话')
+    prompt: str = Field(..., description='User prompt or instruction')
+    prompt: str = Field(..., description='User prompt or instruction')
+    prompt: str = Field(..., description='User prompt or instruction')
 
 
 class YoutuAgentRunResponse(BaseModel):

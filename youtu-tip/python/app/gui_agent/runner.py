@@ -94,7 +94,7 @@ def run_prompt(
         dict(task_id=str, result_dir=str, score=float|None)
     """
     if not instruction or not instruction.strip():
-        raise ValueError("Instruction不能为空")
+        raise ValueError("Instruction is required")
 
     args = args or build_default_args()
     base_result_dir = result_root or getattr(args, "result_dir", "results_core")
@@ -196,18 +196,18 @@ def run_prompt(
 
 def _main() -> None:
     parser = argparse.ArgumentParser(description="Run a single GUI prompt without the interactive shell.")
-    parser.add_argument("prompt", help="用户指令，用于驱动Agent")
+    parser.add_argument("prompt", help="User instruction that drives the agent")
     parser.add_argument(
         "--result-root",
         default=None,
-        help="结果输出根目录，默认使用 build_default_args() 中的 result_dir",
+        help="Result output root; defaults to build_default_args() result_dir",
     )
     cli_args = parser.parse_args()
 
     # Entry point for CLI usage; wraps run_prompt and prints a concise summary.
     run_info = run_prompt(cli_args.prompt, result_root=cli_args.result_root)
     score_display = run_info["score"]
-    print(f"任务 {run_info['task_id']} 已完成，结果目录: {run_info['result_dir']} (score={score_display})")
+    print(f"Task {run_info['task_id']} completed; results: {run_info['result_dir']} (score={score_display})")
 
 
 if __name__ == "__main__":

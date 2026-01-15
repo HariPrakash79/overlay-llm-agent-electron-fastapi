@@ -1,5 +1,5 @@
 export const HOLD_SHORTCUT = ['Control', 'Shift'] as const
-export const HOLD_SHORTCUT_LABEL = '⌃ Control + ⇧ Shift'
+export const HOLD_SHORTCUT_LABEL = 'Ctrl + Shift'
 
 export const IPC_CHANNELS = {
   OVERLAY_STATE: 'overlay:hold-state',

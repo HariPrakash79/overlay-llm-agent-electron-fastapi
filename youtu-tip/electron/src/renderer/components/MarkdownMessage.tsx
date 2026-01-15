@@ -51,7 +51,7 @@ const markdownComponents: Components = {
 
 export function MarkdownMessage({ content, pending }: Props) {
   const hasContent = typeof content === 'string' && content.trim().length > 0
-  const textToRender = hasContent ? content : pending ? '…' : ''
+  const textToRender = hasContent ? content : pending ? '...' : ''
 
   if (!textToRender) {
     return null

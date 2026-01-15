@@ -1,6 +1,6 @@
-# 在Chrome搜索机票价格
+# Search flight prices in Chrome
 
-1. 首先打开一个新的标签页，然后输入“携程”进行搜索
-2. 点击搜索结果，进入“携程”网站
-3. 在网站中找到机票按钮，点击进入
-4. 选择出发地和目的地，点击确认，得到结果
+1. Open a new tab and search for "Ctrip".
+2. Click the search result to open the Ctrip site.
+3. Find the Flights section and open it.
+4. Choose origin and destination, confirm, and review the results.

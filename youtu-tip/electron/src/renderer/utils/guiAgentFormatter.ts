@@ -7,8 +7,8 @@ export function formatGuiAgentLog(event: GuiAgentLogEvent): string | null {
     return `- ${detail}`
   }
   if (type === 'error') {
-    const detail = (event.message ?? '').toString().trim() || '执行时发生错误'
-    return `- 执行失败：${detail}`
+    const detail = (event.message ?? '').toString().trim() || 'Error during execution'
+    return `- Execution failed: ${detail}`
   }
   return null
 }
@@ -17,69 +17,69 @@ function describeStepAction(rawMessage: string): string {
   const message = rawMessage.trim()
   const normalized = message.toLowerCase()
   if (!message) {
-    return '执行自动化步骤'
+    return 'Execute automation step'
   }
 
   if (normalized === 'done') {
-    return '已经完成任务'
+    return 'Task completed'
   }
 
   const pasteText = extractPasteText(message)
   if (pasteText.found) {
     const text = pasteText.text ? truncateText(pasteText.text) : ''
-    return text ? `正在输入：${text}` : '正在输入'
+    return text ? `Typing: ${text}` : 'Typing'
   }
 
   const clickMatch = message.match(/pyautogui\.(doubleclick|click)\(([^)]*)\)/i)
   if (clickMatch) {
-    const action = clickMatch[1].toLowerCase() === 'doubleclick' ? '双击' : '点击'
+    const action = clickMatch[1].toLowerCase() === 'doubleclick' ? 'double-click' : 'click'
     const coords = formatCoords(clickMatch[2])
-    return coords ? `正在尝试${action}屏幕 (${coords})` : `正在尝试${action}屏幕`
+    return coords ? `Attempting to ${action} screen (${coords})` : `Attempting to ${action} screen`
   }
 
   const moveMatch = message.match(/pyautogui\.move(To|Rel)\(([^)]*)\)/i)
   if (moveMatch) {
     const coords = formatCoords(moveMatch[2])
-    return coords ? `正在移动鼠标到 (${coords})` : '正在移动鼠标位置'
+    return coords ? `Moving mouse to (${coords})` : 'Moving mouse'
   }
 
   const dragMatch = message.match(/pyautogui\.drag(To|Rel)\(([^)]*)\)/i)
   if (dragMatch) {
     const coords = formatCoords(dragMatch[2])
-    return coords ? `正在拖拽鼠标至 (${coords})` : '正在拖拽鼠标'
+    return coords ? `Dragging mouse to (${coords})` : 'Dragging mouse'
   }
 
   if (normalized.includes('pyautogui.scroll')) {
     const amount = extractArgs(message)
-    return amount ? `正在滚动屏幕（${amount}）` : '正在滚动屏幕'
+    return amount ? `Scrolling screen (${amount})` : 'Scrolling screen'
   }
 
   if (normalized.includes('pyautogui.hotkey')) {
     const keys = extractQuotedList(message)
-    return keys.length ? `正在按组合键 ${keys.join(' + ')}` : '正在按组合键'
+    return keys.length ? `Pressing hotkey ${keys.join(' + ')}` : 'Pressing hotkey'
   }
 
   const pressMatch = message.match(/pyautogui\.(press|keyDown|keyUp)\(([^)]*)\)/i)
   if (pressMatch) {
     const keys = extractQuotedList(pressMatch[2])
-    const keyLabel = keys[0] ? translateKey(keys[0]) : '按键'
+    const keyLabel = keys[0] ? translateKey(keys[0]) : 'key'
     const action = pressMatch[1].toLowerCase()
     if (action === 'keydown') {
-      return `正在按下 ${keyLabel}`
+      return `Pressing ${keyLabel}`
     }
     if (action === 'keyup') {
-      return `正在释放 ${keyLabel}`
+      return `Releasing ${keyLabel}`
     }
-    return `正在按下 ${keyLabel}`
+    return `Pressing ${keyLabel}`
   }
 
   const textMatch = message.match(/pyautogui\.(write|typewrite)\(([^)]*)\)/i)
   if (textMatch) {
     const text = truncateText(extractFirstQuoted(textMatch[2]))
-    return text ? `正在输入内容：${text}` : '正在输入内容'
+    return text ? `Typing content: ${text}` : 'Typing content'
   }
 
-  return `正在执行：${message}`
+  return `Executing: ${message}`
 }
 
 function extractPasteText(rawMessage: string): { found: boolean; text?: string } {
@@ -135,7 +135,7 @@ function extractFirstQuoted(raw: string): string {
 
 function truncateText(text: string): string {
   if (!text) return ''
-  return text.length > 24 ? `${text.slice(0, 24)}…` : text
+  return text.length > 24 ? `${text.slice(0, 24)}...` : text
 }
 
 function decodeEscapedUnicode(text: string): string {
@@ -143,7 +143,7 @@ function decodeEscapedUnicode(text: string): string {
   const needsDecode = /\\(u[0-9a-fA-F]{4}|n|r|t|b|f)/.test(text)
   if (!needsDecode) return text
 
-  // Normalize control characters so JSON.parse can handle them
+  // Normalize control characters so JSON.parse can handle them.
   const normalized = text
     .replace(/\r/g, '\\r')
     .replace(/\n/g, '\\n')
@@ -151,7 +151,6 @@ function decodeEscapedUnicode(text: string): string {
   try {
     return JSON.parse(`"${normalized.replace(/"/g, '\\"')}"`)
   } catch {
-    // Fallback manual replacement
     return normalized
       .replace(/\\u[0-9a-fA-F]{4}/g, (match) => {
         try {
@@ -173,13 +172,13 @@ function translateKey(key: string): string {
   switch (normalized) {
     case 'return':
     case 'enter':
-      return '回车键'
+      return 'Enter key'
     case 'space':
-      return '空格键'
+      return 'Space key'
     case 'esc':
-      return 'Esc 键'
+      return 'Esc key'
     case 'tab':
-      return 'Tab 键'
+      return 'Tab key'
     default:
       return key
   }

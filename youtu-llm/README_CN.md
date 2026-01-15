@@ -1,52 +1,52 @@
 <div align="center">
 
-# <img src="assets/logo.svg" alt="Tencent Youtu Lab Logo" height="26px"> Youtu-LLM: <br>解锁轻量级大语言模型的原生智能体潜力
+# <img src="assets/logo.svg" alt="Tencent Youtu Lab Logo" height="26px"> Youtu-LLM: <br>Unlocking the Native Agentic Potential for Lightweight Large Language Models
 
-[🔖 English](README.md) • [🤗 模型](https://huggingface.co/collections/tencent/youtu) • [📑 技术报告](https://arxiv.org/abs/2512.24618) • [⭐ 贡献与创新](#contributions) • [📊 性能对比](#benchmarks) • [🚀 快速入门](#quickstart)
+[ ](README_CN.md)  [ Models](https://huggingface.co/collections/tencent/youtu)  [ Technical Report](https://arxiv.org/abs/2512.24618)  [ Contributions](#contributions)  [ Benchmarks](#benchmarks)  [ Getting Started](#quickstart)
 
 </div>
 
-## 🎯 简介
+##  Brief Introduction
 
-**Youtu-LLM**是一款全新、小巧但强大的LLM，仅包含1.96B参数，支持128K上下文，并具备原生智能体能力。在通用评估中，Youtu-LLM在常识、STEM、代码和长文能力上显著优于同等规模的现有LLM；在智能体相关测试中，Youtu-LLM超越了规模更大的领先者，并真正能够完成多个端到端的智能体任务。
+**Youtu-LLM** is a new, small, yet powerful LLM, contains only 1.96B parameters, supports 128k long context, and has native agentic talents. On general evaluations, Youtu-LLM significantly outperforms SOTA LLMs of similar size in terms of Commonsense, STEM, Coding and Long Context capabilities; in agent-related testing, Youtu-LLM surpasses larger-sized leaders and is truly capable of completing multiple end2end agent tasks. 
 
-**Youtu-LLM**具有以下特性：
-- 类型: 基于密集[MLA](https://arxiv.org/abs/2405.04434)的自回归LLM
-- 发布版本: [Base](https://huggingface.co/tencent/Youtu-LLM-2B-Base)和[Instruct](https://huggingface.co/tencent/Youtu-LLM-2B)
-- 总参数量: 1.96B
-- 层数: 32
-- 注意力头数（MLA）: 16 for Q/K/V
-- MLA Rank: 1536 for Q, 512 for K/V 
-- MLA维度: 128 for QK Nope, 64 for QK Rope, and 128 for V
-- 支持文本长度: 131072
-- 词表大小: 128256
+**Youtu-LLM** has the following features:
+- Type: Autoregressive Causal Language Models with Dense [MLA](https://arxiv.org/abs/2405.04434)
+- Release versions: [Base](https://huggingface.co/tencent/Youtu-LLM-2B-Base) and [Instruct](https://huggingface.co/tencent/Youtu-LLM-2B)
+- Number of Parameters: 1.96B
+- Number of Layers: 32
+- Number of Attention Heads (MLA): 16 for Q/K/V
+- MLA Rank: 1,536 for Q, 512 for K/V 
+- MLA Dim: 128 for QK Nope, 64 for QK Rope, and 128 for V
+- Context Length: 131,072
+- Vocabulary Size: 128,256
 
 <a id="contributions"></a>
 
-## 🚀 贡献与创新
+##  Contributions and Novelty
 
-Youtu-LLM的主要贡献如下:
-- 🎯 **以STEM能力为出发点的设计**：Youtu-LLM的设计以STEM能力和智能体能力为出发点，涉及词表构建、数据配比和多阶段课程学习策略。
-- 💡 **原生智能体能力**：Youtu-LLM使用128K上下文进行原生训练，并辅以智能体中期训练（Agentic Mid-training），从而能够在端侧场景中实现更多轮次的交互。
-- ⚡ **SOTA 性能**：Youtu-LLM基于dense MLA架构，在轻量级LLM上实现了SOTA性能，超越了传统的dense GQA/MHA范式。MLA 架构也意味着Youtu-LLM可以轻松集成到现有的面向DSV3的生态系统中。
+The key contributions of Youtu-LLM are as follows:
+-  **STEM-Centric Design**: Youtu-LLM was STEM- and Agentic-centrically designed, encompassing its vocabulary fromation, data mixup and multi-stage curriculum learning.
+-  **Native Agentic Talents**: Youtu-LLM was natively trained with 128K long contexts + agentic mid-training, enabling more turns of interaction in on-device scenarios.
+-  **SOTA Performance**: Youtu-LLM achieves SOTA performance on a small LLM based on the dense MLA architecture, surpassing conventional dense GQA/MHA paradigms. The MLA architecture also means that Youtu-LLM can be easily integrated into existing DSV3-oriented ecosystems.
 
-## 🤗 模型下载
-| 模型名称  | 简介 | 下载链接 |
+##  Model Download
+| Model Name  | Description | Download |
 | ----------- | ----------- |-----------
-| Youtu-LLM-2B-Base  | Youtu-LLM-2B Base模型 |🤗 [下载链接](https://huggingface.co/tencent/Youtu-LLM-2B-Base)|
-| Youtu-LLM-2B | Youtu-LLM-2B Instruct模型 | 🤗 [下载链接](https://huggingface.co/tencent/Youtu-LLM-2B)|
-| Youtu-LLM-2B-GGUF | Youtu-LLM-2B Instruct模型，GGUF格式 | 🤗 [下载链接](https://huggingface.co/tencent/Youtu-LLM-2B-GGUF)|
+| Youtu-LLM-2B-Base  | Base model of Youtu-LLM-2B | [Model](https://huggingface.co/tencent/Youtu-LLM-2B-Base)|
+| Youtu-LLM-2B | Instruct model of Youtu-LLM-2B |  [Model](https://huggingface.co/tencent/Youtu-LLM-2B)|
+| Youtu-LLM-2B-GGUF | Instruct model of Youtu-LLM-2B, in GGUF format |  [Model](https://huggingface.co/tencent/Youtu-LLM-2B-GGUF)|
 
-## 📰 最新进展
-- [2026.01.07] 现在您可以基于[ModelScope](https://mp.weixin.qq.com/s/JJtQWSYEjnE7GnPkaJ7UNA)微调Youtu-LLM-2B。
-- [2026.01.04] 现在您可以基于[LlamaFactory](https://github.com/hiyouga/LlamaFactory/pull/9707)微调Youtu-LLM-2B。
+##  News
+- [2026.01.07] You can now fine-tuning Youtu-LLM with [ModelScope](https://mp.weixin.qq.com/s/JJtQWSYEjnE7GnPkaJ7UNA).
+- [2026.01.04] You can now fine-tuning Youtu-LLM with [LlamaFactory](https://github.com/hiyouga/LlamaFactory/pull/9707).
 
 <a id="benchmarks"></a>
 
-## 📊 性能对比
+##  Performance Comparisons
 
-### 基础模型
-#### 通用基准测试
+### Base Model
+#### General Benchmarks
 | Type | Benchmark (Metric) | # Shots | Qwen3-1.7B-Base | SmoLM3-3B-Base | Gemma3-4B-Base | Qwen3-4B-Base | Llama3.1-8B | Youtu-LLM-2B-Base |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Commonsense  | MMLU-Pro (EM) | 5 | 34.9% | 35.3% | 29.4% | <u>46.1%</u> | 36.2% | **48.4%** |
@@ -68,8 +68,8 @@ Youtu-LLM的主要贡献如下:
 | Long Context | LongBench v2 (Acc.) | 3 | <u>28.0%</u> | **28.8%** | 26.6% | 25.8% | 27.8% | 27.2% |
 |              | NIAH (Acc.) | / | 79.8% | 75.0% | <u>99.5%</u> | 83.0% | **99.8%** | 98.8% |
 
-#### 智能体基准测试
-我们使用[APTBench](https://github.com/TencentYoutuResearch/APTBench/)来评估基础模型的智能体能力。
+#### Agentic Benchmarks
+We takes [APTBench](https://github.com/TencentYoutuResearch/APTBench/) for evaluating the agentic capabilities of base model.
 
 | Category | Qwen3-1.7B-Base | SmoLM3-3B-Base | Gemma3-4B-Base | Qwen3-4B-Base | Llama3.1-8B | Youtu-LLM-2B-Base |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -78,8 +78,8 @@ Youtu-LLM的主要贡献如下:
 | Math | 59.9% | 60.7% | 59.8% | **70.5%** | 60.1% | <u>68.0%</u> |
 | Tool | 56.7% | 59.1% | 61.7% | **65.8%** | 64.1% | <u>64.2%</u> |
 
-### 指令模型
-#### 通用基准测试
+### Instruct Model
+#### General Benchmarks
 | Benchmark | DeepSeek-R1-Distill-Qwen-1.5B | Qwen3-1.7B | SmolLM3-3B | Qwen3-4B | DeepSeek-R1-Distill-Llama-8B | Youtu-LLM-2B |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Commonsense Knowledge Reasoning** | | | | | | |
@@ -102,7 +102,7 @@ Youtu-LLM的主要贡献如下:
 | MBPP+ | 44.2% | 67.7% | 56.7% | **77.6%** | 61.0% | <u>71.7%</u> |
 | LiveCodeBench v6 | 19.8% | 30.7% | 30.8% | **48.5%** | 36.8% | <u>43.7%</u> |
 
-#### 智能体基准测试
+#### Agentic Benchmarks
 | Benchmark | Qwen3-1.7B | SmolLM3-3B | Qwen3-4B | Youtu-LLM-2B |
 | :--- | :---: | :---: | :---: | :---: |
 | **Deep Research** | | | | |
@@ -113,36 +113,35 @@ Youtu-LLM的主要贡献如下:
 | EnConda-Bench | 10.8% | 3.5% | <u>16.1%</u> | **21.5%** |
 | **Tool** | | | | |
 | BFCL V3 | 55.5% | 31.5% | **61.7%** | <u>58.0%</u> |
-| τ²-Bench | 2.6% | 9.7% | <u>10.9%</u> | **15.0%** |
+| -Bench | 2.6% | 9.7% | <u>10.9%</u> | **15.0%** |
 
-## 📁 评估复现
+##  Reproduce Evaluations
 
-我们提供了用于复现上述分数的评估代码。
-- 对于[Youtu-LLM-2B-Base](https://huggingface.co/tencent/Youtu-LLM-2B-Base)，所有短文通用基准测试可使用[base_eval](base_eval/)进行评估，智能体指标可使用[APTBench](https://github.com/TencentYoutuResearch/APTBench/)获取。
-- 对于[Youtu-LLM-2B](https://huggingface.co/tencent/Youtu-LLM-2B)，所有通用基准测试可使用[instruct_eval](instruct_eval/)进行评估。
+We provide our evaluation codes for reproducing the above scores. 
+- For [Youtu-LLM-2B-Base](https://huggingface.co/tencent/Youtu-LLM-2B-Base), all short general benchmarks can be evaluated with [base_eval](base_eval/), and agentic metrics can be obtained with [APTBench](https://github.com/TencentYoutuResearch/APTBench/).
+- For [Youtu-LLM-2B](https://huggingface.co/tencent/Youtu-LLM-2B), all benchmarks can be evaluated with [instruct_eval](instruct_eval/).
 
 <a id="quickstart"></a>
 
-## 🚀 快速入门
+##  Quick Start
+This guide will help you quickly deploy and invoke the **Youtu-LLM-2B** model. This model supports "Reasoning Mode", enabling it to generate higher-quality responses through Chain of Thought (CoT).
 
-本指南将帮助您快速部署并调用 **Youtu-LLM-2B** 模型。该模型支持“思考模式”（Reasoning Mode），能够通过思维链（CoT）生成更高质量的回答。
+### 1. Environment Preparation
 
-### 1. 环境准备
-
-确保您的 Python 环境已安装 `transformers` 库，且版本符合要求。
+Ensure your Python environment has the `transformers` library installed and that the version meets the requirements.
 
 ```bash
 pip install "transformers>=4.56.0,<=4.57.1" torch accelerate
 
 ```
 > **Note**
-> - (1) 当前remote文件适配的transformers版本为：pip install "transformers>=4.56.0,<=4.57.1";
-> - (2) 请勿使用transformers==4.57.2，因为该版本存在一个[未修复的重大bug](https://github.com/huggingface/transformers/issues/42395);
-> - (3) 如果您想使用更高的transformers版本 (例如4.57.3)，请对modeling_youtu.py做轻量修改，即将"[check_model_inputs](https://huggingface.co/tencent/Youtu-LLM-2B/blob/main/modeling_youtu.py#L474)"改为"check_model_inputs()"。这一修改遵循[patch](https://github.com/huggingface/transformers/commit/ede92a8755e48da7ae1d1b7d976ad581aa5c8327#diff-00deeb775525887b5d4f029e8084dd85737e561d4e2606ec8b4787f55d6cf286).
+> - (1) We recommend to limit the version of transformers: pip install "transformers>=4.56.0,<=4.57.1", which is comparable with the current remote codes;
+> - (2) Do not use transformers==4.57.2, since there is a [bug unfixed](https://github.com/huggingface/transformers/issues/42395);
+> - (3) If you would like to maintain a higher version (e.g., 4.57.3), you should slightly modify the "[check_model_inputs](https://huggingface.co/tencent/Youtu-LLM-2B/blob/main/modeling_youtu.py#L474)" in modeling_youtu.py to "check_model_inputs()", following the [patch](https://github.com/huggingface/transformers/commit/ede92a8755e48da7ae1d1b7d976ad581aa5c8327#diff-00deeb775525887b5d4f029e8084dd85737e561d4e2606ec8b4787f55d6cf286).
 
-### 2. 核心代码示例
+### 2. Core Code Example
 
-以下示例展示了如何加载模型、启用思考模式，并利用 `re` 模块解析输出中的“思考过程”与“最终结论”。
+The following example demonstrates how to load the model, enable Reasoning Mode, and use the `re` module to parse the "Thought Process" and the "Final Answer" from the output.
 
 ```python
 import re
@@ -208,36 +207,36 @@ print(f"\n{'='*20} Thought Process {'='*20}\n{thought}")
 print(f"\n{'='*20} Final Answer {'='*20}\n{final_answer}")
 ```
 
-### 3. 关键配置说明
+### 3. Key Configuration Details
 
-#### 思考模式开关
+#### Reasoning Mode Toggle
 
-在 `apply_chat_template` 方法中，通过 `enable_thinking` 参数控制：
+Controlled via the `enable_thinking` parameter in the `apply_chat_template` method:
 
-* **True (默认建议)**：激活思维链，适合复杂逻辑推理。
-* **False**：直接输出结果，响应速度更快，适合简单对话。
+* **True (Recommended Default):** Activates Chain of Thought; ideal for complex logic and reasoning tasks.
+* **False:** Outputs results directly; faster response time, suitable for simple conversations.
 
-#### 推荐解码参数
+#### Recommended Decoding Parameters
 
-根据使用场景，建议调整以下超参数以获得最佳生成效果：
+Depending on your use case, we suggest adjusting the following hyperparameters for optimal generation:
 
-| 参数 | 思考模式 (Reasoning) | 非思考模式 (Normal) |
+| Parameter | Reasoning Mode | Normal Mode |
 | --- | --- | --- |
 | `do_sample` | `True` | `True` |
-| `temperature` | **1.0** (保持创造力) | **0.7** (结果更稳定) |
+| `temperature` | **1.0** (Maintains creativity) | **0.7** (More stable results) |
 | `top_p` | 0.95 | 0.8 |
 | `top_k` | 20 | 20 |
 | `repetition_penalty` | 1.05 | - |
 
-> **提示**：在使用思考模式时，较高的 `temperature` 有助于模型进行更深层的发散性思考。
+> **Tip:** When using Reasoning Mode, a higher `temperature` helps the model perform deeper, more divergent thinking.
 
-### 4. vLLM 部署
+### 4. vLLM Deployment
 
-我们提供使用 **vLLM 0.10.2** 部署模型服务的方法。推荐使用的 Docker 镜像为 `vllm/vllm-openai:v0.10.2`。
+We provide support for deploying the model using **vLLM 0.10.2**. The recommended Docker image is `vllm/vllm-openai:v0.10.2`.
 
-#### 集成步骤
-首先，执行以下命令将Youtu-LLM模型文件集成到 vLLM 框架中。
-*注意：请先解压我们提供的经过调整的[vllm压缩文件](vllm_deploy/modified_vllm.zip)，接着将 `<local_modified_vllm_path>` 替换为刚刚解压的vllm代码路径，将 `<vllm_path>` 替换为 vLLM 的安装路径。*
+#### Integration Steps
+First, execute the following commands to integrate the Youtu-LLM model files into the vLLM framework.
+*Note: Please extract our provided [modified vllm zip file](vllm_deploy/modified_vllm.zip) first. Then, replace `<local_modified_vllm_path>` with the path to the extracted vllm directory, and replace `<vllm_path>` with the installation path of vLLM.*
 
 ```bash
 cp <local_modified_vllm_path>/0_10_2_official/youtu_llm.py <vllm_path>/vllm/model_executor/models/youtu_llm.py
@@ -246,31 +245,31 @@ cp <local_modified_vllm_path>/0_10_2_official/__init__.py <vllm_path>/vllm/confi
 cp <local_modified_vllm_path>/0_10_2_official/registry.py <vllm_path>/vllm/model_executor/models/registry.py
 ```
 
-#### 启动服务
-集成完成后，即可使用 vLLM 部署模型，启动命令如下：
+#### Service Startup
+Once integrated, you can deploy the model using the following command:
 
 ```bash
 vllm serve <model_path> --trust-remote-code
 ```
 
-**工具调用 (Tool Call) 支持：**
-如果要使用 tool_call 能力，请在启动命令中增加以下参数：
+**Tool Call Support:**
+To enable tool calling capabilities, please append the following arguments to the startup command:
 
 ```bash
 --enable-auto-tool-choice --tool-call-parser hermes
 ```
 
-### 5. llama.cpp 部署
+### 5. llama.cpp Deployment
 
-对于macOS，可以通过下面的方法安装并使用Youtu-LLM:
+For macOS, you can install and use Youtu-LLM as follows:
 ```bash
 brew install llama.cpp
 llama-server -hf tencent/Youtu-LLM-2B-GGUF:Q8_0 --host 0.0.0.0 --port 8081  --log-disable
 ```
 
-## 📚 Citation
+##  Citation
 
-如果本工作对您有帮助，希望您引用我们的文章:
+If you find this work useful, please consider citing:
 
 ```bibtex
 @article{youtu-llm,

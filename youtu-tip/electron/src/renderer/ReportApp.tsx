@@ -22,7 +22,7 @@ export function ReportApp() {
       } catch (error) {
         setSubmitState({
           status: 'error',
-          message: (error as Error)?.message || '无法加载报告上下文',
+          message: (error as Error)?.message || 'Unable to load report context.',
         })
       }
     }
@@ -49,7 +49,7 @@ export function ReportApp() {
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
     if (!payload?.sessionId) {
-      setSubmitState({ status: 'error', message: '会话未就绪，无法提交' })
+      setSubmitState({ status: 'error', message: 'Session not ready. Unable to submit.' })
       return
     }
     if (!issue.trim()) {
@@ -60,17 +60,17 @@ export function ReportApp() {
       const result = await window.tipReport?.submit?.({ issue: issue.trim() })
       setSubmitState({
         status: 'success',
-        message: result?.path ? `已保存：${result.path}` : '问题日志已保存',
+        message: result?.path ? `Saved: ${result.path}` : 'Issue log saved',
       })
     } catch (error) {
       setSubmitState({
         status: 'error',
-        message: (error as Error)?.message || '提交失败，请稍后再试',
+        message: (error as Error)?.message || 'Submit failed. Please try again later.',
       })
     }
   }
 
-  const selectedIntent = payload?.selectedIntent || payload?.draftIntent || '（尚未选择）'
+  const selectedIntent = payload?.selectedIntent || payload?.draftIntent || '(not selected)'
 
   return (
     <div className="flex min-h-screen w-screen items-center justify-center bg-transparent p-4 text-slate-900">
@@ -79,29 +79,29 @@ export function ReportApp() {
         onSubmit={handleSubmit}
       >
         {/* <div>
-          <p className="text-[15px] font-semibold text-slate-900">报告问题</p>
-          <p className="text-[12px] text-slate-500">帮助我们调试本次会话</p>
+          <p className="text-[15px] font-semibold text-slate-900">Report issue</p>
+          <p className="text-[12px] text-slate-500">Help us debug this session</p>
         </div> */}
 
         <div className="rounded-2xl border border-slate-100 bg-slate-50/70 px-4 py-3 text-[12px] leading-relaxed text-slate-600">
           <p className="mb-1">
-            <span className="font-medium text-slate-700">Session:</span> {payload?.sessionId ?? '…'}
+            <span className="font-medium text-slate-700">Session:</span> {payload?.sessionId ?? '...'}
           </p>
           <p>
-            <span className="font-medium text-slate-700">意图:</span> {selectedIntent}
+            <span className="font-medium text-slate-700">Intent:</span> {selectedIntent}
           </p>
           {payload?.textSelection?.truncated && (
             <p className="mt-1 text-slate-600">
-              <span className="font-medium text-slate-700">选中文本:</span> {payload.textSelection.truncated}
+              <span className="font-medium text-slate-700">Selected text:</span> {payload.textSelection.truncated}
             </p>
           )}
         </div>
 
         <label className="flex flex-col gap-2 text-[12px] text-slate-600">
-          问题描述
+          Issue description
           <textarea
             className="h-28 resize-none rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-[13px] text-slate-800 placeholder:text-slate-400 focus:border-purple-300 focus:outline-none"
-            placeholder="请尽量详细描述你遇到的问题..."
+            placeholder="Please describe the issue in detail..."
             value={issue}
             onChange={(event) => setIssue(event.target.value)}
             disabled={submitState.status === 'submitting'}
@@ -125,14 +125,14 @@ export function ReportApp() {
             onClick={() => window.close()}
             disabled={submitState.status === 'submitting'}
           >
-            取消
+            Cancel
           </button>
           <button
             type="submit"
             className="inline-flex h-9 items-center justify-center rounded-full bg-slate-900 px-5 text-[13px] font-semibold text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
             disabled={!canSubmit}
           >
-            {submitState.status === 'submitting' ? '提交中…' : '确认'}
+            {submitState.status === 'submitting' ? 'Submitting...' : 'Submit'}
           </button>
         </div>
       </form>

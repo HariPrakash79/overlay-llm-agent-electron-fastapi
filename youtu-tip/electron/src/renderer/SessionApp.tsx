@@ -62,12 +62,12 @@ export function SessionApp() {
   const looksLikeFilePath = guessIsFilePath(selectionText)
   const selectionCue = selectionText
     ? looksLikeFilePath
-      ? '已经选择了一个文件'
-      : '已经选中了一段文本'
+      ? 'Selected a file'
+      : 'Selected text'
     : preview
-      ? '已经选中了区域图像'
+      ? 'Selected an image region'
       : ''
-  const placeholder = selectionCue ? '有什么可以帮忙的吗？' : '有什么可以帮忙的吗？'
+  const placeholder = selectionCue ? 'How can I help?' : 'How can I help?'
 
   const [inputValue, setInputValue] = useState('')
   const [launching, setLaunching] = useState(false)
@@ -152,7 +152,7 @@ export function SessionApp() {
       return
     }
     if (!window.tipChat?.start) {
-      pushToast({ message: '聊天窗口不可用，请重启应用后重试', type: 'error' })
+      pushToast({ message: 'Chat window unavailable. Restart the app and try again.', type: 'error' })
       return
     }
     setLaunching(true)
@@ -170,7 +170,7 @@ export function SessionApp() {
       window.close()
     } catch (error) {
       rendererLogger.error('chat window launch failed', { error: (error as Error)?.message })
-      pushToast({ message: '无法打开聊天窗口，请重试', type: 'error' })
+      pushToast({ message: 'Unable to open chat window. Please retry.', type: 'error' })
     } finally {
       setLaunching(false)
     }
@@ -192,11 +192,11 @@ export function SessionApp() {
       return
     }
     if (!window.tipChat?.start) {
-      pushToast({ message: '聊天窗口不可用，请重启应用后重试', type: 'error' })
+      pushToast({ message: 'Chat window unavailable. Restart the app and try again.', type: 'error' })
       return
     }
     if (guiAgentDisabled) {
-      pushToast({ message: 'GUI-agent 功能已禁用，请在设置中开启', type: 'error' })
+      pushToast({ message: 'GUI Agent is disabled. Enable it in Settings.', type: 'error' })
       return
     }
     setAutoExecuting(true)
@@ -216,7 +216,7 @@ export function SessionApp() {
       window.close()
     } catch (error) {
       rendererLogger.error('gui agent launch failed', { error: (error as Error)?.message })
-      pushToast({ message: '无法启动自动执行，请重试', type: 'error' })
+      pushToast({ message: 'Unable to start automation. Please retry.', type: 'error' })
     } finally {
       setAutoExecuting(false)
     }
@@ -237,11 +237,11 @@ export function SessionApp() {
       return
     }
     if (!window.tipChat?.start) {
-      pushToast({ message: '聊天窗口不可用，请重启应用后重试', type: 'error' })
+      pushToast({ message: 'Chat window unavailable. Restart the app and try again.', type: 'error' })
       return
     }
     if (youtuAgentDisabled) {
-      pushToast({ message: 'Youtu-Agent 功能已禁用，请在设置中开启', type: 'error' })
+      pushToast({ message: 'Youtu-Agent is disabled. Enable it in Settings.', type: 'error' })
       return
     }
     setYoutuExecuting(true)
@@ -262,7 +262,7 @@ export function SessionApp() {
       window.close()
     } catch (error) {
       rendererLogger.error('youtu agent launch failed', { error: (error as Error)?.message })
-      pushToast({ message: '无法启动 Youtu-Agent，请重试', type: 'error' })
+      pushToast({ message: 'Unable to start Youtu-Agent. Please retry.', type: 'error' })
     } finally {
       setYoutuExecuting(false)
     }
@@ -275,14 +275,14 @@ export function SessionApp() {
 
   const handleOpenSettings = async () => {
     if (!window.tipSettings?.open) {
-      pushToast({ message: '设置窗口不可用，请重启应用后重试', type: 'error' })
+      pushToast({ message: 'Settings window unavailable. Restart the app and try again.', type: 'error' })
       return
     }
     try {
       await window.tipSettings.open()
     } catch (error) {
       rendererLogger.error('open settings failed', { error: (error as Error)?.message })
-      pushToast({ message: '无法打开设置，请稍后再试', type: 'error' })
+      pushToast({ message: 'Unable to open settings. Please try again later.', type: 'error' })
     }
   }
 
@@ -391,7 +391,7 @@ export function SessionApp() {
               disabled={!inputValue.trim() || launching}
               className="inline-flex h-8 items-center justify-center rounded-full bg-slate-900/85 px-4 text-[12px] font-semibold text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-40 appearance-none shadow-none border border-transparent ring-0 outline-none"
             >
-              Tip对话
+              Tip chat
             </button>
             {!guiAgentDisabled && (
               <button
@@ -400,7 +400,7 @@ export function SessionApp() {
                 disabled={!inputValue.trim() || autoExecuting}
                 className="inline-flex min-h-[32px] items-center justify-center rounded-[18px] bg-white px-4 text-[12px] font-semibold text-slate-700 border border-tip-highlight-to/60 ring-0 appearance-none shadow-none outline-none transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {autoExecuting ? '执行中…' : '控制电脑'}
+                {autoExecuting ? 'Running...' : 'Control computer'}
               </button>
             )}
             {!youtuAgentDisabled && (
@@ -410,7 +410,7 @@ export function SessionApp() {
                 disabled={!inputValue.trim() || youtuExecuting}
                 className="inline-flex min-h-[32px] items-center justify-center rounded-[18px] bg-white px-4 text-[12px] font-semibold text-slate-700 border border-tip-highlight-to/60 ring-0 appearance-none shadow-none outline-none transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {youtuExecuting ? '执行中…' : 'Agent执行'}
+                {youtuExecuting ? 'Running...' : 'Run agent'}
               </button>
             )}
           </div>
@@ -425,5 +425,9 @@ function buildYoutuPrompt(intentText: string, textSelection?: TextSelectionPaylo
   const trimmedIntent = intentText.trim()
   const selection = textSelection?.text?.trim()
   if (!selection) return trimmedIntent
-  return `已选中内容：\n${selection}\n\n用户指令：\n${trimmedIntent}`
+  return `Selected content:
+${selection}
+
+User instruction:
+${trimmedIntent}`
 }

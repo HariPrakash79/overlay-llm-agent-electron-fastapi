@@ -43,7 +43,7 @@ export function GuideApp() {
     <div className="flex min-h-screen w-screen items-center justify-center bg-white">
       <div className="relative flex h-[660px] w-[880px] max-h-[90vh] max-w-[90vw] min-h-[540px] min-w-[760px] flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg">
         <div className="relative flex-1 min-h-0 bg-slate-50">
-          <img src={slides[index]} alt={`指引第 ${index + 1} 张`} className="h-full w-full object-contain" />
+          <img src={slides[index]} alt={`Guide slide ${index + 1}`} className="h-full w-full object-contain" />
           <button
             className={clsx(
               'absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-lg shadow transition hover:-translate-x-0.5 hover:shadow-md',
@@ -51,9 +51,8 @@ export function GuideApp() {
             )}
             onClick={handlePrev}
             disabled={index === 0}
-            aria-label="上一页"
-          >
-            ‹
+            aria-label="Previous">
+            &lsaquo;
           </button>
           <button
             className={clsx(
@@ -62,11 +61,10 @@ export function GuideApp() {
             )}
             onClick={handleNext}
             disabled={isLast}
-            aria-label="下一页"
-          >
-            ›
-          </button>
-        </div>
+            aria-label="Next">
+                Confirm and don't show again
+              </button>
+            </div>
         <div className="flex items-center justify-between border-t border-slate-200 bg-white px-6 py-4">
           <div className="flex items-center gap-2">
             {slides.map((_, i) => (
@@ -82,13 +80,13 @@ export function GuideApp() {
                 className="rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-800 hover:bg-slate-50"
                 onClick={() => confirm(false)}
               >
-                确认
+                Confirm
               </button>
               <button
                 className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
                 onClick={() => confirm(true)}
               >
-                确认并不再弹出
+                Confirm and don't show again
               </button>
             </div>
           ) : null}

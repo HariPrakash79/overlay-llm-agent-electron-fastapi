@@ -1,4 +1,4 @@
-import { systemPreferences } from 'electron'
+import { systemPreferences } from '@main/electronShim'
 import { mainLogger } from './logger'
 
 const DEFAULT_POINTER_SCALE = 1

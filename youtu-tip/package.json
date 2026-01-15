@@ -8,7 +8,7 @@
     "pnpm": ">=9"
   },
   "scripts": {
-    "dev": "bash ./scripts/dev.sh",
+    "dev": "node ./scripts/dev.cjs",
     "build": "node ./scripts/build-placeholder.cjs"
   }
 }

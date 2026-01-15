@@ -162,8 +162,8 @@ class Qwen3VLAgent:
         logger.info(f"Low level instruction: {low_level_instruction}")
         logger.info(f"Pyautogui code: {pyautogui_code}")
 
-        # 打印当前动作（彩色输出）
-        print(f"\033[1;35m🎯 Current Action:\033[0m")
+        # Print the current action (colored output).
+        print(f"\033[1;35mCurrent Action:\033[0m")
         action_display = (
             low_level_instruction
             if len(low_level_instruction) <= 200
@@ -177,7 +177,7 @@ class Qwen3VLAgent:
                 if len(pyautogui_code[0]) <= 200
                 else pyautogui_code[0][:67] + "..."
             )
-            print(f"\033[1;34m💻 Code:\033[0m {code_display}")
+            print(f"\033[1;34mCode:\033[0m {code_display}")
         print()
 
         self.executed_actions.append(low_level_instruction or "Skill interaction")
@@ -463,7 +463,7 @@ class Qwen3VLAgent:
             elif isinstance(content, str):
                 text_value = content
             if not text_value and role == "user":
-                text_value = "请结合提供的截图理解用户意图。"
+                text_value = "Use the provided screenshots to understand the user's intent."
             entry: Dict[str, object] = {
                 "role": role,
                 "content": text_value,

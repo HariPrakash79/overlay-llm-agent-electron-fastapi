@@ -1,4 +1,4 @@
-import { desktopCapturer, screen } from 'electron'
+import { app, desktopCapturer, screen } from '@main/electronShim'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import os from 'node:os'
@@ -15,7 +15,13 @@ import type {
 import { mainLogger } from './logger'
 import { getOverlayWindow, hideOverlayWindow, showOverlayWindow } from '../windows/overlayWindow'
 
-const CACHE_ROOT = path.join(os.homedir(), 'Library', 'Caches', 'Tip')
+const CACHE_ROOT = (() => {
+  try {
+    return path.join(app.getPath('cache'), app.getName())
+  } catch {
+    return path.join(os.homedir(), 'Library', 'Caches', 'Tip')
+  }
+})()
 const MAX_CACHE_FOLDERS = 12
 const SNAPSHOT_TTL_MS = 5 * 60 * 1000
 const SNAPSHOT_CACHE_WINDOW_MS = 5_000

@@ -1,4 +1,4 @@
-import { BrowserWindow, shell, screen } from 'electron'
+import { BrowserWindow, shell, screen } from '@main/electronShim'
 import { IPC_CHANNELS } from '@shared/constants'
 import type { ChatLaunchPayload } from '@shared/types'
 import { DEV_SERVER_URL, HTML_ENTRY, PRELOAD_DIST } from '../runtimePaths'
@@ -17,7 +17,7 @@ function createChatWindow() {
   }
 
   chatWindow = new BrowserWindow({
-    title: 'Tip 会话',
+    title: 'Tip Chat',
     width: 380,
     height: 400,
     minWidth: 320,

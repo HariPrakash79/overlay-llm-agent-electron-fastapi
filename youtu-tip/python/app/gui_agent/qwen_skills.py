@@ -68,7 +68,7 @@ class SkillManager:
 
     @staticmethod
     def format_skill_message(skill: Skill) -> str:
-        body = skill.body.strip() or "（技能暂无详细步骤）"
+        body = skill.body.strip() or '(No detailed steps available for this skill.)'
         return (
             f'Here is the stored skill "{skill.title}". '
             "Treat the following steps as a reliable example:\n"

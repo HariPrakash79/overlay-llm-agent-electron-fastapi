@@ -91,8 +91,8 @@ export function useSessionIntent() {
       })
       .catch((error) => {
         rendererLogger.error('session intent fetch failed', { error: (error as Error)?.message })
-        setIntentState({ loading: false, error: '无法生成意图候选，请重试' })
-        pushToast({ message: '意图生成失败，请检查 Sidecar 状态', type: 'error' })
+        setIntentState({ loading: false, error: 'Unable to generate intent candidates. Please retry.' })
+        pushToast({ message: 'Intent generation failed. Check Sidecar status.', type: 'error' })
         if (launchKey) {
           intentFetchRegistry.delete(launchKey)
         }
@@ -129,7 +129,7 @@ export function useSessionIntent() {
         selectedIntent: null,
         draftIntent: null,
         textSelection: textSelection ?? null,
-        issue: '自动打包：意图阶段',
+        issue: 'Auto report: intent stage',
         label: 'intent-auto',
       })
       .then((result) => {

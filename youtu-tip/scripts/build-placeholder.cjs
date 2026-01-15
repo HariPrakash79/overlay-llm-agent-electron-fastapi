@@ -1,2 +1,5 @@
 #!/usr/bin/env node
-console.log(`Tip build placeholder\n----------------------\n目标：串行执行 Python PyInstaller 打包与 Electron-builder。\n阶段 1 暂使用提示信息，阶段 8 会替换为真实脚本。`);
+console.log(`Tip build placeholder
+----------------------
+Goal: run Python PyInstaller packaging and Electron-builder in sequence.
+Phase 1 only shows this message. Phase 8 replaces it with a real script.`);

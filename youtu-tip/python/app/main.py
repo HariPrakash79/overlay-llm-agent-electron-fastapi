@@ -43,11 +43,11 @@ from .services.tip_cloud_auth import TipCloudAuth
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # 初始化日志与各服务，生命周期结束时 FastAPI 会自动释放资源。
+    # Initialize logging and services; FastAPI will release resources on shutdown.
     setup_logging()
     settings_manager = SettingsManager()
     tip_auth = TipCloudAuth()
-    # 核心服务：LLM、会话、意图、调试、选择等。
+    # Core services: LLM, sessions, intents, debug, selection, and GUI agent.
     llm_service = LLMService(settings_manager, tip_auth=tip_auth)
     chat_manager = ChatSessionManager(llm_service)
     intent_service = IntentService(llm_service, chat_manager)
@@ -60,7 +60,7 @@ async def lifespan(app: FastAPI):
         chat_manager,
         gui_agent_service=gui_agent,
     )
-    # Youtu Agent 配置可从打包目录读取，缺失时为空。
+    # Load bundled Youtu Agent configs when present.
     bundled_youtu_dir = CONFIG_DIR / "youtu-agent" / "configs"
     youtu_agent_service = YoutuAgentService(
         settings_manager,
@@ -68,7 +68,7 @@ async def lifespan(app: FastAPI):
         tip_auth=tip_auth,
     )
 
-    # 将服务实例挂载到 app.state，供路由层访问。
+    # Attach services to app.state for router access.
     app.state.settings_manager = settings_manager
     app.state.llm_service = llm_service
     app.state.tip_auth = tip_auth
@@ -82,7 +82,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-# FastAPI 应用：通过 lifespan 管理资源。
+# FastAPI app: manage resources via lifespan.
 app = FastAPI(title='Tip Sidecar', lifespan=lifespan)
 
 app.add_middleware(
@@ -91,10 +91,10 @@ app.add_middleware(
     allow_methods=['*'],
     allow_headers=['*'],
 )
-# CORS 允许来自 Electron 渲染进程的请求。
+# Allow requests from the Electron renderer (CORS).
 
-# 逐步注册各路由：健康检查、意图、设置、聊天、调试等。
-# 方便查找对应模块时可按文件名搜索 routes_xxx。
+# Register routers for health, intents, settings, chat, debug, selection, GUI agent, skills, LLM, and Youtu agent.
+# Register routers for health, intents, settings, chat, debug, selection, GUI agent, skills, LLM, and Youtu agent.
 app.include_router(routes_health.router)
 app.include_router(routes_intent.router)
 app.include_router(routes_settings.router)
@@ -109,5 +109,5 @@ app.include_router(routes_youtu_agent.router)
 
 @app.get('/')
 async def root():
-    # 简单探针，便于进程存活检查。
+    # Simple probe endpoint for process health.
     return {'service': 'tip-sidecar'}

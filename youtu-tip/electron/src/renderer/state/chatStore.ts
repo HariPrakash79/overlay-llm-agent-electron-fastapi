@@ -98,7 +98,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
           {
             id: messageId,
             role: 'assistant',
-            content: `自动执行：「${guiAgent.instruction}」\n`,
+            content: `Auto run: "${guiAgent.instruction}"\n`,
             pending: true,
           },
         ],
@@ -197,7 +197,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
             id: assistantId,
             role: 'assistant',
             content: '',
-            reasoning: 'Youtu-Agent 正在分析…\n',
+            reasoning: 'Youtu-Agent is thinking...\n',
             pending: true,
           },
         ],
@@ -261,7 +261,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
             if (!state.youtuAgentMessageId) {
               return { youtuAgentStatus: 'error', youtuAgentSocket: null }
             }
-            const fallback = errorMessage || 'Youtu-Agent 执行失败。'
+            const fallback = errorMessage || 'Youtu-Agent execution failed.'
             const nextMessages = state.messages.map((message) =>
               message.id === state.youtuAgentMessageId
                 ? { ...message, content: `${message.content}\n${fallback}`, pending: false }
@@ -433,7 +433,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
       } catch (error) {
         set((state) => ({
           messages: state.messages.map((msg) =>
-            msg.id === assistantId ? { ...msg, pending: false, content: `${msg.content}\n发送失败` } : msg,
+            msg.id === assistantId ? { ...msg, pending: false, content: `${msg.content}\nSend failed` } : msg,
           ),
           youtuAgentStatus: 'error',
           isSending: false,
@@ -450,7 +450,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
     set({ guiAgentStopping: true })
     await cancelGuiAgentRun(guiAgentRunId).catch(() => {
       set({ guiAgentStopping: false })
-      throw new Error('取消失败')
+      throw new Error('Cancel failed')
     })
   },
 }))

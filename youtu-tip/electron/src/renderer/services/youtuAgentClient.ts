@@ -63,7 +63,7 @@ export class YoutuAgentSocket {
           rendererLogger.info('youtu-agent/ws.done', { sessionId: this.sessionId, outputLen: (payload.output ?? '').length })
         } else if (payload.event === 'error') {
           finished = true
-          onError(payload.message ?? 'Youtu-Agent 执行失败')
+          onError(payload.message ?? 'Youtu-Agent execution failed')
           rendererLogger.error('youtu-agent/ws.error', { sessionId: this.sessionId, message: payload.message })
         } else if (payload.event === 'reset') {
           if (typeof payload.session_id === 'string') {
@@ -72,21 +72,21 @@ export class YoutuAgentSocket {
           rendererLogger.info('youtu-agent/ws.reset', { sessionId: this.sessionId })
         }
       } catch (error) {
-        onError((error as Error)?.message || 'Youtu-Agent 事件解析失败')
+        onError((error as Error)?.message || 'Failed to parse Youtu-Agent event')
         rendererLogger.error('youtu-agent/ws.parse-error', { sessionId: this.sessionId, message: (error as Error)?.message })
       }
     }
 
     this.socket.onerror = () => {
       if (!finished) {
-        onError('Youtu-Agent 通道异常，请稍后重试')
+        onError('Youtu-Agent channel error. Please retry.')
         rendererLogger.error('youtu-agent/ws.socket-error', { sessionId: this.sessionId })
       }
     }
 
     this.socket.onclose = () => {
       if (!finished && !this.closedByClient) {
-        onError('Youtu-Agent 连接已中断')
+        onError('Youtu-Agent connection interrupted')
         rendererLogger.warn('youtu-agent/ws.closed', { sessionId: this.sessionId })
       }
     }
@@ -100,7 +100,7 @@ export class YoutuAgentSocket {
 
   sendUserMessage(text: string) {
     if (!this.socket || this.socket.readyState !== WebSocket.OPEN) {
-      throw new Error('Youtu-Agent 连接未就绪')
+      throw new Error('Youtu-Agent connection not ready')
     }
     const prompt = text.trim()
     if (!prompt) return
@@ -139,7 +139,7 @@ function parseYoutuStreamChunk(payload: unknown): YoutuAgentChunk | null {
   if (type === 'AgentUpdatedStreamEvent' && isPlainObject(data) && isPlainObject(data.new_agent)) {
     const agent = data.new_agent as Record<string, unknown>
     const name = typeof agent.name === 'string' ? agent.name : 'agent'
-    return { kind: 'notice', text: `\n[切换到 ${name}]\n` }
+    return { kind: 'notice', text: `\n[Switched to ${name}]\n` }
   }
   if (typeof data === 'string') {
     return { kind: 'notice', text: data }
@@ -183,7 +183,7 @@ function describeToolCallPhase(phase: 'start' | 'done', rawItem: unknown): Youtu
   if (item.type !== 'function_call') return null
   const name = typeof item.name === 'string' ? item.name : 'tool'
   if (phase === 'start') {
-    return { kind: 'notice', text: `\n[调用 ${name}] ` }
+    return { kind: 'notice', text: `\n[Calling ${name}] ` }
   }
   const args =
     typeof item.arguments === 'string'
@@ -191,7 +191,7 @@ function describeToolCallPhase(phase: 'start' | 'done', rawItem: unknown): Youtu
       : item.arguments
         ? JSON.stringify(item.arguments)
         : ''
-  return { kind: 'notice', text: (`\n[${name} 完成] ${args}`.trimEnd() + '\n') }
+  return { kind: 'notice', text: (`\n[${name} completed] ${args}`.trimEnd() + '\n') }
 }
 
 function normalizeDelta(delta: unknown, kind: YoutuAgentChunk['kind']): YoutuAgentChunk | null {

@@ -52,7 +52,7 @@ def build_youtu_model(
     # Profile defaults to the active desktop profile; callers may override for tests.
     profile = profile or settings.get_active_llm_profile()
     if Model is None or ModelSettings is None or OpenAIChatCompletionsModel is None or AsyncOpenAI is None:
-        raise RuntimeError('请先安装 `openai-agents` 依赖后再启用 Youtu-Agent 功能。')
+        raise RuntimeError('Missing openai-agents dependency; install it to enable Youtu-Agent.')
     provider = (profile.provider or "tip_cloud").lower()
     headers = profile.headers.to_dict()
     timeout_seconds = (profile.timeoutMs or 60000) / 1000
@@ -100,7 +100,7 @@ def build_youtu_model(
         if api_key.lower().startswith("bearer "):
             api_key = api_key.split(" ", 1)[1].strip()
         if not api_key:
-            raise LLMProviderUnavailableError("Tip Cloud 设备 token 获取失败，请重试。")
+            raise LLMProviderUnavailableError("Tip Cloud device token fetch failed. Please retry.")
         merged_headers = dict(headers)
         merged_headers.update({k: v for k, v in token_headers.items() if k.lower() != "authorization"})
         client = AsyncOpenAI(
@@ -156,7 +156,7 @@ def _resolve_api_key(profile: LLMProfile) -> str:
             candidate = candidate.split(" ", 1)[1].strip()
         if candidate:
             return candidate
-    raise LLMProviderUnavailableError("未配置 OpenAI API Key，请在设置中填写。")
+    raise LLMProviderUnavailableError("OpenAI API Key not configured. Please fill it in settings.")
 
 
 def _resolve_base_url(profile: LLMProfile, provider: str) -> str:
@@ -190,9 +190,9 @@ def _build_tip_api_model(
     provider: str,
 ) -> Model:
     if not base_url:
-        raise LLMProviderUnavailableError("未配置 LLM base_url，无法初始化 Youtu Agent。")
+        raise LLMProviderUnavailableError("LLM base_url not configured; cannot initialize Youtu Agent.")
     if SimplifiedAsyncOpenAI is None or SimplifiedOpenAIChatCompletionsModel is None:
-        raise RuntimeError("缺少 youtu-agent 依赖，无法构建自家 API 模型。")
+        raise RuntimeError('Missing youtu-agent dependency; cannot build Tip API model.')
 
     if provider == "ollama":
         # Ollama exposes an OpenAI-compatible /v1 endpoint; reuse the same client wrapper.

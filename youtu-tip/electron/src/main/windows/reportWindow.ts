@@ -1,4 +1,4 @@
-import { BrowserWindow, shell } from 'electron'
+import { BrowserWindow, shell } from '@main/electronShim'
 import { DEV_SERVER_URL, HTML_ENTRY, PRELOAD_DIST } from '../runtimePaths'
 
 let reportWindow: BrowserWindow | null = null
@@ -17,7 +17,7 @@ function createReportWindow() {
   }
 
   reportWindow = new BrowserWindow({
-    title: 'Tip 问题报告',
+    title: 'Tip Report',
     width: DEFAULT_WIDTH,
     height: DEFAULT_HEIGHT,
     resizable: false,

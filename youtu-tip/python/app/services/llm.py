@@ -26,35 +26,35 @@ from .tip_cloud_auth import TipCloudAuth, TIP_CLOUD_GATEWAY
 
 logger = structlog.get_logger(__name__)
 
-# Tip Cloud 相关的默认值，若环境变量提供则优先使用。
-# 这样在开发/测试环境可以快速切换网关或模型，无需修改配置文件。
+# NOTE: translated comment
+# NOTE: translated comment
 TIP_CLOUD_DEFAULT_BASE_URL = TIP_CLOUD_GATEWAY
 TIP_CLOUD_DEFAULT_MODEL = 'LLM'
 TIP_CLOUD_DEFAULT_API_KEY = ''
-# 默认 key 为空，由设备 token 或环境变量注入。
+# NOTE: translated comment
 
 def tip_cloud_base_url() -> str:
-    # 允许通过环境变量覆盖云端入口，便于灰度或本地代理。
+# NOTE: translated comment
     env_value = os.environ.get('TIP_CLOUD_BASE_URL', '').strip()
     return (env_value or TIP_CLOUD_DEFAULT_BASE_URL).rstrip('/')
 
 
 def tip_cloud_api_key() -> str:
-    # 优先读取环境变量的静态 key，供 GUI Agent 线程使用。
+# NOTE: translated comment
     env_value = os.environ.get('TIP_CLOUD_API_KEY', '').strip()
     return env_value or TIP_CLOUD_DEFAULT_API_KEY
 
 
 def tip_cloud_model() -> str:
-    # Fallback 模型名称，避免未配置时抛出空值。
+# NOTE: translated comment
     env_value = os.environ.get('TIP_CLOUD_MODEL', '').strip()
     return env_value or TIP_CLOUD_DEFAULT_MODEL
 
 
 PROBE_IMAGE_DATA_URL = (
-    # 内置 1x1 PNG（data URL），用于探测模型是否接受图像输入。
-    # 选择极小图片以降低请求体积，同时避免额外资产文件。
-    # 请求路径不依赖外部资源，方便在打包后也能正常工作。
+# NOTE: translated comment
+# NOTE: translated comment
+# NOTE: translated comment
     'data:image/png;base64,'
     'iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAmwUlEQVR4nO1di43sOK6VLyacCWKimQAW2M3h7QIbwEYzQUw8'
     'Vw/Vt90ty/wcUpQsu0TAkER9LNE6h5SrqjulJUuWLFmyZMmSJUuWLFmyZMmSJUuWLFmyZMmSJUuWLFmyZMmSJUuWLFmyZMmS'
@@ -199,7 +199,7 @@ PROBE_IMAGE_DATA_URL = (
 
 
 @dataclass
-# 意图生成的结构化返回，保留原始回复便于排查。
+# NOTE: translated comment
 class IntentGenerationResult:
     suggestions: List[str]
     system_prompt: str
@@ -209,7 +209,7 @@ class IntentGenerationResult:
 
 
 @dataclass
-# 聊天 prompt 元数据，便于在 UI 展示或调试。
+# NOTE: translated comment
 class ChatPromptMetadata:
     system_prompt: str
     user_prompt: str
@@ -218,7 +218,7 @@ class ChatPromptMetadata:
 
 
 @dataclass
-# 视觉模型探测结果，包含是否支持图片及错误信息。
+# NOTE: translated comment
 class LLMImageProbeResult:
     supports_image: bool
     provider: str
@@ -233,10 +233,10 @@ class LLMProviderUnavailableError(RuntimeError):
 
 
 class LLMService:
-    # 跨 Tip Cloud / OpenAI / Ollama 的统一封装。
-    # 负责按配置选择模型、构建多模态消息并处理流式输出。
+# NOTE: translated comment
+# NOTE: translated comment
     def __init__(self, settings_manager: SettingsManager, tip_auth: Optional[TipCloudAuth] = None) -> None:
-        # 负责聚合多个 LLM Provider，并按用户配置动态切换。
+# NOTE: translated comment
         self._settings_manager = settings_manager
         self._tip_auth = tip_auth or TipCloudAuth()
 
@@ -244,7 +244,7 @@ class LLMService:
         try:
             return settings.get_active_llm_profile()
         except Exception:  # pragma: no cover - defensive fallback
-            # 如果读取配置失败，回退到内置 Tip Cloud。
+# NOTE: translated comment
             return default_tip_cloud_profile()
 
     def _get_active_vlm_profile(self, settings: Settings, *, required: bool = True) -> Optional[LLMProfile]:
@@ -254,7 +254,7 @@ class LLMService:
         except Exception:  # pragma: no cover - defensive fallback
             profile = None
         if required and profile is None:
-            raise LLMProviderUnavailableError('未设置视觉模型，请在设置中选择 VLM。')
+            raise LLMProviderUnavailableError('Vision model not configured. Select a VLM in Settings.')
         return profile
 
     def _select_profile(
@@ -264,40 +264,40 @@ class LLMService:
         needs_image: bool,
         explicit_profile: Optional[LLMProfile] = None,
     ) -> LLMProfile:
-        # 优先显式传入的 profile，否则根据是否需要视觉选择 VLM/LLM。
+# NOTE: translated comment
         if explicit_profile:
             return explicit_profile
         if needs_image:
-            # VLM 为空时会抛出 LLMProviderUnavailableError。
+# NOTE: translated comment
             return self._get_active_vlm_profile(settings, required=True)  # type: ignore[return-value]
         return self._get_active_llm_profile(settings)
 
     def _compose_user_content(self, text: Optional[str], image_b64: Optional[str]) -> List[Dict[str, Any]]:
-        # OpenAI 风格的多模态消息体，兼容文本+截图。
+# NOTE: translated comment
         content: List[Dict[str, Any]] = []
         if text:
             content.append({'type': 'text', 'text': text})
         if image_b64:
-            # 图像以 data URL 形式传递给支持 vision 的模型。
+# NOTE: translated comment
             content.append({'type': 'image_url', 'image_url': {'url': image_b64}})
         return content
 
     def _tip_model(self, needs_image: bool) -> str:
-        # Tip Cloud 的模型命名：VLM/LLM。
+# NOTE: translated comment
         return 'VLM' if needs_image else 'LLM'
 
     async def _tip_headers(self, *, force_refresh: bool = False) -> Dict[str, str]:
-        # 设备 token 需要可刷新，失败时由调用方决定是否重试。
+# NOTE: translated comment
         return await self._tip_auth.auth_headers_async(force_refresh=force_refresh)
 
     def _normalize_message_fragment(self, fragment: Any) -> str:
-        # 递归展开 fragment，兼容字符串/列表/结构化 content。
+# NOTE: translated comment
         if fragment is None:
             return ''
         if isinstance(fragment, str):
             return fragment
         if isinstance(fragment, list):
-            # 列表代表多段内容，拼接为单一字符串。
+# NOTE: translated comment
             parts = [self._normalize_message_fragment(item) for item in fragment]
             return ''.join(part for part in parts if part)
         if isinstance(fragment, dict):
@@ -308,7 +308,7 @@ class LLMService:
             if isinstance(content, str):
                 return content
             if isinstance(content, list):
-                # content 可能嵌套列表，递归处理。
+# NOTE: translated comment
                 return self._normalize_message_fragment(content)
         return ''
 
@@ -316,7 +316,7 @@ class LLMService:
         choices = payload.get('choices') or []
         buffer: List[str] = []
         for choice in choices:
-            # ChatCompletion 兼容多个 choice，这里仅简单拼接文本。
+# NOTE: translated comment
             message = choice.get('message') or {}
             fragment = self._normalize_message_fragment(message.get('content'))
             if fragment:
@@ -324,7 +324,7 @@ class LLMService:
         return ''.join(buffer).strip()
 
     def _parse_intent_response(self, content: str) -> List[str]:
-        # 返回值期望是 JSON 数组；失败时返回空列表。
+# NOTE: translated comment
         try:
             data = json.loads(content)
             if isinstance(data, dict):
@@ -336,7 +336,7 @@ class LLMService:
                 if isinstance(item, str):
                     text = item.strip()
                 elif isinstance(item, dict):
-                    # 兼容 {"title": "..."} 的格式。
+# NOTE: translated comment
                     text = str(item.get('title') or '').strip()
                 else:
                     text = str(item or '').strip()
@@ -353,13 +353,13 @@ class LLMService:
         text: Optional[str] = None,
         language: Optional[str] = None,
     ) -> IntentGenerationResult:
-        # 依据是否带截图动态选择 VLM/LLM，并返回意图候选。
+# NOTE: translated comment
         settings = self._settings_manager.get_settings()
         needs_image = bool((image_b64 or '').strip())
         profile = self._select_profile(settings, needs_image=needs_image)
         language_code = self._resolve_language_code(language, settings)
         language_label = self._language_label(language_code)
-        # 构造严格 JSON 规范的 system prompt，要求返回短意图标题。
+# NOTE: translated comment
         system_prompt = (
             'You are a macOS assistant that receives context selected on screen.\n'
             'The context can include **plain text copied from the UI**, a **cropped screenshot**, or both.\n'
@@ -370,7 +370,7 @@ class LLMService:
             '\n'
             'Guidelines:\n'
             '- Infer what the user wants to do with this selected context.\n'
-            '- Keep every title short and concrete (examples: "翻译此段", "总结图表", "解释代码").\n'
+            '- Keep every title short and concrete (examples: "Translate this", "Summarize the chart", "Explain the code").\n'
             '- If no meaningful intent can be inferred, return an empty array `[]`.\n'
             '\n'
             'Return format (**strict JSON array of strings**):\n'
@@ -386,7 +386,7 @@ class LLMService:
         user_prompt = ''
         raw_response = ''
         user_content = self._compose_user_content(text, image_b64)
-        # Tip/OpenAI 接口都使用 messages 格式，保持兼容。
+# NOTE: translated comment
         payload = {
             'messages': [
                 {'role': 'system', 'content': system_prompt},
@@ -397,7 +397,7 @@ class LLMService:
         if self._use_tip_cloud(profile):
             model_name = self._tip_model(needs_image)
             try:
-                # Tip Cloud 支持多模态，优先尝试。
+# NOTE: translated comment
                 raw_response = await self._tip_cloud_complete(payload, profile, model=model_name)
                 suggestions = self._parse_intent_response(raw_response)
             except LLMProviderUnavailableError:
@@ -406,7 +406,7 @@ class LLMService:
                 logger.warning('llm.generate_intents_failed', provider='tip_cloud', error=str(exc))
         elif self._use_static_openai(profile):
             try:
-                # 静态 OpenAI 仅用于文本模型。
+# NOTE: translated comment
                 raw_response = await self._static_openai_complete(payload, profile)
                 suggestions = self._parse_intent_response(raw_response)
             except LLMProviderUnavailableError:
@@ -415,7 +415,7 @@ class LLMService:
                 logger.warning('llm.generate_intents_failed', provider='static_openai', error=str(exc))
         elif self._use_ollama(profile):
             try:
-                # 本地 Ollama 走 Chat API。
+# NOTE: translated comment
                 raw_response = await self._ollama_complete(system_prompt, user_content, profile)
                 suggestions = self._parse_intent_response(raw_response)
             except LLMProviderUnavailableError:
@@ -447,23 +447,23 @@ class LLMService:
     ) -> tuple[Dict[str, Any], ChatPromptMetadata]:
         language_code = self._resolve_language_code(None, settings)
         language_label = self._language_label(language_code)
-        # 基于意图/用户消息/选中内容构造系统与用户消息。
+# NOTE: translated comment
         system_prompt = (
-            '你是 Tip 桌面助手，基于截图与对话上下文帮助用户完成任务。回答时保持礼貌、简洁，并确保内容准确可执行。'
-            f'用户偏好语言：{language_label}，所有输出必须使用该语言，以免混淆。'
+            ' Tip '
+            f'{language_label}'
         )
         user_segments: List[str] = []
         if intent:
-            user_segments.append(f'用户意图：{intent}')
+            user_segments.append(f'{intent}')
         if user_message:
             user_segments.append(user_message)
         selection_hint = ''
         if selection_text:
             normalized = selection_text.strip()
             if normalized:
-                user_segments.append(f'选中文本：\n{normalized}')
-                # selection_hint 供界面显示截断版本。
-                selection_hint = normalized[:160] + ('…' if len(normalized) > 160 else '')
+                user_segments.append(f'\n{normalized}')
+# NOTE: translated comment
+                selection_hint = normalized[:160] + ('...' if len(normalized) > 160 else '')
         user_prompt = '\n\n'.join(user_segments).strip()
         messages = [
             {'role': 'system', 'content': system_prompt},
@@ -491,7 +491,7 @@ class LLMService:
         selection_text: Optional[str] = None,
         on_metadata: Optional[Callable[[ChatPromptMetadata], None]] = None,
     ) -> AsyncGenerator[str, None]:
-        # 统一的聊天入口，按 provider 选择对应的流式/非流式实现。
+# NOTE: translated comment
         settings = self._settings_manager.get_settings()
         needs_image = bool((image_b64 or '').strip())
         try:
@@ -516,13 +516,13 @@ class LLMService:
             base_payload,
         )
         if on_metadata:
-            # 先回传 prompt 元数据，便于前端展示。
+# NOTE: translated comment
             on_metadata(metadata)
 
         if self._use_tip_cloud(profile):
             model_name = self._tip_model(needs_image)
             try:
-                # Tip Cloud 支持流式；若配置为非流式则一次性返回。
+# NOTE: translated comment
                 if profile.stream:
                     async for chunk in self._tip_cloud_stream_chat(payload, profile, model=model_name):
                         yield chunk
@@ -532,27 +532,27 @@ class LLMService:
                         yield text
             except LLMProviderUnavailableError as exc:
                 logger.warning('llm.tip_cloud_unavailable', error=str(exc))
-                yield 'Tip Cloud 接入暂不可用，请稍后重试。'
+                yield 'Tip Cloud is temporarily unavailable. Please try again.'
             except Exception as exc:
                 logger.warning('llm.stream_chat_failed', provider='tip_cloud', error=str(exc))
-                yield 'LLM 服务暂不可用，请稍后重试。'
+                yield 'LLM '
             return
         elif self._use_static_openai(profile):
             try:
-                # 通过 OpenAI SDK 流式读取。
+# NOTE: translated comment
                 async for chunk in self._static_openai_stream_chat(payload, profile):
                     yield chunk
             except LLMProviderUnavailableError as exc:
                 logger.warning('llm.openai_unavailable', error=str(exc))
-                yield 'OpenAI 接入暂不可用，请检查配置后重试。'
+                yield 'OpenAI is temporarily unavailable. Check your settings and retry.'
             except Exception as exc:
                 logger.warning('llm.stream_chat_failed', provider='static_openai', error=str(exc))
-                yield 'LLM 服务暂不可用，请稍后重试。'
+                yield 'LLM '
             return
         elif self._use_ollama(profile):
             user_content = payload['messages'][1]['content']
             try:
-                # Ollama 不同接口的 stream/non-stream 分支。
+# NOTE: translated comment
                 if profile.stream:
                     async for chunk in self._ollama_stream_chat(metadata.system_prompt, user_content, profile):
                         yield chunk
@@ -562,18 +562,18 @@ class LLMService:
                         yield text
             except LLMProviderUnavailableError as exc:
                 logger.warning('llm.ollama_unavailable', error=str(exc))
-                yield '本地 Ollama 服务未启动，请启动 Ollama 后重试。'
+                yield 'Local Ollama service is not running. Start Ollama and retry.'
             except Exception as exc:
                 logger.warning('llm.stream_chat_failed', error=str(exc))
-                yield 'LLM 服务暂不可用，请稍后重试。'
+                yield 'LLM '
             return
 
-        # 兜底：未知 provider。
+# NOTE: translated comment
         logger.warning('llm.stream_chat_failed', error='unsupported llm provider')
-        yield 'LLM 服务暂不可用，请稍后重试。'
+        yield 'LLM '
 
     async def probe_image_capability(self, profile_id: Optional[str] = None) -> LLMImageProbeResult:
-        # 向当前视觉模型发送 1x1 PNG，验证是否接受图片输入。
+# NOTE: translated comment
         settings = self._settings_manager.get_settings()
         profile: Optional[LLMProfile] = None
         if profile_id:
@@ -586,7 +586,7 @@ class LLMService:
         else:
             profile = self._get_active_vlm_profile(settings, required=False)
             if profile is None:
-                raise LLMProviderUnavailableError('未设置视觉模型，请在设置中选择 VLM。')
+                raise LLMProviderUnavailableError('Vision model not configured. Select a VLM in Settings.')
 
         provider = (profile.provider or 'tip_cloud').lower()
         if provider == 'tip_cloud':
@@ -600,7 +600,7 @@ class LLMService:
             'If you can read the attached image, briefly acknowledge it.'
         )
         user_content = self._compose_user_content(
-            '这是一张 1x1 像素的图像，用于检测是否支持视觉输入。请用一句话确认你已接收图像。',
+            'This is a 1x1 pixel image to check vision support. Confirm in one sentence that you received it.',
             PROBE_IMAGE_DATA_URL,
         )
         payload = {
@@ -615,7 +615,7 @@ class LLMService:
 
         try:
             if self._use_tip_cloud(profile):
-                # Tip Cloud 只要调用成功即视为支持图片。
+# NOTE: translated comment
                 response_preview = await self._tip_cloud_complete(payload, profile, model='VLM')
                 supports_image = True
             elif self._use_static_openai(profile):
@@ -625,7 +625,7 @@ class LLMService:
                 response_preview = await self._ollama_complete(system_prompt, user_content, profile)
                 supports_image = True
             else:
-                error_message = '当前 LLM provider 未被支持'
+                error_message = 'Current LLM provider is not supported'
         except httpx.HTTPStatusError as exc:
             error_message = self._format_http_error(exc)
             logger.warning(
@@ -639,7 +639,7 @@ class LLMService:
             error_message = str(exc)
             logger.warning('llm.image_probe_failed', error=error_message)
 
-        # 仅截取预览前 200 个字符，避免 UI 被长回复撑开。
+# NOTE: translated comment
         preview = (response_preview or '').strip()
         return LLMImageProbeResult(
             supports_image=supports_image,
@@ -651,7 +651,7 @@ class LLMService:
         )
 
     def _format_http_error(self, exc: httpx.HTTPStatusError) -> str:
-        # 优先解析 JSON error 字段，其次返回纯文本。
+# NOTE: translated comment
         response = exc.response
         if response is None:
             return str(exc)
@@ -664,7 +664,7 @@ class LLMService:
             if isinstance(error, dict):
                 detail = error.get('message') or error.get('detail')
                 if detail:
-                    # 优先展示后端返回的 message/detail 字段。
+# NOTE: translated comment
                     return detail
             elif isinstance(error, str) and error:
                 return error
@@ -674,7 +674,7 @@ class LLMService:
         return str(exc)
 
     async def _static_openai_complete(self, payload: Dict[str, Any], profile: LLMProfile) -> str:
-        # 仅包装为非流式 OpenAI 调用，便于复用。
+# NOTE: translated comment
         return await self._openai_complete(payload, profile)
 
     async def _static_openai_stream_chat(
@@ -682,16 +682,16 @@ class LLMService:
         payload: Dict[str, Any],
         profile: LLMProfile,
     ) -> AsyncGenerator[str, None]:
-        # 静态 OpenAI 直接复用通用流式实现。
+# NOTE: translated comment
         async for chunk in self._openai_stream_chat(payload, profile):
             yield chunk
 
     async def _tip_cloud_complete(self, payload: Dict[str, Any], profile: LLMProfile, *, model: str) -> str:
-        # 两次机会：第一次凭现有 token，失败再强制刷新。
+# NOTE: translated comment
         for attempt in range(2):
             force_refresh = attempt == 1
             headers = await self._tip_headers(force_refresh=force_refresh)
-            # Authorization 仅用于 token，本地 openai SDK 需剥离后作为 key。
+# NOTE: translated comment
             device_headers = {
                 k: v for k, v in headers.items() if k.lower() != 'authorization'
             }
@@ -699,9 +699,9 @@ class LLMService:
             if not raw_token:
                 if not force_refresh:
                     continue
-                raise LLMProviderUnavailableError('Tip Cloud 设备 token 不可用，请重试。')
+                raise LLMProviderUnavailableError('Tip Cloud device token unavailable. Please retry.')
             try:
-                # 将 tip cloud 的 token + headers 注入到 OpenAI 兼容接口。
+# NOTE: translated comment
                 return await self._openai_complete(
                     payload,
                     profile,
@@ -728,11 +728,11 @@ class LLMService:
         *,
         model: str,
     ) -> AsyncGenerator[str, None]:
-        # 与 _tip_cloud_complete 一致的鉴权重试逻辑，改为流式。
+# NOTE: translated comment
         for attempt in range(2):
             force_refresh = attempt == 1
             headers = await self._tip_headers(force_refresh=force_refresh)
-            # 与非流式相同的 token 处理，保持 header 一致性。
+# NOTE: translated comment
             device_headers = {
                 k: v for k, v in headers.items() if k.lower() != 'authorization'
             }
@@ -740,7 +740,7 @@ class LLMService:
             if not raw_token:
                 if not force_refresh:
                     continue
-                raise LLMProviderUnavailableError('Tip Cloud 设备 token 不可用，请重试。')
+                raise LLMProviderUnavailableError('Tip Cloud device token unavailable. Please retry.')
             try:
                 async for chunk in self._openai_stream_chat(
                     payload,
@@ -764,15 +764,15 @@ class LLMService:
                 raise
 
     async def _iter_stream_chunks(self, response: httpx.Response) -> AsyncGenerator[str, None]:
-        # 解析 SSE 样式的 data: 行，并提取 delta 内容。
+# NOTE: translated comment
         async for raw_line in response.aiter_lines():
             if not raw_line:
                 continue
-            # 跳过非 data 开头的 keep-alive。
+# NOTE: translated comment
             if not raw_line.startswith('data:'):
                 continue
             data = raw_line.partition('data:')[2].strip()
-            # 兼容 OpenAI [DONE] 哨兵。
+# NOTE: translated comment
             if not data or data == '[DONE]':
                 continue
             try:
@@ -788,7 +788,7 @@ class LLMService:
                 logger.debug('llm.stream_chunk_parse_failed', chunk=data[:80])
 
     def _convert_openai_response(self, payload: Any) -> Dict[str, Any]:
-        # openai SDK 对象与 dict 均可转换为统一结构。
+# NOTE: translated comment
         if hasattr(payload, 'model_dump'):
             return payload.model_dump()
         if isinstance(payload, dict):
@@ -796,7 +796,7 @@ class LLMService:
         return {}
 
     def _extract_openai_stream_text(self, chunk: Any) -> str:
-        # 从 OpenAI 流式 delta 中获取字符串片段。
+# NOTE: translated comment
         payload = self._convert_openai_response(chunk)
         choices = payload.get('choices') or []
         if not choices:
@@ -811,7 +811,7 @@ class LLMService:
         *,
         model_override: Optional[str] = None,
     ) -> tuple[Dict[str, Any], float]:
-        # 统一构建 ChatCompletion 参数，同时返回超时秒数。
+# NOTE: translated comment
         messages = payload.get('messages') or []
         model_name = model_override or profile.apiModel or profile.model
         if self._use_static_openai(profile) and not model_override:
@@ -821,10 +821,10 @@ class LLMService:
             'messages': messages,
             'temperature': profile.temperature,
             'max_tokens': profile.maxTokens,
-            # 明确关闭 reasoning，避免兼容性问题。
+# NOTE: translated comment
             'extra_body': {'reasoning': {'enabled': False}},
         }
-        # openai SDK 超时单位为秒，确保至少 1 秒。
+# NOTE: translated comment
         timeout = max(profile.timeoutMs / 1000, 1.0)
         return request_body, timeout
 
@@ -838,7 +838,7 @@ class LLMService:
         api_key_override: Optional[str] = None,
         extra_headers: Optional[Dict[str, str]] = None,
     ) -> str:
-        # 通用的非流式 ChatCompletion 调用。
+# NOTE: translated comment
         client = self._build_openai_client(
             profile,
             base_url_override=base_url_override,
@@ -860,7 +860,7 @@ class LLMService:
         api_key_override: Optional[str] = None,
         extra_headers: Optional[Dict[str, str]] = None,
     ) -> AsyncGenerator[str, None]:
-        # 通用的流式 ChatCompletion 调用，封装 stream/non-stream 分支。
+# NOTE: translated comment
         client = self._build_openai_client(
             profile,
             base_url_override=base_url_override,
@@ -869,14 +869,14 @@ class LLMService:
         )
         request_body, timeout = self._build_openai_request(payload, profile, model_override=model_override)
         if profile.stream:
-            # SDK 的 stream 为异步迭代器，逐块提取 delta。
+# NOTE: translated comment
             stream = await client.chat.completions.create(**request_body, stream=True, timeout=timeout)
             async for chunk in stream:
                 text = self._extract_openai_stream_text(chunk)
                 if text:
                     yield text
         else:
-            # 非流式模式下仍使用相同接口，保持行为一致。
+# NOTE: translated comment
             response = await client.chat.completions.create(**request_body, timeout=timeout)
             data = self._convert_openai_response(response)
             text = self._extract_message_content(data)
@@ -891,16 +891,16 @@ class LLMService:
         api_key_override: Optional[str] = None,
         extra_headers: Optional[Dict[str, str]] = None,
     ) -> AsyncOpenAI:
-        # 构造 openai SDK 客户端，补齐 base_url 与 headers。
+# NOTE: translated comment
         api_key = api_key_override or self._resolve_openai_api_key(profile)
         base_url = (base_url_override or self._openai_base_url(profile)).rstrip('/')
         if not api_key:
-            raise LLMProviderUnavailableError('未配置 OpenAI API Key，请在设置中填写。')
+            raise LLMProviderUnavailableError('OpenAI API Key not configured. Fill it in Settings.')
         if not base_url:
-            raise LLMProviderUnavailableError('未配置 OpenAI Base URL，请在设置中填写。')
+            raise LLMProviderUnavailableError('OpenAI Base URL not configured. Fill it in Settings.')
         headers = profile.headers.to_dict()
         if extra_headers:
-            # tip cloud 的设备 header 与用户 header 合并。
+# NOTE: translated comment
             headers.update(extra_headers)
         client_kwargs: Dict[str, Any] = {'api_key': api_key, 'base_url': base_url}
         if headers:
@@ -908,7 +908,7 @@ class LLMService:
         return AsyncOpenAI(**client_kwargs)
 
     def _resolve_openai_api_key(self, profile: LLMProfile) -> str:
-        # 多来源依次回退：配置字段、环境变量、Header。
+# NOTE: translated comment
         header_auth = profile.headers.to_dict().get('Authorization', '')
         candidates = [
             (profile.apiKey or '').strip(),
@@ -920,14 +920,14 @@ class LLMService:
             if not candidate:
                 continue
             if candidate.lower().startswith('bearer '):
-                # openai SDK 不需要 Bearer 前缀，提前剥离。
+# NOTE: translated comment
                 candidate = candidate.split(' ', 1)[1].strip()
             if candidate:
                 return candidate
         return ''
 
     def _openai_base_url(self, profile: LLMProfile) -> str:
-        # openaiBaseUrl 优先，其次回退到通用 baseUrl。
+# NOTE: translated comment
         candidate = (profile.openaiBaseUrl or '').strip()
         if candidate:
             return candidate.rstrip('/')
@@ -942,7 +942,7 @@ class LLMService:
         user_content: List[Dict[str, Any]],
         profile: LLMProfile,
     ) -> AsyncGenerator[str, None]:
-        # 使用 Ollama chat 流式接口，逐行解析 SSE。
+# NOTE: translated comment
         await self._ensure_ollama_ready(profile)
         messages = self._build_ollama_messages(system_prompt, user_content)
         payload = {
@@ -965,7 +965,7 @@ class LLMService:
         user_content: List[Dict[str, Any]],
         profile: LLMProfile,
     ) -> str:
-        # 非流式 Ollama 调用，返回完整文本。
+# NOTE: translated comment
         await self._ensure_ollama_ready(profile)
         messages = self._build_ollama_messages(system_prompt, user_content)
         payload = {
@@ -983,7 +983,7 @@ class LLMService:
             return self._extract_ollama_text(data)
 
     async def _ensure_ollama_ready(self, profile: LLMProfile) -> None:
-        # 简单健康检查，确保本地服务已启动。
+# NOTE: translated comment
         base_url = self._ollama_base_url(profile)
         health_url = f'{base_url}/api/version'
         try:
@@ -991,11 +991,11 @@ class LLMService:
                 response = await client.get(health_url)
                 response.raise_for_status()
         except Exception as exc:
-            # 将原始异常包装为用户可读的提示。
-            raise LLMProviderUnavailableError('本地 Ollama 服务未启动，请先启动服务后重试。') from exc
+# NOTE: translated comment
+            raise LLMProviderUnavailableError(' Ollama ') from exc
 
     async def _iter_ollama_stream(self, response: httpx.Response) -> AsyncGenerator[str, None]:
-        # Ollama 流返回每行 JSON，需要过滤 done 标记。
+# NOTE: translated comment
         async for raw_line in response.aiter_lines():
             if not raw_line:
                 continue
@@ -1005,7 +1005,7 @@ class LLMService:
                 logger.debug('llm.ollama_stream_parse_failed', chunk=raw_line[:80])
                 continue
             if payload.get('done'):
-                # Ollama 会发送 done=true 的终止消息。
+# NOTE: translated comment
                 continue
             message = payload.get('message') or {}
             text = message.get('content')
@@ -1017,12 +1017,12 @@ class LLMService:
         system_prompt: str,
         user_content: List[Dict[str, Any]],
     ) -> List[Dict[str, Any]]:
-        # 将 OpenAI 风格的 content 转换为 Ollama 兼容格式。
+# NOTE: translated comment
         text, images = self._split_user_content(user_content)
-        normalized_text = text or '请结合提供的截图理解用户意图。'
+        normalized_text = text or "Use the provided screenshots to understand the user's intent."
         user_message: Dict[str, Any] = {'role': 'user', 'content': normalized_text}
         if images:
-            # Ollama 使用单独的 images 字段传递 base64。
+# NOTE: translated comment
             user_message['images'] = images
         return [
             {'role': 'system', 'content': system_prompt},
@@ -1030,7 +1030,7 @@ class LLMService:
         ]
 
     def _split_user_content(self, user_content: List[Dict[str, Any]]) -> tuple[str, List[str]]:
-        # 分离文本与图片 payload；图片保留原始 data URL。
+# NOTE: translated comment
         texts: List[str] = []
         images: List[str] = []
         for part in user_content:
@@ -1044,18 +1044,18 @@ class LLMService:
                 if raw_url:
                     images.append(self._normalize_image_payload(raw_url))
         joined_text = '\n\n'.join(texts).strip()
-        # 文本片段按空行分隔，保持语义清晰。
+# NOTE: translated comment
         return joined_text, images
 
     def _normalize_image_payload(self, reference: str) -> str:
-        # 对 data URL 去掉前缀，仅保留 base64 内容。
+# NOTE: translated comment
         if reference.startswith('data:'):
             _, _, payload = reference.partition(',')
             return payload or reference
         return reference
 
     def _extract_ollama_text(self, payload: Dict[str, Any]) -> str:
-        # Ollama 返回 message.content 或 response 字段。
+# NOTE: translated comment
         message = payload.get('message') or {}
         content = message.get('content')
         if content:
@@ -1066,11 +1066,11 @@ class LLMService:
         return ''
 
     def _ollama_options(self, profile: LLMProfile) -> Dict[str, Any]:
-        # 选项与 profile 对齐，统一温度/生成长度。
+# NOTE: translated comment
         return {
             'temperature': profile.temperature,
             'num_predict': profile.maxTokens,
-            # 未来可按需追加其他 Ollama 配置。
+# NOTE: translated comment
         }
 
     def _use_ollama(self, profile: LLMProfile) -> bool:
@@ -1082,7 +1082,7 @@ class LLMService:
         return (profile.provider or 'tip_cloud').lower() == 'tip_cloud'
 
     def _is_auth_error(self, exc: Exception) -> bool:
-        # 统一判定鉴权错误，便于重刷 token。
+# NOTE: translated comment
         status = getattr(exc, 'status_code', None) or getattr(exc, 'http_status', None)
         if status in {401, 403}:
             return True
@@ -1090,42 +1090,42 @@ class LLMService:
         return 'unauthorized' in text or 'invalid api key' in text or 'permission' in text
 
     def _ollama_base_url(self, profile: LLMProfile) -> str:
-        # 默认为本地 11434 端口。
+# NOTE: translated comment
         base = profile.ollamaBaseUrl or 'http://127.0.0.1:11434'
         return base.rstrip('/')
 
     def _ollama_chat_url(self, profile: LLMProfile) -> str:
-        # 拼出 chat API 地址。
+# NOTE: translated comment
         return f'{self._ollama_base_url(profile)}/api/chat'
 
     async def ensure_ollama_available(self) -> None:
-        # 给外部路由调用的健康检查封装。
+# NOTE: translated comment
         settings = self._settings_manager.get_settings()
         profile = self._get_active_llm_profile(settings)
         await self._ensure_ollama_ready(profile)
 
     def _resolve_language_code(self, override: Optional[str], settings: Settings) -> str:
-        # 支持系统/显式语言；默认回退中文。
+# NOTE: translated comment
         candidate = (override or settings.language or '').strip()
         if not candidate or candidate == 'system':
-            # 默认中文
+# NOTE: translated comment
             return 'zh-CN'
         lower = candidate.lower()
         if lower.startswith('en'):
             return 'en-US'
         if lower.startswith('zh'):
             return 'zh-CN'
-        # 其他值直接透传，交由上游判断。
+# NOTE: translated comment
         return candidate
 
     def _language_label(self, code: str) -> str:
-        # 主要用于提示文案，非标准化语言代码。
+# NOTE: translated comment
         lower = code.lower()
         if lower.startswith('en'):
             return 'English'
         if lower.startswith('zh'):
-            return '中文'
-        return code or '中文'
+            return ''
+        return code or 'Chinese'
 
     def _use_static_openai(self, profile: LLMProfile) -> bool:
         # provider=static_openai

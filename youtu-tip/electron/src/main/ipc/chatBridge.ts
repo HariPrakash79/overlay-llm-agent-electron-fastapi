@@ -1,4 +1,4 @@
-import { ipcMain } from 'electron'
+import { ipcMain } from '@main/electronShim'
 import { IPC_CHANNELS } from '@shared/constants'
 import type { ChatLaunchPayload } from '@shared/types'
 import { openChatWindow, sendChatPayload, updateChatWindowBounds, primeChatWindowDisplay } from '../windows/chatWindow'
@@ -37,7 +37,7 @@ export function registerChatBridge() {
             draftIntent: null,
             textSelection: reportPayload.textSelection ?? null,
             guiAgent: reportPayload.guiAgent ?? null,
-            issue: '自动打包：对话阶段',
+            issue: 'Auto report: chat stage',
             label: 'chat-auto',
           }
           mainLogger.info('chat auto report requested', {

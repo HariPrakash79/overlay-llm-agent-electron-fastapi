@@ -1,7 +1,7 @@
-# 脚本目录
+# Scripts
 
-用于存放跨端工具，例如：
-- `dev.sh`：并行启动 Electron（pnpm --filter electron dev）与 Python Sidecar（poetry run uvicorn）。
-- `package.sh`：统一打包流程（阶段 8，待实现）。
+Cross-platform helper scripts:
+- `dev.sh`: starts Electron (`pnpm --filter electron dev`) and the Python sidecar (`poetry run uvicorn`) in parallel.
+- `package.sh`: unified packaging flow (placeholder for phase 8).
 
-`pnpm run dev` 会调用 `dev.sh`。打包流程仍使用 `build-placeholder.cjs`，稍后替换为正式脚本。
+`pnpm run dev` calls `dev.sh`. Packaging still uses `build-placeholder.cjs` until a real script is added.

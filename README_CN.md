@@ -1,137 +1,138 @@
-<p align="center"><a href="https://github.com/TencentCloudADP/youtu-tip/releases"><img src="youtu-tip/docs/assets/header_zh.png" alt="Youtu Tip Header Zh"></a></p>
+<p align="center"><a href="https://github.com/TencentCloudADP/youtu-tip/releases"><img src="youtu-tip/docs/assets/header.png" alt="Youtu Tip Header"></a></p>
 
 <p align="center">
-<a href="README.md"><b>English</b></a>
-| <a href="https://www.youtu-tip.com"><b>主页</b></a>
-| <a href="#tip-是什么"><b>Tip 简介</b></a>
-| <a href="#怎样使用-tip"><b>使用指南</b></a>
-| <a href="#tip-的更多技巧"><b>更多技巧</b></a>
+<a href="README_CN.md"><b></b></a>
+| <a href="https://www.youtu-tip.com"><b>Website</b></a>
+| <a href="#what-is-tip"><b>Tip Overview</b></a>
+| <a href="#how-to-use-tip"><b>Using Tip</b></a>
+| <a href="#more-tip-tricks"><b>More Tip tricks</b></a>
 | <a href="#youtu-agent"><b>Youtu-Agent</b></a>
-| <a href="#youtu-llm-小巧的强大模型"><b>Youtu-LLM</b></a>
-| <a href="#性能对比"><b>性能</b></a>
+| <a href="#youtu-llm-small-and-powerful"><b>Youtu-LLM</b></a>
+| <a href="#performance-comparison"><b>Performance</b></a>
 </p>
 
-Tip 是一个主动式端侧AI助手，一键调用，智能地理解您当前的工作内容。Tip 是 Youtu-Agent 的一个更易于使用的可视化应用，它集成了智能体工具、上下文补全等功能。它完全开源，支持离线设备使用，并保障您的隐私安全。
+Tip is a proactive on-device AI assistant that intelligently understands your current work. As a more user-friendly extension of [Youtu-Agent](https://github.com/TencentCloudADP/Youtu-agent), Tip integrates agent invocation, contextual intent detection and more. It is fully open source, supports offline on-device use, and keeps your privacy secure.
 
-Tip 由自研的一系列轻量级模型驱动：
-- Youtu-LLM：1.96B 的小巧大模型，强悍原生智能体能力。
-  > [🤗 模型](https://huggingface.co/collections/tencent/youtu) | [📑 技术报告](https://arxiv.org/abs/2512.24618) | [🚀 快速入门](youtu-llm/README_CN.md)
-- Youtu-VL: 4B 端侧多模态大模型，全面视觉感知能力（即将开源）
+Tip is powered by a series of self-developed lightweight models:
+- Youtu-LLM: A compact 1.96B model with powerful native agent capabilities.
+  > [ Model](https://huggingface.co/collections/tencent/youtu) | [ Technical Report](https://arxiv.org/abs/2512.24618) | [ Quick Start Guide](youtu-llm/README.md)
+- Youtu-VL: 4B on-device multimodal large model, comprehensive visual perception capability (soon to be open source)
 
-你也可以随时将模型替换为你喜欢的任何其他模型。
+You are also free to swap out the model for any alternative you prefer.
 
 
 ---
 
-## Tip 是什么
+## What is Tip
 
-### Tip 的核心特点
+### Tips core traits
 
-我们希望 Tip 注重于「更好的交互、更安全的隐私、更全面的功能」：
+Tip focuses on better interaction, safer privacy, broader capability:
 
-- **一个按键，就是 AI 的超级入口**：我们希望用户通过最低成本的交互，就能轻松感受大模型的能力。因此，按下热键、选中文本或者图像，Tip 就已经为你准备好相关内容。我们致力于打造更智能的 Spotlight 入口，带来更便捷的智能体验。
-- **端侧模型，百分百的隐私**：我们支持完全离线的调用，使用本地的模型服务，所有数据和处理都接入用户本地的大模型服务。我们为端侧提供了 Youtu-llm 系列模型，具有良好的性能表现和 Agent 能力，为理想的工作保驾护航。
-- **读文件、看网页，通通在行**：我们提供了 Youtu Agent 能力，可以接入智能体、MCP 服务器和诸多工具，实现更加复杂的任务，在本地运行一个多功能智能体。
+- **One hotkey, as the AI super entry**: With minimal interaction, you get the models power. Press the hotkey and select text or an imageTip prepares the context for you. We are building a smarter Spotlight-style entry for a smoother AI experience.
+- **On-device models for full privacy**: We support fully offline calls to local model services. All data and processing can run against your own on-device models. The Youtu-LLM series provides strong performance and agent ability for secure local work.
+- **Read files, browse pagesno problem**: Youtu Agent capability lets Tip connect to agents/MCP servers/tools for complex tasks, and run a multifunction agent locally.
 
-### Tip 的诞生背景
+### Why Tip was built
 
-- **数据与隐私安全**：现有的诸多大模型智能体应用，都默认通过云端服务器处理数据。面对一些隐私场景如社交平台，用户或许不希望屏幕内容被发送到云端大模型，而是希望通过安全、隐私的端侧方案来处理对应的数据。
-- **交互的「最后一公里」**：大模型应用的入口普遍是一个聊天框，或者需要用户打字输入需求。我们期待一种更智能的上下文补全方式，用户无需手动打字、复制粘贴、上传图片，而是由应用本身来理解用户目前所处的上下文内容，自动补全上下文、理解意图、提供建议，减少用户的打字成本，解决交互的「最后一公里」。
-- **端侧智能体环境**：目前大部分智能体运行的环境都位于云端，例如深度研究等功能，用户难以实际使用智能体来执行本地相关任务，例如让大模型「理解和整理本地文件」，「查一下社交平台的聊天内容」等。我们希望提供一个成熟的框架与环境，支持用户使用更全能的智能体。
-
-## 怎样使用 Tip
-
-### 安装包
-
-我们提供了下载链接，点击下载：[GitHub Release](https://github.com/TencentCloudADP/youtu-tip/releases) 
-> Tip 目前仅支持M系列芯片的 MacOS 设备，更多类型设备正在火速适配和打包中
-
-下载后，请打开权限即可使用：
-- 首次启动前需要开启屏幕录制、辅助功能等权限，确保快捷键与截图正常工作。
-  > 如果列表里面没有显示 Tip，请点击列表左下角的 + 号，找到并添加 Tip。权限声明：申请“辅助功能”权限仅用于获得当前用户选中内容、申请“录屏与系统录音”权限仅用于屏幕区域截图。
-- 按 `ctrl + shift` 激活 Tip，开始使用
-
-<p align="center"><img src="youtu-tip/docs/assets/doc_privacy.png" alt="插图：隐私权限打开" width="360"></p>
+- **Data and privacy safety**: Many LLM agent apps default to processing data in the cloud. For privacy-sensitive scenarios like social platforms, users may not want screen content sent to cloud models and instead prefer private on-device solutions.
+- **The last mile of interaction**: LLM apps usually start with a chat box and require typing. We want a smarter way to complete context: no manual typing, copy/paste, or image uploadsTip understands what is on screen, completes context, infers intent, and suggests actions to reduce typing and close the interaction gap.
+- **On-device agent environment**: Most agents live in the cloud, making it hard to run local tasks like understand and organize local files or check chats on a social platform. We aim to provide a mature framework and environment so users can run a more capable agent locally.
 
 
-### 快速体验
+## How to use Tip
 
-您可以在「设置 - 模型」页面添加模型，包括端侧离线模型（使用 Ollama 服务）、OpenAI SDK 标准接口模型（本地或在线模型）。
+### Installer
 
-快速体验 Tip 的三种调用方式：
-- 按下 ctrl + shift 按键，弹出对话窗口，可以直接与 Tip 对话问答；
-- 先选中一段文字，然后按下 ctrl + shift 按键，Tip 会感知已经选中的内容，并可以直接基于内容进行继续对话；
-- 长按 ctrl + shift 按键，会进入截图模式：保持按键不松开时，可以用鼠标拖拽选择一个区域；放开按键，Tip 就可以感知到已经选中的图像区域，并且可以理解并继续对话。
+We provide a download link: [GitHub Release](https://github.com/TencentCloudADP/youtu-tip/releases)  
+> Tip currently supports MacOS devices with Apple Silicon (M-series). More device types are being adapted and packaged quickly.
+
+After downloading, grant the required permissions:
+- On first launch, enable screen recording and accessibility permissions so shortcuts and screenshots work correctly.  
+  > If Tip is not listed, click the + button, locate Tip, and add it. Permission scope: accessibility is used only to read current selection; screen and audio capture are used only for region screenshots.
+- Press `ctrl + shift` to activate Tip and start using it.
+
+<p align="center"><img src="youtu-tip/docs/assets/doc_privacy_en.png" alt="Permissions screenshot" width="720"></p>
 
 
-## Tip 的更多技巧
+### Quick start
+
+In Settings - Models you can add models, including on-device offline models (Ollama) or OpenAI SDK-compatible endpoints (local or remote).
+
+Three quick ways to invoke Tip:
+- Press `ctrl + shift` to open the chat window and talk directly.
+- Select some text, then press `ctrl + shift`; Tip will pick up the selection and continue the dialog with that context.
+- Hold `ctrl + shift` to enter screenshot mode: while holding, drag to select a region; release to let Tip read the selected image area and continue the conversation.
+
+
+## More Tip tricks
 
 ### Youtu Agent
 
-我们接入了 Youtu Agent，为大模型提供更多能力。您可以在「设置 - Youtu Agent」页面，选择切换到对应的配置文件。目前我们提供了两项 demo 例子，分别是可以执行 bash 命令和文件管理的「File manager」，以及额外包含了部分格式文件解析能力的「File manager plus」配置文件。
+Tip integrates [Youtu Agent](https://github.com/TencentCloudADP/Youtu-agent) to give the model more abilities. In Settings - Youtu Agent, switch to a config file. Two demo configs are available: File manager (bash/file management) and File manager plus (adds some format-parsing ability).
 
-您可以在选择文件时，使用「右键 - 打开方式 - Tip」，Tip 就可以直接获得文件的相关路径信息。然后点击「Agent执行」，让 Tip 帮您理解文件内容。
-
-
-### 接入端侧模型
-
-我们的端侧模型服务支持两种不同的入口：
-
-#### 使用 Ollama 接入点
-
-请按照下面的流程安装并启动 ollama 服务，拉取并且运行本地模型：
-
-1. 下载：访问官网 ollama.com，点击 Download macOS。
-2. 解压下载的 zip 文件，将 Ollama.app 拖入“应用程序”文件夹，双击运行并按照提示完成设置（Next -> Install）。
-3. 打开终端（Terminal），直接复制并运行以下命令：`ollama serve`
-4. 打开另一个终端（可以使用 cmd + N 执行），直接复制并运行以下命令：`ollama pull <模型名称>`
-
-上述命令执行完毕后，就能够在 mac 运行一个 ollama 模型。然后，通过下面的方法接入 Tip：
-
-1. 在「设置 - 模型」页面，点击新增
-2. 在「通道」页面选择「ollama」，并且填写模型名字
-3. 点击保存，即可在「设置 - 通用」页面点击并接入
+When selecting a file, use Right click - Open with - Tip so Tip gets the file path. Click Agent Execute to have Tip interpret the file contents.
 
 
-#### 使用 OpenAI 接入点
+### Connect on-device models
 
-我们也提供了标准的 OpenAI SDK 接入点，可以使用任意在线平台提供的模型服务，也可以使用本地 llama-server 等服务提供的接入点。
+Our on-device model service supports two entry points:
 
-1. 在「设置 - 模型」页面，点击新增
-2. 在「通道」页面选择「OpenAI SDK」，并且填写 base_url, api_key, model 等相关信息
-3. 点击保存，即可在「设置 - 通用」页面点击并接入
+#### Use the Ollama endpoint
 
-我们提供的端侧模型 Youtu-LLM 已经适配 llama.cpp 并已经在 Ollama 项目提交 PR，预计将在近期开放支持，敬请期待。
+Install and start Ollama, pull, and run a local model:
+
+1. Download: visit ollama.com and click Download macOS.
+2. Unzip the file, drag `Ollama.app` into Applications, run it, and finish setup (Next -> Install).
+3. Open Terminal and run: `ollama serve`
+4. Open another Terminal window and run: `ollama pull <model-name>`
+
+Once running, connect Tip:
+
+1. In Settings - Models, click Add.
+2. In Channel, choose ollama and enter the model name.
+3. Save, then connect it in Settings - General.
+
+Youtu-LLM has been adapted to `llama.cpp` and we have submitted a pull request to the `Ollama` project. Support for `ollama` will be available soon. Please stay tuned.
+
+
+#### Use the OpenAI endpoint
+
+We also support the standard OpenAI SDK entry. You can use any online provider or local services like `llama-server`.
+
+1. In Settings - Models, click Add.
+2. In Channel, choose OpenAI SDK and fill in `base_url`, `api_key`, `model`, etc.
+3. Save, then connect it in Settings - General.
 
 
 
-## 本地开发
+## Local development
 
-我们也提供了完全开源的源代码、架构说明等相关内容，可以直接进行本地开发和打包，自定义您所需要的任何功能。具体详见：[README](youtu-tip/README_CN.md)
+The full source code and architecture are open. You can develop and package locally to customize any feature. See: [README](youtu-tip/README.md)
 
 
 ---
 
 
-## Youtu-LLM: 小巧的强大模型
+## Youtu-LLM: Small and powerful
 
-我们隆重推出 Youtu-LLM，这是一个全新、小巧但强大的LLM，仅包含1.96B参数，支持128K上下文，并具备原生智能体能力。在通用评估中，Youtu-LLM在常识、STEM、代码和长文能力上显著优于同等规模的现有LLM；在智能体相关测试中，Youtu-LLM超越了规模更大的领先者，并真正能够完成多个端到端的智能体任务。
-
-
-### 核心亮点
-
-Youtu-LLM的主要贡献如下:
-- **以STEM能力为出发点的设计**：Youtu-LLM的设计以STEM能力和智能体能力为出发点，涉及词表构建、数据配比和多阶段课程学习策略。
-- **原生智能体能力**：Youtu-LLM使用128K上下文进行原生训练，并辅以智能体中期训练（Agentic Mid-training），从而能够在端侧场景中实现更多轮次的交互。
-- **SOTA 性能**：Youtu-LLM基于dense MLA架构，在轻量级LLM上实现了SOTA性能，超越了传统的dense GQA/MHA范式。MLA 架构也意味着Youtu-LLM可以轻松集成到现有的面向DSV3的生态系统中。
+We proudly introduce Youtu-LLM: a compact yet powerful LLM with 1.96B parameters, 128K context, and native agent ability. In general evaluations, Youtu-LLM significantly outperforms peers of similar size in commonsense, STEM, coding, and long-context tasks. In agent benchmarks, Youtu-LLM surpasses larger models and completes multiple end-to-end agent tasks.
 
 
-## 性能对比
+### Highlights
 
-我们提供了 Base 和 Instruct 两款模型，在大部分基准测试中取得了优异的表现，此外，我们还提供了复现所有分数的评估代码。请查看 [README](youtu-llm/README_CN.md) 来了解更多内容。
+Youtu-LLMs main contributions:
+- **Designed for STEM capability**: vocabulary, data mix, and multi-stage curriculum center on STEM and agent performance.
+- **Native agent ability**: trained with 128K context plus Agentic Mid-training to enable more rounds of interaction on-device.
+- **SOTA performance**: based on a dense MLA architecture, Youtu-LLM achieves SOTA results on lightweight LLMs, outperforming traditional dense GQA/MHA. MLA also makes integration into DSV3-oriented ecosystems straightforward.
 
-### 基础模型
-#### 通用基准测试
+
+## Performance comparison
+
+We provide Base and Instruct models with strong results across benchmarks, plus evaluation code to reproduce scores. See [README](youtu-llm/README.md) for details.
+
+### Base Model
+#### General Benchmarks
 | Type | Benchmark (Metric) | # Shots | Qwen3-1.7B-Base | SmoLM3-3B-Base | Gemma3-4B-Base | Qwen3-4B-Base | Llama3.1-8B | Youtu-LLM-2B-Base |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Commonsense  | MMLU-Pro (EM) | 5 | 34.9% | 35.3% | 29.4% | <u>46.1%</u> | 36.2% | **48.4%** |
@@ -153,8 +154,8 @@ Youtu-LLM的主要贡献如下:
 | Long Context | LongBench v2 (Acc.) | 3 | <u>28.0%</u> | **28.8%** | 26.6% | 25.8% | 27.8% | 27.2% |
 |              | NIAH (Acc.) | / | 79.8% | 75.0% | <u>99.5%</u> | 83.0% | **99.8%** | 98.8% |
 
-#### 智能体基准测试
-我们使用[APTBench](https://github.com/TencentYoutuResearch/APTBench/)来评估基础模型的智能体能力。
+#### Agentic Benchmarks
+We takes [APTBench](https://github.com/TencentYoutuResearch/APTBench/) for evaluating the agentic capabilities of base model.
 
 | Category | Qwen3-1.7B-Base | SmoLM3-3B-Base | Gemma3-4B-Base | Qwen3-4B-Base | Llama3.1-8B | Youtu-LLM-2B-Base |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -163,8 +164,8 @@ Youtu-LLM的主要贡献如下:
 | Math | 59.9% | 60.7% | 59.8% | **70.5%** | 60.1% | <u>68.0%</u> |
 | Tool | 56.7% | 59.1% | 61.7% | **65.8%** | 64.1% | <u>64.2%</u> |
 
-### 指令模型
-#### 通用基准测试
+### Instruct Model
+#### General Benchmarks
 | Benchmark | DeepSeek-R1-Distill-Qwen-1.5B | Qwen3-1.7B | SmolLM3-3B | Qwen3-4B | DeepSeek-R1-Distill-Llama-8B | Youtu-LLM-2B |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Commonsense Knowledge Reasoning** | | | | | | |
@@ -187,7 +188,7 @@ Youtu-LLM的主要贡献如下:
 | MBPP+ | 44.2% | 67.7% | 56.7% | **77.6%** | 61.0% | <u>71.7%</u> |
 | LiveCodeBench v6 | 19.8% | 30.7% | 30.8% | **48.5%** | 36.8% | <u>43.7%</u> |
 
-#### 智能体基准测试
+#### Agentic Benchmarks
 | Benchmark | Qwen3-1.7B | SmolLM3-3B | Qwen3-4B | Youtu-LLM-2B |
 | :--- | :---: | :---: | :---: | :---: |
 | **Deep Research** | | | | |
@@ -198,12 +199,12 @@ Youtu-LLM的主要贡献如下:
 | EnConda-Bench | 10.8% | 3.5% | <u>16.1%</u> | **21.5%** |
 | **Tool** | | | | |
 | BFCL V3 | 55.5% | 31.5% | **61.7%** | <u>58.0%</u> |
-| τ²-Bench | 2.6% | 9.7% | <u>10.9%</u> | **15.0%** |
+| -Bench | 2.6% | 9.7% | <u>10.9%</u> | **15.0%** |
 
 
-## 使用 Youtu-LLM
+## Using Youtu-LLM
 
-快速使用：
+Usage:
 
 ```python
 from transformers import AutoTokenizer, AutoModelForCausalLM
@@ -216,18 +217,16 @@ model = AutoModelForCausalLM.from_pretrained(
 )
 ```
 
-更详细的使用内容，包括「基于 transformers 进行推理」、「配置思考模式开关」、「配置解码参数」、「使用 vLLM 部署与工具调用」等具体功能。
-详情请参阅： [README](youtu-llm/README_CN.md) 。此外，Youtu-llm 也将在近期提供 Ollama 接入点服务，届时欢迎使用。
+We provide a quick start covering inference with transformers, configure thinking mode, tune decoding params, and deploy with vLLM and tool use. See: [README](youtu-llm/README.md)
 
 
-## 许可证
+## License
 
-Youtu-Tip 项目以及 Youtu-LLM 模型均基于 [LICENSE](./LICENSE) 进行开源许可。
+Youtu-Tip and Youtu-LLM are open-sourced under [LICENSE](./LICENSE).
 
+##  Citation
 
-## 引用
-
-如果我们的工作有幸为您带来帮助，还希望您考虑引用这两篇文章:
+If you find this work useful, please consider citing:
 
 ```bibtex
 @article{youtu-agent,

@@ -1,23 +1,23 @@
 # Tip Electron Shell
 
-Electron + Vite + React 项目，负责实现全屏 Overlay、全局热键与后续 IPC 桥接。
+Electron + Vite + React project that implements the full-screen overlay, global hotkeys, and IPC bridge.
 
-## 开发脚本
+## Dev Scripts
 
 ```bash
-pnpm --filter electron dev      # 启动 Vite + Electron
-pnpm --filter electron build    # 产出 dist 与 dist-electron
-pnpm --filter electron test     # 运行 Vitest（后续补充）
+pnpm --filter electron dev      # Start Vite + Electron
+pnpm --filter electron build    # Build dist and dist-electron
+pnpm --filter electron test     # Run Vitest (placeholder)
 ```
 
-## 目录概览
+## Directory Overview
 
 ```
 src/
-  main/        # Electron 主进程：app.ts、热键、窗口、IPC
-  preload/     # contextBridge，暴露 overlay 与服务接口
-  renderer/    # React + Tailwind Overlay UI
-  shared/      # 主进程/渲染共享的常量与类型
+  main/        # Electron main process: app.ts, hotkeys, windows, IPC
+  preload/     # contextBridge, exposes overlay and service APIs
+  renderer/    # React + Tailwind overlay UI
+  shared/      # shared constants and types between main/renderer
 ```
 
-Tailwind / Vite 配置均在根目录，遵循 `@renderer`、`@main`、`@shared` 等路径别名。
+Tailwind and Vite configs live at the repo root and use path aliases like `@renderer`, `@main`, and `@shared`.

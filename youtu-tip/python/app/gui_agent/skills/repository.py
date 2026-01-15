@@ -18,7 +18,7 @@ from typing import Dict, Iterable, List, Optional
 
 @dataclass(frozen=True)
 class Skill:
-    """完整的技能定义。"""
+    """Complete skill definition."""
 
     id: str
     title: str
@@ -28,19 +28,14 @@ class Skill:
 
 @dataclass(frozen=True)
 class SkillSummary:
-    """只包含标题信息，供 GUI Agent 首轮注入使用。"""
+    """Lightweight skill summary for listings."""
 
     id: str
     title: str
 
 
 class SkillRepository:
-    """
-    负责从指定目录读取/缓存技能 Markdown，并提供基础 CRUD。
-    读取格式规则：
-      * 以第一条非空行作为标题，自动去掉开头的 # 或空白
-      * 其余内容视为 body，可为空
-    """
+    """Loads and caches skill markdown files with basic CRUD."""
 
     def __init__(self, skills_dir: Path | str) -> None:
         self._skills_dir = Path(skills_dir).expanduser().resolve()
@@ -53,42 +48,40 @@ class SkillRepository:
     # Public API
     # ----------------------------
     def refresh(self) -> None:
-        """重新扫描目录，更新缓存。"""
+        """Rescan the directory and refresh the cache."""
         with self._lock:
-            skills: Dict[str, Skill] = {}
-            for path in sorted(self._skills_dir.glob("*.md")):
+            self._skills = {}
+            for path in self._skills_dir.glob("*.md"):
                 skill = self._load_skill(path)
                 if skill:
-                    skills[skill.id] = skill
-            self._skills = skills
+                    self._skills[skill.id] = skill
 
     def list_titles(self) -> List[SkillSummary]:
-        """返回全部技能的标题。"""
+        """Return summaries for all skills."""
         with self._lock:
             return [SkillSummary(id=s.id, title=s.title) for s in self._skills.values()]
 
     def get(self, skill_id: str) -> Skill:
-        """根据 id 获取技能，找不到则抛出 KeyError。"""
+        """Get a skill by id, or raise KeyError if missing."""
         with self._lock:
-            if skill_id not in self._skills:
+            skill = self._skills.get(skill_id)
+            if not skill:
                 raise KeyError(skill_id)
-            return self._skills[skill_id]
+            return skill
 
-    def get_by_title(self, title: str) -> Optional[Skill]:
-        normalized = title.strip().lower()
+    def get_by_title(self, title: str) -> Skill:
+        """Find a skill by title, or raise KeyError if missing."""
+        target = (title or "").strip().lower()
         with self._lock:
             for skill in self._skills.values():
-                if skill.title.strip().lower() == normalized:
+                if skill.title.strip().lower() == target:
                     return skill
-        return None
+        raise KeyError(title)
 
     def upsert(self, *, title: str, body: str, skill_id: Optional[str] = None) -> Skill:
-        """
-        创建或更新技能。
-        如果指定 skill_id 且存在，则覆盖文件；否则自动根据标题生成唯一文件名。
-        """
-        title = title.strip()
-        body = body.strip("\n")
+        """Create or update a skill and persist to disk."""
+        title = (title or "").strip()
+        body = (body or "").strip("\n")
         if not title:
             raise ValueError("title is required")
 
@@ -114,6 +107,7 @@ class SkillRepository:
             return skill
 
     def delete(self, skill_id: str) -> None:
+        """Delete a skill by id."""
         with self._lock:
             skill = self._skills.get(skill_id)
             if not skill:
@@ -170,7 +164,7 @@ class SkillRepository:
     @staticmethod
     def _slugify(text: str) -> str:
         slug = text.strip().lower()
-        # Keep unicode letters/digits (e.g. Chinese) so filenames remain identifiable.
+        # Keep unicode letters/digits so filenames remain identifiable.
         slug = re.sub(r"[^\w-]+", "-", slug, flags=re.UNICODE)
         slug = re.sub(r"-{2,}", "-", slug)
         slug = slug.strip("-_")

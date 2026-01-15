@@ -1,7 +1,7 @@
 <p align="center"><a href="https://github.com/TencentCloudADP/youtu-tip/releases"><img src="youtu-tip/docs/assets/header.png" alt="Youtu Tip Header"></a></p>
 
 <p align="center">
-<a href="README_CN.md"><b>中文</b></a>
+<a href="README_CN.md"><b></b></a>
 | <a href="https://www.youtu-tip.com"><b>Website</b></a>
 | <a href="#what-is-tip"><b>Tip Overview</b></a>
 | <a href="#how-to-use-tip"><b>Using Tip</b></a>
@@ -15,7 +15,7 @@ Tip is a proactive on-device AI assistant that intelligently understands your cu
 
 Tip is powered by a series of self-developed lightweight models:
 - Youtu-LLM: A compact 1.96B model with powerful native agent capabilities.
-  > [🤗 Model](https://huggingface.co/collections/tencent/youtu) | [📑 Technical Report](https://arxiv.org/abs/2512.24618) | [🚀 Quick Start Guide](youtu-llm/README.md)
+  > [ Model](https://huggingface.co/collections/tencent/youtu) | [ Technical Report](https://arxiv.org/abs/2512.24618) | [ Quick Start Guide](youtu-llm/README.md)
 - Youtu-VL: 4B on-device multimodal large model, comprehensive visual perception capability (soon to be open source)
 
 You are also free to swap out the model for any alternative you prefer.
@@ -25,19 +25,19 @@ You are also free to swap out the model for any alternative you prefer.
 
 ## What is Tip
 
-### Tip’s core traits
+### Tips core traits
 
-Tip focuses on “better interaction, safer privacy, broader capability”:
+Tip focuses on better interaction, safer privacy, broader capability:
 
-- **One hotkey, as the AI super entry**: With minimal interaction, you get the model’s power. Press the hotkey and select text or an image—Tip prepares the context for you. We are building a smarter Spotlight-style entry for a smoother AI experience.
+- **One hotkey, as the AI super entry**: With minimal interaction, you get the models power. Press the hotkey and select text or an imageTip prepares the context for you. We are building a smarter Spotlight-style entry for a smoother AI experience.
 - **On-device models for full privacy**: We support fully offline calls to local model services. All data and processing can run against your own on-device models. The Youtu-LLM series provides strong performance and agent ability for secure local work.
-- **Read files, browse pages—no problem**: Youtu Agent capability lets Tip connect to agents/MCP servers/tools for complex tasks, and run a multifunction agent locally.
+- **Read files, browse pagesno problem**: Youtu Agent capability lets Tip connect to agents/MCP servers/tools for complex tasks, and run a multifunction agent locally.
 
 ### Why Tip was built
 
 - **Data and privacy safety**: Many LLM agent apps default to processing data in the cloud. For privacy-sensitive scenarios like social platforms, users may not want screen content sent to cloud models and instead prefer private on-device solutions.
-- **The last mile of interaction**: LLM apps usually start with a chat box and require typing. We want a smarter way to complete context: no manual typing, copy/paste, or image uploads—Tip understands what is on screen, completes context, infers intent, and suggests actions to reduce typing and close the interaction gap.
-- **On-device agent environment**: Most agents live in the cloud, making it hard to run local tasks like “understand and organize local files” or “check chats on a social platform.” We aim to provide a mature framework and environment so users can run a more capable agent locally.
+- **The last mile of interaction**: LLM apps usually start with a chat box and require typing. We want a smarter way to complete context: no manual typing, copy/paste, or image uploadsTip understands what is on screen, completes context, infers intent, and suggests actions to reduce typing and close the interaction gap.
+- **On-device agent environment**: Most agents live in the cloud, making it hard to run local tasks like understand and organize local files or check chats on a social platform. We aim to provide a mature framework and environment so users can run a more capable agent locally.
 
 
 ## How to use Tip
@@ -57,7 +57,7 @@ After downloading, grant the required permissions:
 
 ### Quick start
 
-In “Settings - Models” you can add models, including on-device offline models (Ollama) or OpenAI SDK-compatible endpoints (local or remote).
+In Settings - Models you can add models, including on-device offline models (Ollama) or OpenAI SDK-compatible endpoints (local or remote).
 
 Three quick ways to invoke Tip:
 - Press `ctrl + shift` to open the chat window and talk directly.
@@ -69,9 +69,9 @@ Three quick ways to invoke Tip:
 
 ### Youtu Agent
 
-Tip integrates [Youtu Agent](https://github.com/TencentCloudADP/Youtu-agent) to give the model more abilities. In “Settings - Youtu Agent,” switch to a config file. Two demo configs are available: “File manager” (bash/file management) and “File manager plus” (adds some format-parsing ability).
+Tip integrates [Youtu Agent](https://github.com/TencentCloudADP/Youtu-agent) to give the model more abilities. In Settings - Youtu Agent, switch to a config file. Two demo configs are available: File manager (bash/file management) and File manager plus (adds some format-parsing ability).
 
-When selecting a file, use “Right click - Open with - Tip” so Tip gets the file path. Click “Agent Execute” to have Tip interpret the file contents.
+When selecting a file, use Right click - Open with - Tip so Tip gets the file path. Click Agent Execute to have Tip interpret the file contents.
 
 
 ### Connect on-device models
@@ -82,16 +82,16 @@ Our on-device model service supports two entry points:
 
 Install and start Ollama, pull, and run a local model:
 
-1. Download: visit ollama.com and click “Download macOS.”
+1. Download: visit ollama.com and click Download macOS.
 2. Unzip the file, drag `Ollama.app` into Applications, run it, and finish setup (Next -> Install).
 3. Open Terminal and run: `ollama serve`
 4. Open another Terminal window and run: `ollama pull <model-name>`
 
 Once running, connect Tip:
 
-1. In “Settings - Models,” click Add.
-2. In “Channel,” choose “ollama” and enter the model name.
-3. Save, then connect it in “Settings - General.”
+1. In Settings - Models, click Add.
+2. In Channel, choose ollama and enter the model name.
+3. Save, then connect it in Settings - General.
 
 Youtu-LLM has been adapted to `llama.cpp` and we have submitted a pull request to the `Ollama` project. Support for `ollama` will be available soon. Please stay tuned.
 
@@ -100,9 +100,9 @@ Youtu-LLM has been adapted to `llama.cpp` and we have submitted a pull request t
 
 We also support the standard OpenAI SDK entry. You can use any online provider or local services like `llama-server`.
 
-1. In “Settings - Models,” click Add.
-2. In “Channel,” choose “OpenAI SDK” and fill in `base_url`, `api_key`, `model`, etc.
-3. Save, then connect it in “Settings - General.”
+1. In Settings - Models, click Add.
+2. In Channel, choose OpenAI SDK and fill in `base_url`, `api_key`, `model`, etc.
+3. Save, then connect it in Settings - General.
 
 
 
@@ -121,7 +121,7 @@ We proudly introduce Youtu-LLM: a compact yet powerful LLM with 1.96B parameters
 
 ### Highlights
 
-Youtu-LLM’s main contributions:
+Youtu-LLMs main contributions:
 - **Designed for STEM capability**: vocabulary, data mix, and multi-stage curriculum center on STEM and agent performance.
 - **Native agent ability**: trained with 128K context plus Agentic Mid-training to enable more rounds of interaction on-device.
 - **SOTA performance**: based on a dense MLA architecture, Youtu-LLM achieves SOTA results on lightweight LLMs, outperforming traditional dense GQA/MHA. MLA also makes integration into DSV3-oriented ecosystems straightforward.
@@ -199,7 +199,7 @@ We takes [APTBench](https://github.com/TencentYoutuResearch/APTBench/) for evalu
 | EnConda-Bench | 10.8% | 3.5% | <u>16.1%</u> | **21.5%** |
 | **Tool** | | | | |
 | BFCL V3 | 55.5% | 31.5% | **61.7%** | <u>58.0%</u> |
-| τ²-Bench | 2.6% | 9.7% | <u>10.9%</u> | **15.0%** |
+| -Bench | 2.6% | 9.7% | <u>10.9%</u> | **15.0%** |
 
 
 ## Using Youtu-LLM
@@ -217,14 +217,14 @@ model = AutoModelForCausalLM.from_pretrained(
 )
 ```
 
-We provide a quick start covering “inference with transformers,” “configure thinking mode,” “tune decoding params,” and “deploy with vLLM and tool use.” See: [README](youtu-llm/README.md)
+We provide a quick start covering inference with transformers, configure thinking mode, tune decoding params, and deploy with vLLM and tool use. See: [README](youtu-llm/README.md)
 
 
 ## License
 
 Youtu-Tip and Youtu-LLM are open-sourced under [LICENSE](./LICENSE).
 
-## 📚 Citation
+##  Citation
 
 If you find this work useful, please consider citing:
 

@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { app, Tray, nativeImage } from 'electron'
+import { app, Tray, nativeImage } from '@main/electronShim'
 import { mainLogger } from '../services/logger'
 import { APP_ROOT } from '../runtimePaths'
 import { openSettingsWindow } from '../windows/settingsWindow'

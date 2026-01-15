@@ -19,10 +19,10 @@ openai = "^2.0.0"
 opencv-python = "^4.10.0"
 pillow = "^11.0.0"
 pyautogui = "^0.9.54"
-pyobjc-framework-ApplicationServices = "^10.3.2"
-pyobjc-framework-Cocoa = "^10.3.2"
-pyobjc-framework-CoreText = "^10.3.2"
-pyobjc-framework-Quartz = "^10.3.2"
+pyobjc-framework-ApplicationServices = { version = "^10.3.2", markers = "platform_system == 'Darwin'" }
+pyobjc-framework-Cocoa = { version = "^10.3.2", markers = "platform_system == 'Darwin'" }
+pyobjc-framework-CoreText = { version = "^10.3.2", markers = "platform_system == 'Darwin'" }
+pyobjc-framework-Quartz = { version = "^10.3.2", markers = "platform_system == 'Darwin'" }
 pyperclip = "^1.11.0"
 pynput = "^1.7.7"
 python-magic = ">=0.4.27"
